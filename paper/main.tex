@@ -1,0 +1,90 @@
+%% PhishCard-EG manuscript for Results in Engineering (Elsevier CAS double-column template).
+%% Every number in the text comes from \input{generated/...}, written by
+%% paper/make_paper_assets.py from the experiment outputs in results/.
+\documentclass[a4paper,fleqn]{cas-dc}
+
+\usepackage[authoryear,longnamesfirst]{natbib}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{subcaption}
+\usepackage[capitalise,nameinlink]{cleveref}
+\input{generated/results_macros.tex}
+\newcommand{\EGJ}{EG-J}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Leakage-audited evidence-gated detection of phishing and card fraud}
+\shortauthors{M. Khayati et al.}
+
+\title[mode=title]{PhishCard-EG: an auditable evidence-gated pipeline for phishing and
+payment-card fraud detection under missing evidence and temporal shift}
+
+\author[1]{Mohamed Khayati}[orcid=]
+\cormark[1]
+\ead{mohamed.khayati@usms.ac.ma}
+\credit{[to be confirmed by the authors]}
+
+\author[1]{Rachid Bourigue}
+\ead{rachid.bourigue@usms.ma}
+\credit{[to be confirmed by the authors]}
+
+\author[1]{Driss {Ait Omar}}
+\ead{d.aitomar@usms.ma}
+\credit{[to be confirmed by the authors]}
+
+\author[1]{Mohamed Baslam}
+\ead{m.baslam@usms.ma}
+\credit{[to be confirmed by the authors]}
+
+\affiliation[1]{organization={Laboratory for Information Processing and Decision Support,
+    Faculty of Science and Technology (FSTBM), Sultan Moulay Slimane University},
+  addressline={Campus Mghilla, BP 523},
+  city={Beni Mellal},
+  postcode={23000},
+  country={Morocco}}
+
+\cortext[1]{Corresponding author}
+
+\input{sections/abstract.tex}
+
+\begin{highlights}
+\item Evidence-gated fusion stays valid when URL, page or identity evidence is missing
+\item Joint ModDrop branch matches concatenation; a small gain on IEEE-CIS
+\item Validation-fixed 1\% FPR thresholds drift over time; the alarm rate flags it
+\item Exact modality Shapley values need no imputation; deletion tests audit explainers
+\item Leakage audits expose duplicated UCI rows and a nearly separable PaySim simulator
+\end{highlights}
+
+\begin{keywords}
+phishing detection \sep payment card fraud \sep multimodal fusion \sep missing modalities
+\sep data leakage \sep conformal calibration \sep explainable AI
+\end{keywords}
+
+\maketitle
+
+\input{sections/introduction.tex}
+\input{sections/related.tex}
+\input{sections/method.tex}
+\input{sections/data_protocol.tex}
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+\input{sections/declarations.tex}
+
+\appendix
+\input{sections/appendix.tex}
+
+\printcredits
+
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+
+\end{document}

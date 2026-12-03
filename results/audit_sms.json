@@ -1,0 +1,14 @@
+{
+  "n": 5574,
+  "spam": 747,
+  "ham": 4827,
+  "duplicates_normalised_text": {
+    "n_groups": 5159,
+    "n_duplicate_rows": 415,
+    "n_groups_with_conflicting_labels": 0,
+    "n_rows_in_conflicting_groups": 0
+  },
+  "messages_with_financial_terms": 111,
+  "spam_with_financial_terms": 56,
+  "note": "Labels are spam/ham. Spam is NOT equivalent to bank-card phishing; the financial-term subset is descriptive only (lexicon match, not verified labels)."
+}

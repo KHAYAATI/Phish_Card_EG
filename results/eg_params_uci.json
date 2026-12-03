@@ -1,0 +1,59 @@
+{
+  "availability_test_mean": {
+    "address_bar": 1.0,
+    "abnormal": 1.0,
+    "html_js": 1.0,
+    "domain_reputation": 1.0
+  },
+  "eg_params": {
+    "theta0": {
+      "address_bar": 0.2218,
+      "abnormal": 0.4872,
+      "html_js": -0.5729,
+      "domain_reputation": -0.1361
+    },
+    "theta1_confidence": {
+      "address_bar": 0.0241,
+      "abnormal": -0.0408,
+      "html_js": 0.2027,
+      "domain_reputation": 0.232
+    },
+    "alpha": {
+      "address_bar": 1.6105,
+      "abnormal": 2.331,
+      "html_js": 1.1267,
+      "domain_reputation": 1.527
+    },
+    "beta": 0.1435,
+    "success": true,
+    "nit": 33,
+    "loss": 0.20841504359955446
+  },
+  "egj_params": {
+    "theta0": {
+      "address_bar": 0.3665,
+      "abnormal": 0.1154,
+      "html_js": -0.273,
+      "domain_reputation": -0.077,
+      "joint": -0.132
+    },
+    "theta1_confidence": {
+      "address_bar": -0.337,
+      "abnormal": 0.0373,
+      "html_js": 0.1144,
+      "domain_reputation": 0.095,
+      "joint": 0.3651
+    },
+    "alpha": {
+      "address_bar": 1.2273,
+      "abnormal": 1.6178,
+      "html_js": 1.0902,
+      "domain_reputation": 1.3918,
+      "joint": 1.345
+    },
+    "beta": 0.0114,
+    "success": true,
+    "nit": 29,
+    "loss": 0.17606880740138464
+  }
+}

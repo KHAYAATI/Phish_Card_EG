@@ -1,0 +1,322 @@
+[
+  {
+    "seed": 0,
+    "n_rows": 88581,
+    "gate_contribution": {
+      "effect_delete_top": 0.8837986628010887,
+      "effect_delete_bottom": 0.1447842978193931,
+      "flip_rate_delete_top": 0.06939411386188912,
+      "flip_rate_delete_bottom": 0.020817105248303814,
+      "top1_agreement_with_true_effect": 0.9086937379347716,
+      "spearman_rank_agreement": 0.6070816370259268,
+      "n_rows_rank": 18668
+    },
+    "raw_encoder_logit": {
+      "effect_delete_top": 0.7644354121232252,
+      "effect_delete_bottom": 0.2684430028905789,
+      "flip_rate_delete_top": 0.05233627978911956,
+      "flip_rate_delete_bottom": 0.0350978200742823,
+      "top1_agreement_with_true_effect": 0.6869644731940258,
+      "spearman_rank_agreement": 0.21282408399400043,
+      "n_rows_rank": 18668
+    },
+    "random": {
+      "effect_delete_top": 0.4850315108625694,
+      "effect_delete_bottom": 0.48481378801754316,
+      "flip_rate_delete_top": 0.04012147074429054,
+      "flip_rate_delete_bottom": 0.039873110486447434,
+      "top1_agreement_with_true_effect": 0.46495298088754927,
+      "spearman_rank_agreement": -0.002330190700664238,
+      "n_rows_rank": 18668
+    },
+    "modality_shapley": {
+      "effect_delete_top": 0.8047974336900668,
+      "effect_delete_bottom": 0.24213983468460928,
+      "flip_rate_delete_top": 0.05666000609611542,
+      "flip_rate_delete_bottom": 0.034262426479719124,
+      "top1_agreement_with_true_effect": 0.7849877513236473,
+      "spearman_rank_agreement": 0.3253964002571245,
+      "n_rows_rank": 18668
+    },
+    "effect_delete_random": 0.48499863927553116,
+    "chance_top1": 0.4648758386862495,
+    "shapley_efficiency_max_abs_error": 1.7763568394002505e-15,
+    "mean_abs_shapley": {
+      "transaction_core": 3.0198,
+      "vesta_V": 2.4041,
+      "identity_device": 0.2278
+    },
+    "share_of_rows_top_shapley": {
+      "transaction_core": 0.7372,
+      "vesta_V": 0.2423,
+      "identity_device": 0.0205
+    },
+    "modalities": [
+      "transaction_core",
+      "vesta_V",
+      "identity_device"
+    ],
+    "mean_abs_contribution": {
+      "transaction_core": 4.4817,
+      "vesta_V": 0.4632,
+      "identity_device": 0.1196,
+      "joint": 0.5236
+    }
+  },
+  {
+    "seed": 1,
+    "n_rows": 88581,
+    "gate_contribution": {
+      "effect_delete_top": 0.8593610911508907,
+      "effect_delete_bottom": 0.1647348348754462,
+      "flip_rate_delete_top": 0.0669218003860873,
+      "flip_rate_delete_bottom": 0.020896128966708435,
+      "top1_agreement_with_true_effect": 0.8864654948578138,
+      "spearman_rank_agreement": 0.5473537604456824,
+      "n_rows_rank": 18668
+    },
+    "raw_encoder_logit": {
+      "effect_delete_top": 0.7504042073119235,
+      "effect_delete_bottom": 0.2802852527724351,
+      "flip_rate_delete_top": 0.05077838362628555,
+      "flip_rate_delete_bottom": 0.03601223738725009,
+      "top1_agreement_with_true_effect": 0.6859145866495072,
+      "spearman_rank_agreement": 0.21603814013284767,
+      "n_rows_rank": 18668
+    },
+    "random": {
+      "effect_delete_top": 0.4810796853579942,
+      "effect_delete_bottom": 0.4845197853232288,
+      "flip_rate_delete_top": 0.03829263611835495,
+      "flip_rate_delete_bottom": 0.04008760343640284,
+      "top1_agreement_with_true_effect": 0.4632031699800183,
+      "spearman_rank_agreement": -0.009883222626955217,
+      "n_rows_rank": 18668
+    },
+    "modality_shapley": {
+      "effect_delete_top": 0.7858838159562855,
+      "effect_delete_bottom": 0.2551760306214241,
+      "flip_rate_delete_top": 0.053882886849324345,
+      "flip_rate_delete_bottom": 0.03513168738216999,
+      "top1_agreement_with_true_effect": 0.7715762974001197,
+      "spearman_rank_agreement": 0.30779944289693595,
+      "n_rows_rank": 18668
+    },
+    "effect_delete_random": 0.482759590686468,
+    "chance_top1": 0.4648758386862495,
+    "shapley_efficiency_max_abs_error": 1.7763568394002505e-15,
+    "mean_abs_shapley": {
+      "transaction_core": 2.9905,
+      "vesta_V": 2.4213,
+      "identity_device": 0.2268
+    },
+    "share_of_rows_top_shapley": {
+      "transaction_core": 0.7236,
+      "vesta_V": 0.2553,
+      "identity_device": 0.0211
+    },
+    "modalities": [
+      "transaction_core",
+      "vesta_V",
+      "identity_device"
+    ],
+    "mean_abs_contribution": {
+      "transaction_core": 4.147,
+      "vesta_V": 0.4834,
+      "identity_device": 0.116,
+      "joint": 0.8328
+    }
+  },
+  {
+    "seed": 2,
+    "n_rows": 88581,
+    "gate_contribution": {
+      "effect_delete_top": 0.8753538571280639,
+      "effect_delete_bottom": 0.14778575628779997,
+      "flip_rate_delete_top": 0.06954087219606914,
+      "flip_rate_delete_bottom": 0.02074937063252842,
+      "top1_agreement_with_true_effect": 0.906864903308836,
+      "spearman_rank_agreement": 0.5378990786372402,
+      "n_rows_rank": 18668
+    },
+    "raw_encoder_logit": {
+      "effect_delete_top": 0.7600174302372589,
+      "effect_delete_bottom": 0.2552859843544133,
+      "flip_rate_delete_top": 0.05080096183154401,
+      "flip_rate_delete_bottom": 0.03557196238471004,
+      "top1_agreement_with_true_effect": 0.7020692925119383,
+      "spearman_rank_agreement": 0.22476965931004927,
+      "n_rows_rank": 18668
+    },
+    "random": {
+      "effect_delete_top": 0.47746796007404374,
+      "effect_delete_bottom": 0.47753256021344365,
+      "flip_rate_delete_top": 0.03979408676804281,
+      "flip_rate_delete_bottom": 0.04015533805217823,
+      "top1_agreement_with_true_effect": 0.4652239193506508,
+      "spearman_rank_agreement": -0.0014463252624812514,
+      "n_rows_rank": 18668
+    },
+    "modality_shapley": {
+      "effect_delete_top": 0.7901661241240947,
+      "effect_delete_bottom": 0.23920473654551322,
+      "flip_rate_delete_top": 0.054797304162292136,
+      "flip_rate_delete_bottom": 0.03483817071380996,
+      "top1_agreement_with_true_effect": 0.7688556236664748,
+      "spearman_rank_agreement": 0.32199485751017787,
+      "n_rows_rank": 18668
+    },
+    "effect_delete_random": 0.47647145547357045,
+    "chance_top1": 0.4648758386862495,
+    "shapley_efficiency_max_abs_error": 1.7763568394002505e-15,
+    "mean_abs_shapley": {
+      "transaction_core": 3.0106,
+      "vesta_V": 2.4497,
+      "identity_device": 0.232
+    },
+    "share_of_rows_top_shapley": {
+      "transaction_core": 0.7121,
+      "vesta_V": 0.2677,
+      "identity_device": 0.0201
+    },
+    "modalities": [
+      "transaction_core",
+      "vesta_V",
+      "identity_device"
+    ],
+    "mean_abs_contribution": {
+      "transaction_core": 4.6791,
+      "vesta_V": 0.4903,
+      "identity_device": 0.1043,
+      "joint": 0.3561
+    }
+  },
+  {
+    "seed": 3,
+    "n_rows": 88581,
+    "gate_contribution": {
+      "effect_delete_top": 0.8427987127470525,
+      "effect_delete_bottom": 0.15469069461854512,
+      "flip_rate_delete_top": 0.06710242602815503,
+      "flip_rate_delete_bottom": 0.0223298450006209,
+      "top1_agreement_with_true_effect": 0.8873799121707815,
+      "spearman_rank_agreement": 0.5910113563316906,
+      "n_rows_rank": 18668
+    },
+    "raw_encoder_logit": {
+      "effect_delete_top": 0.7216420455050135,
+      "effect_delete_bottom": 0.28107517945189425,
+      "flip_rate_delete_top": 0.05049615606055475,
+      "flip_rate_delete_bottom": 0.03627188674772242,
+      "top1_agreement_with_true_effect": 0.6799878077691605,
+      "spearman_rank_agreement": 0.2124491107778016,
+      "n_rows_rank": 18668
+    },
+    "random": {
+      "effect_delete_top": 0.4688194247015824,
+      "effect_delete_bottom": 0.47095870489630776,
+      "flip_rate_delete_top": 0.03979408676804281,
+      "flip_rate_delete_bottom": 0.03925220984183967,
+      "top1_agreement_with_true_effect": 0.4674817398764972,
+      "spearman_rank_agreement": 0.0014998928647953717,
+      "n_rows_rank": 18668
+    },
+    "modality_shapley": {
+      "effect_delete_top": 0.7459471772019628,
+      "effect_delete_bottom": 0.26782172623006983,
+      "flip_rate_delete_top": 0.05383773043880742,
+      "flip_rate_delete_bottom": 0.035560673282080804,
+      "top1_agreement_with_true_effect": 0.740452241451327,
+      "spearman_rank_agreement": 0.2776944503964003,
+      "n_rows_rank": 18668
+    },
+    "effect_delete_random": 0.46985993557949524,
+    "chance_top1": 0.4648758386862495,
+    "shapley_efficiency_max_abs_error": 1.7763568394002505e-15,
+    "mean_abs_shapley": {
+      "transaction_core": 2.9718,
+      "vesta_V": 2.5091,
+      "identity_device": 0.2283
+    },
+    "share_of_rows_top_shapley": {
+      "transaction_core": 0.6765,
+      "vesta_V": 0.3035,
+      "identity_device": 0.0199
+    },
+    "modalities": [
+      "transaction_core",
+      "vesta_V",
+      "identity_device"
+    ],
+    "mean_abs_contribution": {
+      "transaction_core": 4.5545,
+      "vesta_V": 0.5115,
+      "identity_device": 0.1215,
+      "joint": 0.4562
+    }
+  },
+  {
+    "seed": 4,
+    "n_rows": 88581,
+    "gate_contribution": {
+      "effect_delete_top": 0.8394608646200022,
+      "effect_delete_bottom": 0.16228758498640666,
+      "flip_rate_delete_top": 0.0647317144760163,
+      "flip_rate_delete_bottom": 0.020941285377225366,
+      "top1_agreement_with_true_effect": 0.889739334620291,
+      "spearman_rank_agreement": 0.5467913006213841,
+      "n_rows_rank": 18668
+    },
+    "raw_encoder_logit": {
+      "effect_delete_top": 0.7308625437895301,
+      "effect_delete_bottom": 0.28087318593866917,
+      "flip_rate_delete_top": 0.047764193224280604,
+      "flip_rate_delete_bottom": 0.03569614251363159,
+      "top1_agreement_with_true_effect": 0.6925864463033834,
+      "spearman_rank_agreement": 0.21381508463681165,
+      "n_rows_rank": 18668
+    },
+    "random": {
+      "effect_delete_top": 0.4756965850242853,
+      "effect_delete_bottom": 0.47142717582172344,
+      "flip_rate_delete_top": 0.03823619060520879,
+      "flip_rate_delete_bottom": 0.03736692970275793,
+      "top1_agreement_with_true_effect": 0.46639798602409094,
+      "spearman_rank_agreement": 0.007258410113563317,
+      "n_rows_rank": 18668
+    },
+    "modality_shapley": {
+      "effect_delete_top": 0.7620747806292334,
+      "effect_delete_bottom": 0.25849688503490237,
+      "flip_rate_delete_top": 0.05057517977895937,
+      "flip_rate_delete_bottom": 0.03453336494282069,
+      "top1_agreement_with_true_effect": 0.7726826294577844,
+      "spearman_rank_agreement": 0.3080137133061924,
+      "n_rows_rank": 18668
+    },
+    "effect_delete_random": 0.47447698503547553,
+    "chance_top1": 0.4648758386862495,
+    "shapley_efficiency_max_abs_error": 1.7763568394002505e-15,
+    "mean_abs_shapley": {
+      "transaction_core": 2.9986,
+      "vesta_V": 2.4536,
+      "identity_device": 0.2334
+    },
+    "share_of_rows_top_shapley": {
+      "transaction_core": 0.7133,
+      "vesta_V": 0.2651,
+      "identity_device": 0.0216
+    },
+    "modalities": [
+      "transaction_core",
+      "vesta_V",
+      "identity_device"
+    ],
+    "mean_abs_contribution": {
+      "transaction_core": 4.3369,
+      "vesta_V": 0.5174,
+      "identity_device": 0.1261,
+      "joint": 0.6401
+    }
+  }
+]

@@ -1,0 +1,382 @@
+[
+  {
+    "seed": 0,
+    "model": "EG-J",
+    "threshold": 0.2787429076903208,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": -0.13939393939393938,
+      "p": 0.7009318849100584,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": 0.04242424242424241,
+      "p": 0.9073638178128159,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.2727272727272727,
+      "p": 0.4458383415427516,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.8787878787878788,
+      "p": 0.0008138621117322101,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.8787878787878788,
+      "p": 0.0008138621117322101,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.7575757575757575,
+      "p": 0.011143446799694208,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 0,
+    "model": "concat:hgb-moddrop",
+    "threshold": 0.2182483157330404,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": 0.006060606060606061,
+      "p": 0.9867429111949892,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": 0.2121212121212121,
+      "p": 0.5563057751029299,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.4787878787878787,
+      "p": 0.16152292801745594,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.8060606060606059,
+      "p": 0.004862061101964607,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.7212121212121211,
+      "p": 0.01857315508946023,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.5515151515151515,
+      "p": 0.09840117666963498,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 1,
+    "model": "EG-J",
+    "threshold": 0.2748847834936294,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": -0.22424242424242422,
+      "p": 0.5334005612725947,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": -0.12727272727272726,
+      "p": 0.7260570147627894,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.22424242424242422,
+      "p": 0.5334005612725947,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.8181818181818182,
+      "p": 0.003814920082550713,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.8787878787878788,
+      "p": 0.0008138621117322101,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.6727272727272726,
+      "p": 0.03304122254543772,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 1,
+    "model": "concat:hgb",
+    "threshold": 0.20787387401898344,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": 0.04242424242424241,
+      "p": 0.9073638178128159,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": -0.06666666666666665,
+      "p": 0.8548130882487427,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": -0.01818181818181818,
+      "p": 0.9602404181286242,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.7818181818181817,
+      "p": 0.0075470077810678785,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.7212121212121211,
+      "p": 0.01857315508946023,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.6484848484848483,
+      "p": 0.04254012768448949,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 2,
+    "model": "EG-J",
+    "threshold": 0.2667661813553143,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": -0.33333333333333326,
+      "p": 0.3465935070873343,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": 0.09090909090909088,
+      "p": 0.8027717312071619,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.2727272727272727,
+      "p": 0.4458383415427516,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.8424242424242423,
+      "p": 0.002220031225916843,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.8666666666666665,
+      "p": 0.0011735381801554685,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.7575757575757575,
+      "p": 0.011143446799694208,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 2,
+    "model": "concat:hgb",
+    "threshold": 0.21097689201526137,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": 0.07878787878787878,
+      "p": 0.8287173946974606,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": 0.24848484848484845,
+      "p": 0.4887763045192432,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.43030303030303024,
+      "p": 0.21449233253280775,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.8909090909090909,
+      "p": 0.0005421442248338668,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.7939393939393938,
+      "p": 0.006099923313696911,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.6363636363636362,
+      "p": 0.04791172612997544,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 3,
+    "model": "EG-J",
+    "threshold": 0.2723259296584092,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": -0.309090909090909,
+      "p": 0.38484123026128353,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": -0.006060606060606061,
+      "p": 0.9867429111949892,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.23636363636363633,
+      "p": 0.5108853175152003,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.8909090909090909,
+      "p": 0.0005421442248338668,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.8424242424242423,
+      "p": 0.002220031225916843,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.6969696969696969,
+      "p": 0.02509667588225185,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 3,
+    "model": "concat:hgb-moddrop",
+    "threshold": 0.22258945696709315,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": 0.12727272727272726,
+      "p": 0.7260570147627894,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": 0.2606060606060606,
+      "p": 0.46708905438634024,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.32121212121212117,
+      "p": 0.36546831043867045,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.7333333333333332,
+      "p": 0.015800596250571577,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.8060606060606059,
+      "p": 0.004862061101964607,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.5878787878787878,
+      "p": 0.07387770688865808,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "seed": 4,
+    "model": "EG-J",
+    "threshold": 0.27587437001821785,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": -0.1515151515151515,
+      "p": 0.6760651759978539,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": 0.10303030303030303,
+      "p": 0.7769984634438898,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.406060606060606,
+      "p": 0.24428229408662647,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.9272727272727272,
+      "p": 0.00011203450639397586,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.8181818181818182,
+      "p": 0.003814920082550713,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.6242424242424242,
+      "p": 0.053717767217167436,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 1
+  },
+  {
+    "seed": 4,
+    "model": "stacking",
+    "threshold": 0.28485590013103157,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009990196536109426,
+    "spearman_psi_score_vs_fpr": {
+      "rho": 0.16363636363636364,
+      "p": 0.6514773427962428,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": 0.406060606060606,
+      "p": 0.24428229408662647,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.5878787878787878,
+      "p": 0.07387770688865808,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.9030303030303028,
+      "p": 0.0003436121977632824,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": 0.8181818181818182,
+      "p": 0.003814920082550713,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": 0.5393939393939393,
+      "p": 0.10759318778241479,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 1
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "modality_evidence": [
+    {
+      "rule": "logit_char_tfidf <= -2.06 AND logit_char_tfidf <= -4.31",
+      "predicts_tier": 0,
+      "test_support": 0.6263473053892216,
+      "test_confidence": 0.9980879541108987
+    },
+    {
+      "rule": "logit_char_tfidf <= -2.06 AND logit_char_tfidf > -4.31 AND logit_word_tfidf > -3.99",
+      "predicts_tier": 1,
+      "test_support": 0.1568862275449102,
+      "test_confidence": 0.22137404580152673
+    },
+    {
+      "rule": "logit_char_tfidf > -2.06",
+      "predicts_tier": 2,
+      "test_support": 0.13532934131736526,
+      "test_confidence": 0.9911504424778761
+    },
+    {
+      "rule": "logit_char_tfidf <= -2.06 AND logit_char_tfidf > -4.31 AND logit_word_tfidf <= -3.99",
+      "predicts_tier": 0,
+      "test_support": 0.081437125748503,
+      "test_confidence": 0.9117647058823529
+    }
+  ]
+}

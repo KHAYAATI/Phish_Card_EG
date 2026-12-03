@@ -1,0 +1,253 @@
+{
+  "shape": [
+    11055,
+    30
+  ],
+  "positives(phishing)": 4898,
+  "prevalence": 0.44305744007236547,
+  "missing": 0,
+  "duplicates": {
+    "n_groups": 5785,
+    "n_duplicate_rows": 5270,
+    "n_groups_with_conflicting_labels": 64,
+    "n_rows_in_conflicting_groups": 357
+  },
+  "modalities": {
+    "address_bar": 12,
+    "abnormal": 6,
+    "html_js": 5,
+    "domain_reputation": 7
+  },
+  "old_arff": {
+    "file": ".old.arff",
+    "shape": [
+      2456,
+      31
+    ],
+    "result_counts": {
+      "-1": 1362,
+      "1": 1094
+    },
+    "same_column_names": true,
+    "features_with_different_value_sets": {
+      "having_IP_Address": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Shortining_Service": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "having_At_Symbol": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "double_slash_redirecting": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Prefix_Suffix": {
+        "old": [
+          -1,
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Domain_registeration_length": {
+        "old": [
+          -1,
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Favicon": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "port": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "HTTPS_token": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "SFH": {
+        "old": [
+          -1,
+          1
+        ],
+        "main": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "Submitting_to_email": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Abnormal_URL": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "on_mouseover": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "RightClick": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "popUpWidnow": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Iframe": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "age_of_domain": {
+        "old": [
+          -1,
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "DNSRecord": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Page_Rank": {
+        "old": [
+          -1,
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Google_Index": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      },
+      "Statistical_report": {
+        "old": [
+          0,
+          1
+        ],
+        "main": [
+          -1,
+          1
+        ]
+      }
+    },
+    "n_features_with_different_value_sets": 21,
+    "exact_row_overlap_identity_encoding": 0,
+    "conclusion": "Encodings differ (binary features coded {0,1} vs {-1,1}; several ternary vs binary). The file is not a verified independent sample of the same feature space and is NOT used for training or evaluation."
+  }
+}

@@ -1,0 +1,47 @@
+# ---- Raw data: NEVER committed (licences do not allow redistribution) ----
+Data_sets/
+data/raw/*
+!data/raw/README.md
+*.csv.zip
+*.arff
+creditcard.csv
+train_transaction.csv
+train_identity.csv
+test_transaction.csv
+test_identity.csv
+sample_submission.csv
+PS_20174392719_1491204439457_log.*
+SMSSpamCollection
+
+# ---- Python / Jupyter ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---- Trained models (retrained deterministically from the seeds) ----
+models/*
+!models/README.md
+
+# ---- LaTeX build files ----
+*.aux
+*.log
+*.blg
+*.out
+*.bbl
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+*.spl
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

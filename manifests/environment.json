@@ -1,0 +1,149 @@
+{
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.3",
+    "lightgbm": "not installed",
+    "xgboost": "not installed",
+    "shap": "not installed",
+    "torch": "not installed"
+  },
+  "config": {
+    "data_dir": "C:\\Users\\admin\\Desktop\\PhishCard_Project\\Data_sets",
+    "documentation_date": "2026-11-30",
+    "mode": "full",
+    "profile": "paper",
+    "compute": {
+      "n_jobs": "auto",
+      "max_ram_gb_warning": 6
+    },
+    "profiles": {
+      "extended": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bootstrap": 2000,
+        "rf": {
+          "n_estimators": 500
+        }
+      }
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "quick_seeds": [
+      0
+    ],
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "fpr_targets": [
+      0.01,
+      0.001
+    ],
+    "policy_fpr": {
+      "warning": 0.05,
+      "analyst_review": 0.01
+    },
+    "bootstrap": 1000,
+    "fusion": {
+      "dropout_p": 0.3,
+      "n_aug": 3,
+      "l2": 0.001
+    },
+    "hgb": {
+      "max_iter": 300,
+      "lr": 0.06
+    },
+    "rf": {
+      "n_estimators": 300
+    },
+    "quick": {
+      "max_rows_tx": 120000,
+      "rf_trees": 100,
+      "hgb_iter": 120
+    },
+    "registry": {
+      "uci": {
+        "dataset": "UCI Phishing Websites",
+        "files": [
+          "Training Dataset.arff",
+          ".old.arff",
+          "Phishing Websites Features.docx"
+        ],
+        "source_url": "https://archive.ics.uci.edu/dataset/327/phishing+websites",
+        "doi": "10.24432/C51W2X",
+        "version": "UCI repository record (donated 2015-03-25)",
+        "download_date": null
+      },
+      "sms": {
+        "dataset": "UCI SMS Spam Collection",
+        "files": [
+          "SMSSpamCollection",
+          "readme"
+        ],
+        "source_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "doi": "10.24432/C5CC84",
+        "version": "v.1",
+        "download_date": null
+      },
+      "ulb": {
+        "dataset": "ULB Credit Card Fraud (Kaggle mlg-ulb/creditcardfraud)",
+        "files": [
+          "creditcard.csv"
+        ],
+        "source_url": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+        "doi": null,
+        "version": "unknown",
+        "download_date": null,
+        "expected_md5": {
+          "creditcard.csv": "e90efcb83d69faf99fcab8b0255024de"
+        }
+      },
+      "ieee": {
+        "dataset": "IEEE-CIS Fraud Detection (Kaggle competition)",
+        "files": [
+          "train_transaction.csv",
+          "train_identity.csv",
+          "test_transaction.csv",
+          "test_identity.csv",
+          "sample_submission.csv"
+        ],
+        "source_url": "https://www.kaggle.com/competitions/ieee-fraud-detection/data",
+        "doi": null,
+        "version": "competition data (2019)",
+        "download_date": null
+      },
+      "paysim": {
+        "dataset": "PaySim synthetic mobile-money transactions (Kaggle ealaxi/paysim1)",
+        "files": [
+          "PS_20174392719_1491204439457_log.csv"
+        ],
+        "source_url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+        "doi": null,
+        "version": "Kaggle version 2",
+        "download_date": null
+      }
+    }
+  }
+}

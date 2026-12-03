@@ -1,0 +1,79 @@
+\section{Results}\label{sec:results}
+\input{generated/t2_main.tex}
+\subsection{Detection with all evidence available}
+\cref{tab:main} reports test results, and \cref{fig:pr} shows the precision--recall curves.
+On \textbf{UCI}, the proposed \EGJ\ reaches AUPRC \RUCIEGJAuprc$\pm$\RUCIEGJAuprcSd. The
+concatenation GBDT reaches \RUCIconcathgbAuprc$\pm$\RUCIconcathgbAuprcSd\ and the
+ModDrop-trained GBDT \RUCIconcathgbmoddropAuprc$\pm$\RUCIconcathgbmoddropAuprcSd.
+Modality-only fusion (EG \RUCIEGAuprc, stacking \RUCIstackingAuprc, late averaging
+\RUCIlateaverageAuprc) is clearly weaker. The joint branch is therefore the component that
+recovers the cross-group feature interactions that late fusion discards. The gate itself
+does not add accuracy when all evidence is present. Against the strongest baseline, selected
+per seed on validation data, the paired bootstrap finds no significant AUPRC difference in
+\RUCIStatNull\ of 5 seeds. It finds a significant \emph{deficit} in \RUCIStatSigNeg\ seed and
+no significant gain (\cref{tab:stats}; mean $\Delta$AUPRC $=$ \RUCIStatMeanDelta).
+At the validation-fixed 1\% FPR operating point, \EGJ\ detects \RUCIEGJRec\ of phishing
+pages, compared with \RUCIconcathgbRec\ for the GBDT and \RUCIconcathgbmoddropRec\ for the
+ModDrop GBDT. On \textbf{SMS}, all fused models are within one standard deviation of each
+other: AUPRC \RSMSEGJAuprc\ for \EGJ, \RSMSstackingAuprc\ for stacking, and
+\RSMSconcattfidfwordcharlrAuprc\ for the word+character TF-IDF baseline. For SMS, \EGJ\
+coincides with EG because no joint branch is defined over text views of the same message.
+\IEEEresultsMain
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_uci.pdf}\caption{UCI}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_sms.pdf}\caption{SMS}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_ieee.pdf}\caption{IEEE-CIS}\end{subfigure}
+\caption{Precision--recall curves on the test partitions (seed 0).}
+\label{fig:pr}
+\end{figure*}
+
+\input{generated/t3_ablation.tex}
+\subsection{Ablations}\label{sec:ablation}
+The ablations (\cref{tab:ablation}) separate the components. (i)~\emph{Joint branch}: removing
+it (\EGJ$\rightarrow$EG) lowers UCI AUPRC from \RUCIEGJAuprc\ to \RUCIEGAuprc; this is the
+largest effect we observe. (ii)~\emph{Gate} and (iii)~\emph{reliability term}: EG,
+EG-no-reliability and EG-no-gate are within one standard deviation on every dataset, so,
+\textbf{under natural availability, neither the gate nor the confidence-dependent
+reliability score yields a measurable gain}. (iv)~\emph{Calibration}: Platt scaling leaves
+the ranking unchanged by construction and changes the expected calibration error only
+slightly. On UCI, the ECE is \RUCIEGJEce\ for \EGJ, against \RUCIconcathgbmoddropEce\ for the
+ModDrop GBDT and \RUCIlateaverageEce\ for late averaging, which is badly calibrated.
+\IEEEresultsAblation
+
+\input{generated/t4_scenarios.tex}
+\subsection{Missing evidence and early detection (C2, C3)}\label{sec:scen}
+\cref{tab:scenarios} and \cref{fig:scen} evaluate decisions when evidence groups are absent;
+thresholds are re-fixed on validation data with the same evidence pattern. On UCI, \EGJ\
+exceeds the concatenation GBDT in \RUCIScenWinVsHgb\ of \RUCIScenN\ scenarios and the
+ModDrop GBDT in \RUCIScenWinVsMod\ of \RUCIScenN. Under random dropout of each group
+($p{=}0.3$), its AUPRC is \RUCIRandEGJ, compared with \RUCIRandconcathgb\ for the GBDT and
+\RUCIRandconcathgbmoddrop\ for the ModDrop GBDT. The \emph{early, URL-only} scenario
+(\texttt{only:address\_bar}) corresponds to a decision taken before the page is fetched.
+In that scenario, and whenever a single group remains, the modality-only gate and stacking
+are best, because the joint branch is less accurate on one group than the dedicated encoder.
+Feature imputation is the weak point of concatenation under missing inputs. Without ModDrop
+training, the GBDT's AUPRC falls most when only domain reputation remains. On SMS, random
+view dropout lowers stacking (which imputes an absent logit as 0) more than EG, whose gate
+renormalises over the views that are present.
+\IEEEresultsScen
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{../figures/scenarios_uci.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{../figures/scenarios_ieee.pdf}
+\caption{Test AUPRC by evidence scenario (seed 0) for UCI (left) and IEEE-CIS (right).}
+\label{fig:scen}
+\end{figure*}
+
+\input{generated/t5_stats.tex}
+\input{generated/t7_dup.tex}
+\subsection{Leakage case studies (C3)}\label{sec:leak}
+\paragraph{Duplicates (UCI)} With a naive stratified row split, \RdupRandFrac\% of test rows
+have an exact duplicate in the training data. The GBDT then reaches F1 \RdupRandF, compared
+with \RdupGroupF\ under our duplicate-aware split (\cref{tab:dup}; AUPRC \RdupRandAuprc\ vs
+\RdupGroupAuprc). The inflation is small in absolute terms because the classes are
+well separated. It is systematic across seeds, however, and it would affect any comparison
+between closely ranked models.
+\paragraph{Post-event features (PaySim)} \PaySimLeakText

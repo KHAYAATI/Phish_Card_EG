@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{UCI: score inflation from duplicate leakage (5 seeds).}
+\label{tab:dup}
+\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccc}
+\toprule
+Protocol & Model & Dup.\ in train & AUROC & AUPRC & F1 \\
+\midrule
+duplicate aware group split & concat:hgb & 0.0\% & 0.9936 & 0.9924 & 0.9502$\pm$0.0084 \\
+duplicate aware group split & concat:rf & 0.0\% & 0.9917 & 0.9902 & 0.9437$\pm$0.0073 \\
+random row split & concat:hgb & 62.4\% & 0.9954 & 0.9948 & 0.9615$\pm$0.0023 \\
+random row split & concat:rf & 62.4\% & 0.9946 & 0.9937 & 0.9548$\pm$0.0061 \\
+\bottomrule
+\end{tabular}}
+\end{table}

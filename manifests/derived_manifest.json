@@ -1,0 +1,1207 @@
+[
+  {
+    "file": "data\\processed\\ieee_seed0_test_idx.npy",
+    "size_bytes": 708776,
+    "sha256": "9371672f3fa03a6521c65cad660de01a5f4142d38de6f3e8c044b435a88d7606"
+  },
+  {
+    "file": "data\\processed\\ieee_seed0_train_idx.npy",
+    "size_bytes": 3307152,
+    "sha256": "36232fd8130f625adbe2c59547e2843fa484e0e4f8a741775ee3fb00f65d7efd"
+  },
+  {
+    "file": "data\\processed\\ieee_seed0_val_cal_idx.npy",
+    "size_bytes": 354456,
+    "sha256": "e273216b101a82ff4eee07b62a2e7e2deeffd43be385470c3eb0de53ab885589"
+  },
+  {
+    "file": "data\\processed\\ieee_seed0_val_fit_idx.npy",
+    "size_bytes": 354448,
+    "sha256": "570e94e1bac056d349a31e97eec52aee6d10bda708885678f05ce650c74ad77e"
+  },
+  {
+    "file": "data\\processed\\paysim_seed0_test_idx.npy",
+    "size_bytes": 7646080,
+    "sha256": "47587c625e1587a39aefd15434d9378767dd5368d2e122ef68d49be90ab8f3d7"
+  },
+  {
+    "file": "data\\processed\\paysim_seed0_train_idx.npy",
+    "size_bytes": 35469752,
+    "sha256": "9b0e79a1ae4e8bfbdc17235da2c24724a4c8b5ef716bc33445f29ac524c2c650"
+  },
+  {
+    "file": "data\\processed\\paysim_seed0_val_cal_idx.npy",
+    "size_bytes": 3929776,
+    "sha256": "a3775486ddc148c0ececc5b74f672613cd808ef4bfcbc94edb2aaf1382e1aa9d"
+  },
+  {
+    "file": "data\\processed\\paysim_seed0_val_fit_idx.npy",
+    "size_bytes": 3855864,
+    "sha256": "3a38017dcf5d8e837cb4a6484e192e79eb1cd653963ad5c6c0efa07f92a6d761"
+  },
+  {
+    "file": "data\\processed\\sms_seed0_test_idx.npy",
+    "size_bytes": 6808,
+    "sha256": "aab0265dfa1f294a3983edcbfdd47fb1a2d992393ccbf46082fed71a82d98837"
+  },
+  {
+    "file": "data\\processed\\sms_seed0_train_idx.npy",
+    "size_bytes": 31344,
+    "sha256": "ec30a3218a1cb9f7a79bae3d979daa5c3436c8d75894dbb3ab5d2bbcf4641852"
+  },
+  {
+    "file": "data\\processed\\sms_seed0_val_cal_idx.npy",
+    "size_bytes": 2360,
+    "sha256": "98459380d70a707e9681a40d814030ee65a216491ad14f29b91c86e89982ae13"
+  },
+  {
+    "file": "data\\processed\\sms_seed0_val_fit_idx.npy",
+    "size_bytes": 4592,
+    "sha256": "f3c2cd671c8ebe74dc96c51cad3e793a95ca20d16a3718c202a9039fe0468ace"
+  },
+  {
+    "file": "data\\processed\\sms_seed1_test_idx.npy",
+    "size_bytes": 6824,
+    "sha256": "b51ed0e5605f66c17cc28588599094693e8d8b6c187cb1647b88d4071dcdda5d"
+  },
+  {
+    "file": "data\\processed\\sms_seed1_train_idx.npy",
+    "size_bytes": 31344,
+    "sha256": "a14be7bea59938e0d3b13ef7e2a053b4f176f903d0931633ca07f157f8f17505"
+  },
+  {
+    "file": "data\\processed\\sms_seed1_val_cal_idx.npy",
+    "size_bytes": 2360,
+    "sha256": "89a696aafb9c72ca599d8490134e90059fa90acec63cb8eb6ff462b84e3e5984"
+  },
+  {
+    "file": "data\\processed\\sms_seed1_val_fit_idx.npy",
+    "size_bytes": 4576,
+    "sha256": "499c1b62893a16e8929b075edfa552a33bad2dc6b97c48f5ec3f660323ce1778"
+  },
+  {
+    "file": "data\\processed\\sms_seed2_test_idx.npy",
+    "size_bytes": 6816,
+    "sha256": "343b2db8c63d6db904ae510aab8ba6f51928d48a0f71064d98146d51a03a227b"
+  },
+  {
+    "file": "data\\processed\\sms_seed2_train_idx.npy",
+    "size_bytes": 31344,
+    "sha256": "80d378c9c6058d2297defe83dc03d8490aa5371b09a8135e6e8b969c7df4fc1c"
+  },
+  {
+    "file": "data\\processed\\sms_seed2_val_cal_idx.npy",
+    "size_bytes": 2352,
+    "sha256": "4a1258b153872ac84b7b1f33e96bd6e61c87191219a3c8222b9e88f7eb181909"
+  },
+  {
+    "file": "data\\processed\\sms_seed2_val_fit_idx.npy",
+    "size_bytes": 4592,
+    "sha256": "e655f1aded005f073e5b2db568bafc0906cd2ee5a453530255eea39c834bea85"
+  },
+  {
+    "file": "data\\processed\\sms_seed3_test_idx.npy",
+    "size_bytes": 6824,
+    "sha256": "076f11b206300b4b1f99fa460cfe1f8fedeaf82bd322126ba6c93447dc1a15d8"
+  },
+  {
+    "file": "data\\processed\\sms_seed3_train_idx.npy",
+    "size_bytes": 31336,
+    "sha256": "969edb65658b0015427b634c7584c456317aa0c58245d2d9dfccdf6792fa4a9f"
+  },
+  {
+    "file": "data\\processed\\sms_seed3_val_cal_idx.npy",
+    "size_bytes": 2360,
+    "sha256": "9ffa6da9d22ee54e45bf03f0ffd5f12aad0b9e833b4037c8cf40cc888bbfe12b"
+  },
+  {
+    "file": "data\\processed\\sms_seed3_val_fit_idx.npy",
+    "size_bytes": 4584,
+    "sha256": "85a129ed38d57a351b19f55e3e34c556ff96221f22417a1b012d5ec808ba843f"
+  },
+  {
+    "file": "data\\processed\\sms_seed4_test_idx.npy",
+    "size_bytes": 6824,
+    "sha256": "ecb163cfe23cf6a5d14cab296e1d6213cbed9b732e81c45de3013412781955ec"
+  },
+  {
+    "file": "data\\processed\\sms_seed4_train_idx.npy",
+    "size_bytes": 31336,
+    "sha256": "b2fcde075ef776a8af6750ff83b4568b06cd2025ab6f5dcbcef9b8b255d62efd"
+  },
+  {
+    "file": "data\\processed\\sms_seed4_val_cal_idx.npy",
+    "size_bytes": 2360,
+    "sha256": "9b182c4a63c906b28bf07caa728420a7d73d1b72f53947d0646093c45a4d9477"
+  },
+  {
+    "file": "data\\processed\\sms_seed4_val_fit_idx.npy",
+    "size_bytes": 4584,
+    "sha256": "ae3c4aecca41ebc3accd39474ae40d03d5fa71e12c506f17b754b6e676d83b12"
+  },
+  {
+    "file": "data\\processed\\uci_seed0_test_idx.npy",
+    "size_bytes": 13392,
+    "sha256": "aed6f0034fc7dabfde17ddfdb27de0fb346fe0c67744b48d8ecd6ab555b88b92"
+  },
+  {
+    "file": "data\\processed\\uci_seed0_train_idx.npy",
+    "size_bytes": 62056,
+    "sha256": "67d3eaf6ac57e526d735a82020384c83ea1bd443be588e99d1e260d7de3f0662"
+  },
+  {
+    "file": "data\\processed\\uci_seed0_val_cal_idx.npy",
+    "size_bytes": 4528,
+    "sha256": "082302ab4c728de97dcb7e0befe98fac6ebda80317134a8eb34345062e9959c5"
+  },
+  {
+    "file": "data\\processed\\uci_seed0_val_fit_idx.npy",
+    "size_bytes": 8976,
+    "sha256": "847c8efdecf31250bcc64f3554b43c1d20839db48fc539779b6e5ede26c3ae93"
+  },
+  {
+    "file": "data\\processed\\uci_seed1_test_idx.npy",
+    "size_bytes": 13456,
+    "sha256": "0d75bb1f2f8c85f6572e72759b828a8c3c90f0d04d1bc4672c65fcd3c54c5a3d"
+  },
+  {
+    "file": "data\\processed\\uci_seed1_train_idx.npy",
+    "size_bytes": 62008,
+    "sha256": "2214c3e95dbef89b11972e7da8a867b20735412c287e7fbb132d3f02db96e834"
+  },
+  {
+    "file": "data\\processed\\uci_seed1_val_cal_idx.npy",
+    "size_bytes": 4544,
+    "sha256": "1a8c9ac3211fdce003c2fb87089dc4253077087669dcb36eadb9dc6b9dec6e0b"
+  },
+  {
+    "file": "data\\processed\\uci_seed1_val_fit_idx.npy",
+    "size_bytes": 8944,
+    "sha256": "a509395601abc48b3a6dccf568f8117d8b75e812574846ff1c3aa300c6b64572"
+  },
+  {
+    "file": "data\\processed\\uci_seed2_test_idx.npy",
+    "size_bytes": 13392,
+    "sha256": "c7983f541627f553f32892fb76f51f2d7a2d901e40573c5181fe373a5d306873"
+  },
+  {
+    "file": "data\\processed\\uci_seed2_train_idx.npy",
+    "size_bytes": 62032,
+    "sha256": "70c23e02e666acb53111670923f60a023b6e04ea04eaa6b29d826a6f64326ff7"
+  },
+  {
+    "file": "data\\processed\\uci_seed2_val_cal_idx.npy",
+    "size_bytes": 4600,
+    "sha256": "8180e7de06cb25b85aca6f8d24cabdb63accde41d82e1f8d38ba4c85cf70dc95"
+  },
+  {
+    "file": "data\\processed\\uci_seed2_val_fit_idx.npy",
+    "size_bytes": 8928,
+    "sha256": "622f4eeea805056b3426a131996116e4393dbd016aabbb5ebfa96444db8af94b"
+  },
+  {
+    "file": "data\\processed\\uci_seed3_test_idx.npy",
+    "size_bytes": 13392,
+    "sha256": "4fb5345bec3934f2d28175bbf87d4fce48c61fd40d83d8048195f3e0acea596c"
+  },
+  {
+    "file": "data\\processed\\uci_seed3_train_idx.npy",
+    "size_bytes": 62088,
+    "sha256": "c5b9059064e731d357a465dedca771cc408b27c5c1dd9e886a82ac227821ccc0"
+  },
+  {
+    "file": "data\\processed\\uci_seed3_val_cal_idx.npy",
+    "size_bytes": 4544,
+    "sha256": "0f041f5dd9112b5e63246be8b444fce6cafc42a98392462494261a84edd1a1e6"
+  },
+  {
+    "file": "data\\processed\\uci_seed3_val_fit_idx.npy",
+    "size_bytes": 8928,
+    "sha256": "7959bc9d414a6654b0e397414ca24547975ccfeeeea9395ed3b1fdd97819d0e6"
+  },
+  {
+    "file": "data\\processed\\uci_seed4_test_idx.npy",
+    "size_bytes": 13408,
+    "sha256": "b48c2927012cffa81aad430a1fbdb907a4cbad1cfe5deabee5b8f032c8af84a3"
+  },
+  {
+    "file": "data\\processed\\uci_seed4_train_idx.npy",
+    "size_bytes": 62064,
+    "sha256": "cb592077cbd1b32243d77cb514fc496663d0396b9f05ec009e9293a703c46f3e"
+  },
+  {
+    "file": "data\\processed\\uci_seed4_val_cal_idx.npy",
+    "size_bytes": 4528,
+    "sha256": "eda5e028d9d346ddd8d9c61b90f79b943bccb3b12d5503abcc0e4a75acd2bbff"
+  },
+  {
+    "file": "data\\processed\\uci_seed4_val_fit_idx.npy",
+    "size_bytes": 8952,
+    "sha256": "977e318c13bf3f3ed7451553780df599ae96adff9797741200d733f3eb644b4e"
+  },
+  {
+    "file": "data\\processed\\ulb_seed0_test_idx.npy",
+    "size_bytes": 341896,
+    "sha256": "e5d9597300bde9d727f4c59cf9a4c1cb060b756026144b420f29129a062b8370"
+  },
+  {
+    "file": "data\\processed\\ulb_seed0_train_idx.npy",
+    "size_bytes": 1595040,
+    "sha256": "8599d7417d692d01b33f3c693dd942aaaa7251b31b7d5868b5ee0b755928fd68"
+  },
+  {
+    "file": "data\\processed\\ulb_seed0_val_cal_idx.npy",
+    "size_bytes": 171048,
+    "sha256": "67575073e27078d739953cd4472497151fe3f75251bb69ad7ee45cd98baa636c"
+  },
+  {
+    "file": "data\\processed\\ulb_seed0_val_fit_idx.npy",
+    "size_bytes": 170984,
+    "sha256": "d4338679d323bc775edc889bfc5966877f19dd778c3c65d105fc310e330e266f"
+  },
+  {
+    "file": "results\\audit_log_ieee.json",
+    "size_bytes": 26648,
+    "sha256": "c735ebeb3c0b73163be916043af45b382fd94b398c41df6d598c237fa96fd48e"
+  },
+  {
+    "file": "results\\audit_log_sms.json",
+    "size_bytes": 21775,
+    "sha256": "6bd4ef7c8f72274f75cc4c03463e399bc9114e9aa14409a428cb14428a1f3d66"
+  },
+  {
+    "file": "results\\audit_log_uci.json",
+    "size_bytes": 28658,
+    "sha256": "b6362599ca7d4b618885ec6e68f67d3b8a537a4cfe6503ced831f68967b6ab8e"
+  },
+  {
+    "file": "results\\audit_sms.json",
+    "size_bytes": 468,
+    "sha256": "03a336c6a83de5204ba892634e1fbd02fc4bb500574daabacd20237ea632333d"
+  },
+  {
+    "file": "results\\audit_tx.json",
+    "size_bytes": 2608,
+    "sha256": "f453fac2732a4acbfaa9b4e392ed2ecfd53c3cf81d2cb5ae2af18532a52c7d54"
+  },
+  {
+    "file": "results\\audit_uci.json",
+    "size_bytes": 4221,
+    "sha256": "ca9343827fb92ad6ac7f5ab400b2f45b22d3383d8d554241f1bf24797cf12514"
+  },
+  {
+    "file": "results\\eg_params_ieee.json",
+    "size_bytes": 1171,
+    "sha256": "56433b57a1695795852da1ce7b8ffe9ca9e7bd0579aadca94e0f3e848cf47999"
+  },
+  {
+    "file": "results\\eg_params_sms.json",
+    "size_bytes": 567,
+    "sha256": "aef8c8f320fdadc5d55437fff6941bf558386c36bf7bd14b248845b41b714da8"
+  },
+  {
+    "file": "results\\eg_params_uci.json",
+    "size_bytes": 1319,
+    "sha256": "39e928754afda1b7433eacc2705a0fb52331e03eb403c405580009efea185a6b"
+  },
+  {
+    "file": "results\\ieee_meta.json",
+    "size_bytes": 2175,
+    "sha256": "64dd93bcd249e4271815eba01727cfe81f28f9aebb78a5aeccf22c4e127fedd1"
+  },
+  {
+    "file": "results\\paysim_meta.json",
+    "size_bytes": 2378,
+    "sha256": "92f296fbd97cad3ad2dc5972b507e4713166c5cecbc15bda4fc429a055c1c6a8"
+  },
+  {
+    "file": "results\\perm_importance_paysim.json",
+    "size_bytes": 909,
+    "sha256": "d90fbc269ed8da34b0869aef95dd593f56e98ff2d78045ea76e034ffa7d04fb5"
+  },
+  {
+    "file": "results\\perm_importance_ulb.json",
+    "size_bytes": 2085,
+    "sha256": "53bd3b132ef129a53e3fac017a6499b5a1123e2fe7a743f0518c8e773792e4c8"
+  },
+  {
+    "file": "results\\preds_ieee.npz",
+    "size_bytes": 13221115,
+    "sha256": "867e68752dcc7536aaf92a3ad905be4fb9d928e45e2bb4fe8544ec3e735b1279"
+  },
+  {
+    "file": "results\\preds_paysim.npz",
+    "size_bytes": 15294290,
+    "sha256": "66bf841c5889fec89d25bc39a2adeb50edb7fa1eeffce77e51e9040120c93c3a"
+  },
+  {
+    "file": "results\\preds_sms.npz",
+    "size_bytes": 99096,
+    "sha256": "ec2b69a1d95bfa70e11b97d1f6906911425dd0e5a0dbe6b8f15bfe0768224385"
+  },
+  {
+    "file": "results\\preds_uci.npz",
+    "size_bytes": 146718,
+    "sha256": "dcc2b4174602bafdb28156f4dd975bb10ee144b226c489a84a49b1911a79205e"
+  },
+  {
+    "file": "results\\preds_ulb.npz",
+    "size_bytes": 918722,
+    "sha256": "80ab925303175c36019f7ac6e309e34923818b7cf2ca02e1b32127100496f9b9"
+  },
+  {
+    "file": "results\\rows_ieee.csv",
+    "size_bytes": 31575,
+    "sha256": "7082a990d5f54e39c456de17182f60d1bd37ac503947252ea24d39df1873d07a"
+  },
+  {
+    "file": "results\\rows_paysim.csv",
+    "size_bytes": 8828,
+    "sha256": "791ae771a5c267153de62b194a4c1808a916eff3bc56225cc27c7110f02ac7b8"
+  },
+  {
+    "file": "results\\rows_sms.csv",
+    "size_bytes": 23540,
+    "sha256": "dce320a3d0d5548965a67c1fa63803540c69fcc7a850b93107f7adbba26ad56f"
+  },
+  {
+    "file": "results\\rows_uci.csv",
+    "size_bytes": 32258,
+    "sha256": "2e635b6920affcbe18ec40d65ce9b2b32efb9ad3cf94a5a70d493d7eec75624b"
+  },
+  {
+    "file": "results\\rows_ulb.csv",
+    "size_bytes": 6759,
+    "sha256": "37e1515f506adc98f7ba638b926bab8bf82528272be57817d41f4d253890472d"
+  },
+  {
+    "file": "results\\scenarios_ieee.csv",
+    "size_bytes": 152442,
+    "sha256": "6e5270913b02d1678c64257dff68ab30347308ac87511636c0b1f55f11bec0e6"
+  },
+  {
+    "file": "results\\scenarios_sms.csv",
+    "size_bytes": 91950,
+    "sha256": "d869473a32ae4c0010559345ce819cf55341dc7ce568644dd3c412117f12ff6e"
+  },
+  {
+    "file": "results\\scenarios_uci.csv",
+    "size_bytes": 185093,
+    "sha256": "2e7e53b8cfdefd3ac8436feef63d3771d77f0297da4b3aa04541dbf45dbd00b4"
+  },
+  {
+    "file": "results\\sms_financial_subset.csv",
+    "size_bytes": 691,
+    "sha256": "fe463276a7b2a15835ff3f797c86d8c6be7a9e6a4c15c40a4ad783870a3ce175"
+  },
+  {
+    "file": "results\\sms_meta.json",
+    "size_bytes": 10316,
+    "sha256": "9099a66682ce78ea501e0452044e19dea5842e63e98e5e1d60ecea44ee627df9"
+  },
+  {
+    "file": "results\\sms_top_terms.json",
+    "size_bytes": 1328,
+    "sha256": "786335dfd945a3d4a0efc0a45f0cffe7ad64e0e9006f827c7cc1ef81ca6cf932"
+  },
+  {
+    "file": "results\\stats_ieee_seed0.json",
+    "size_bytes": 639,
+    "sha256": "733c8735adf7aa23c4adbc6606923e49748b50e3623a44b5b5680fca13e500a5"
+  },
+  {
+    "file": "results\\stats_ieee_seed1.json",
+    "size_bytes": 624,
+    "sha256": "b83df7fe4484c0b98353dabf68dbdc3bdca5c3cfdfabd443746cc22f00053b8d"
+  },
+  {
+    "file": "results\\stats_ieee_seed2.json",
+    "size_bytes": 628,
+    "sha256": "22b70afafc270b930d679b717edf16422424d32c300254c6a766a8030fffcee0"
+  },
+  {
+    "file": "results\\stats_ieee_seed3.json",
+    "size_bytes": 637,
+    "sha256": "04a73f71d75709c76cac41942dcb29a1d21952d5c3d2d112b5bab934d3987c8c"
+  },
+  {
+    "file": "results\\stats_ieee_seed4.json",
+    "size_bytes": 623,
+    "sha256": "c1da693b21a71bdcd5683a36245fd54a68ff8937e6b89f16c61c83d9586b3bc0"
+  },
+  {
+    "file": "results\\stats_sms_seed0.json",
+    "size_bytes": 635,
+    "sha256": "dca415ed4527afa62c428186d6cdab57cd1b0753f60256dcca4945cf69bb16ae"
+  },
+  {
+    "file": "results\\stats_sms_seed1.json",
+    "size_bytes": 621,
+    "sha256": "916a05d89081fe46428aa501f33874892053dd6141a8288a855df63cfe45d8ca"
+  },
+  {
+    "file": "results\\stats_sms_seed2.json",
+    "size_bytes": 562,
+    "sha256": "b49592a216420bb32aa8f85d40d6c281b95fc1968db278ef6d6a80702a1b3bb1"
+  },
+  {
+    "file": "results\\stats_sms_seed3.json",
+    "size_bytes": 633,
+    "sha256": "46d323889994523b98fd3dd37cf1a1621a0d9aa35c7c25e8c72aeab13aa8cb79"
+  },
+  {
+    "file": "results\\stats_sms_seed4.json",
+    "size_bytes": 647,
+    "sha256": "d0361cb9496402b6392ca842801c136e894b48908b5d7d8eb5edc7c81e6c8b3a"
+  },
+  {
+    "file": "results\\stats_uci_seed0.json",
+    "size_bytes": 638,
+    "sha256": "7384e0fff5ba2a6e119ca07e48e0957374bead85baebbb29a74c87d489848815"
+  },
+  {
+    "file": "results\\stats_uci_seed1.json",
+    "size_bytes": 633,
+    "sha256": "f9f1cac0c7fac206c2c5aa7528db965807baa564f6836fe904d7be8e0f469645"
+  },
+  {
+    "file": "results\\stats_uci_seed2.json",
+    "size_bytes": 639,
+    "sha256": "19e7dbd51001be30a67ac0c49178c5e2181e39cc7cc5d78d2c451a7e241f77a9"
+  },
+  {
+    "file": "results\\stats_uci_seed3.json",
+    "size_bytes": 635,
+    "sha256": "20feadf3eeb33299bc2155eb1e47562400112789c3ddadf696d43ef25e211ea7"
+  },
+  {
+    "file": "results\\stats_uci_seed4.json",
+    "size_bytes": 628,
+    "sha256": "e35ac8cf66ad3e631b0650af54ec6df0c32b6ef6d77becfabbec622b54292ba2"
+  },
+  {
+    "file": "results\\uci_duplicate_leakage.csv",
+    "size_bytes": 9536,
+    "sha256": "33a26ed13542ff25096be0e00b728d85d91c78f935f08405a1011d8fb2ca87ea"
+  },
+  {
+    "file": "results\\uci_meta.json",
+    "size_bytes": 10493,
+    "sha256": "ccd970179bb507efe13ef25eb24cfb88e9c8c0be9b3852d2b671d0e812cac5c0"
+  },
+  {
+    "file": "results\\ulb_meta.json",
+    "size_bytes": 2236,
+    "sha256": "685df2af2f5045571a7cea275069ce249861e89a44044d7f59f7e85d1ae4476f"
+  },
+  {
+    "file": "figures\\cm_ieee.pdf",
+    "size_bytes": 23727,
+    "sha256": "c4bedd628377a1d418512038b51cda086e3ba0ed6349a31969ecf8f5b163a561"
+  },
+  {
+    "file": "figures\\cm_ieee.png",
+    "size_bytes": 207785,
+    "sha256": "0090077ca84293da31f799183fe102e705d5289ecb2ed39f80e3d56dee92ff6d"
+  },
+  {
+    "file": "figures\\cm_paysim.pdf",
+    "size_bytes": 18600,
+    "sha256": "911039ac21117299b9dface214ce608125df87568c3bcd266accded247cee890"
+  },
+  {
+    "file": "figures\\cm_paysim.png",
+    "size_bytes": 86671,
+    "sha256": "b5149572eac5c209f58bbe60f48263e77f53528da2bbff0e5564aafd67696608"
+  },
+  {
+    "file": "figures\\cm_sms.pdf",
+    "size_bytes": 22178,
+    "sha256": "0ff185dc1d37c5d4114e2f43d822d5aa4d17ed7f9fe2f3754f832a8d6fd7c775"
+  },
+  {
+    "file": "figures\\cm_sms.png",
+    "size_bytes": 120183,
+    "sha256": "7f353c72c3fe5da9e59144291a4b4afe5ddd59bec14e58f8595eb2bec37582a3"
+  },
+  {
+    "file": "figures\\cm_uci.pdf",
+    "size_bytes": 23556,
+    "sha256": "aa59e5f3c7e19f653452ffe04e5e73d646410c670336a62d4ed3285873250983"
+  },
+  {
+    "file": "figures\\cm_uci.png",
+    "size_bytes": 201296,
+    "sha256": "7107e92f03a404fde739d5416483c84f03c40ee5374ba18ca80b278e9ac1124c"
+  },
+  {
+    "file": "figures\\cm_ulb.pdf",
+    "size_bytes": 18417,
+    "sha256": "cac58479ba7739932eb8b58485ab6c5ac0827296008b1118473032f4034e8c0a"
+  },
+  {
+    "file": "figures\\cm_ulb.png",
+    "size_bytes": 79737,
+    "sha256": "e4df28badd82ef70d8b1aaa9f962cc714cf30cab110fa11a0fcf460fa14e3970"
+  },
+  {
+    "file": "figures\\corr_uci.pdf",
+    "size_bytes": 30260,
+    "sha256": "407d4ac1eaeb8b0c06a35ac4d163f4596739a9b51a67e9daf3ecf5738e3fe6a4"
+  },
+  {
+    "file": "figures\\corr_uci.png",
+    "size_bytes": 216530,
+    "sha256": "2d175d2f3f4e6f4f4cec6d2ca243decd8d42ff8901a837b5ac9e315bbc0ecfa1"
+  },
+  {
+    "file": "figures\\cost_ieee.pdf",
+    "size_bytes": 19458,
+    "sha256": "61885da34b86bcca80ebe4dd8498d9a59e5df5709dcb813596f9be900d830742"
+  },
+  {
+    "file": "figures\\cost_ieee.png",
+    "size_bytes": 91991,
+    "sha256": "0977821e29ec8a0bd93f39acfb3fa619bcf95ca35b5b1ced21973aac0fc5cf80"
+  },
+  {
+    "file": "figures\\cost_paysim.pdf",
+    "size_bytes": 16781,
+    "sha256": "165e76f667e597d301428cc01662f8eef9c9ff32d84b4eae7414fc1db788ce6f"
+  },
+  {
+    "file": "figures\\cost_paysim.png",
+    "size_bytes": 47661,
+    "sha256": "278364bca254a006213159041deafb9a30fe5c03b13657432d89aad5caa4c536"
+  },
+  {
+    "file": "figures\\cost_sms.pdf",
+    "size_bytes": 19744,
+    "sha256": "388ab993b59c8d0e14fed29aeb2b560a5d3dcef85502bcf9652dae136ce8cc09"
+  },
+  {
+    "file": "figures\\cost_sms.png",
+    "size_bytes": 100660,
+    "sha256": "174f4eb0b9395da97db13f415b513be5c64e631f9f48dbefbc0774f9ba61135b"
+  },
+  {
+    "file": "figures\\cost_uci.pdf",
+    "size_bytes": 19806,
+    "sha256": "a9fa19f276ccc9f1b2cba8741b2a6059ad58f3e1ae9e84f7aab1abaf0ef26b07"
+  },
+  {
+    "file": "figures\\cost_uci.png",
+    "size_bytes": 96463,
+    "sha256": "afcd80e80d9200f7ffc83ec3b04bd73b5c7527c49a2ecaed2af7d13251aead0f"
+  },
+  {
+    "file": "figures\\cost_ulb.pdf",
+    "size_bytes": 16814,
+    "sha256": "15134794dd959f32cca71a6b732ba9e7f75db8d1c7e7d917efbbf2ff6fa06fe8"
+  },
+  {
+    "file": "figures\\cost_ulb.png",
+    "size_bytes": 49744,
+    "sha256": "cf318ef15ca95ba7d3effb060cf52676812f10e8c0cabc769a37a18f69572527"
+  },
+  {
+    "file": "figures\\drift_windows.pdf",
+    "size_bytes": 22538,
+    "sha256": "300a8eff42276816bd94b88266faaa5ee3dace0a09221dba852ff67c47d94e2c"
+  },
+  {
+    "file": "figures\\drift_windows.png",
+    "size_bytes": 108859,
+    "sha256": "5b3e1a01fa6182162f710bbc6c8267f67ce01213ad87004c19a958fe36e05556"
+  },
+  {
+    "file": "figures\\faithfulness.pdf",
+    "size_bytes": 16482,
+    "sha256": "cffedad677420a54d32b40d4c37305276365d47ec4b3d74ea35d0da367bc371b"
+  },
+  {
+    "file": "figures\\faithfulness.png",
+    "size_bytes": 39443,
+    "sha256": "962f799230abb9faf64adb14f21356322c600760fe5bf50cc92f94baa9d1d271"
+  },
+  {
+    "file": "figures\\gates_ieee.pdf",
+    "size_bytes": 14804,
+    "sha256": "d642413841aa5eebe7ff55ea7824709913e30d3b7071462802a010eae5414d50"
+  },
+  {
+    "file": "figures\\gates_ieee.png",
+    "size_bytes": 47685,
+    "sha256": "ef7644e519db8a72c1e57a1d6425fd6da08da5f06e9a626e533d63cb4e8fdb99"
+  },
+  {
+    "file": "figures\\gates_sms.pdf",
+    "size_bytes": 15684,
+    "sha256": "4f141dad340794e32bbc249f70f4794edec16940754e63062ec338976ac52308"
+  },
+  {
+    "file": "figures\\gates_sms.png",
+    "size_bytes": 47494,
+    "sha256": "95bf6cdcfbbf20a6776eaa15e0f04eb1ac0c1c4145ec662fac7abe5da4b1397e"
+  },
+  {
+    "file": "figures\\gates_uci.pdf",
+    "size_bytes": 15795,
+    "sha256": "79f2b858f171cf361b958f427caf5f2ab198c1ec014010f4176a2a13f71371d2"
+  },
+  {
+    "file": "figures\\gates_uci.png",
+    "size_bytes": 50858,
+    "sha256": "64c6963ed423096b63e3b159f462052ec7737cd60696f8f72586adaec8d3a6d6"
+  },
+  {
+    "file": "figures\\hist_scores_ieee.pdf",
+    "size_bytes": 18450,
+    "sha256": "01041a026e9394c35439ab972e92bbba94d0e39172f1b804bc693f69eca5dcaa"
+  },
+  {
+    "file": "figures\\hist_scores_ieee.png",
+    "size_bytes": 42456,
+    "sha256": "6956c07a34651de3fb1b7c67a6301890e6cf1e43609c77c1bc5c2a7baa292ef3"
+  },
+  {
+    "file": "figures\\hist_scores_paysim.pdf",
+    "size_bytes": 18115,
+    "sha256": "dbdc37dac44a7e4282ed12eaadef3457d1d44b9bf510c3ca7e7abb5fbdb3edde"
+  },
+  {
+    "file": "figures\\hist_scores_paysim.png",
+    "size_bytes": 46495,
+    "sha256": "6c162d3169eacca8fd82414c8a7acd15d14911212ac00dff938e68ccd2c85ac8"
+  },
+  {
+    "file": "figures\\hist_scores_sms.pdf",
+    "size_bytes": 17486,
+    "sha256": "0090bcc25a7c3eb61baf0becaaaeb0ebbe5c8fde86f7295e8cb3412c5abdf6e3"
+  },
+  {
+    "file": "figures\\hist_scores_sms.png",
+    "size_bytes": 39698,
+    "sha256": "889b9281bdcca3f4c4eaacf9b7ba4597da1d915c306c5700db1e46669baf39b5"
+  },
+  {
+    "file": "figures\\hist_scores_uci.pdf",
+    "size_bytes": 17926,
+    "sha256": "01dfcfd8321dfcd1185e2fc809c089ecb8ce0e3229d93eaacac4898e900e07b7"
+  },
+  {
+    "file": "figures\\hist_scores_uci.png",
+    "size_bytes": 40433,
+    "sha256": "e23122e5a863d84ec9511daf5760832ab18181b9a7ca7901f1cbda683644bd8b"
+  },
+  {
+    "file": "figures\\hist_scores_ulb.pdf",
+    "size_bytes": 17655,
+    "sha256": "71a7c8bf68a6a9aec22686fff23c8800eb4295f593eb77a9bd4b5e3f768ab2fc"
+  },
+  {
+    "file": "figures\\hist_scores_ulb.png",
+    "size_bytes": 43224,
+    "sha256": "4ea68ea561cfd9d7f325c4f5b3527061bb87c8ffa4c847c87dbde20d47cbaf33"
+  },
+  {
+    "file": "figures\\ieee_amount_hist.pdf",
+    "size_bytes": 17107,
+    "sha256": "17c045e30d9a107dedb10279383e66afe2b164ff4ce95e9bfa62fe7df75b0ce4"
+  },
+  {
+    "file": "figures\\ieee_amount_hist.png",
+    "size_bytes": 38931,
+    "sha256": "5e60e69cc9168ffe343d1d24f4b741c2a5e3c0e1263a8e0df24e2204b0438d76"
+  },
+  {
+    "file": "figures\\ieee_fraud_rate_time.pdf",
+    "size_bytes": 15728,
+    "sha256": "de8de48cd31e92f2abcc81852fe4a32619f87238d75d23015e684328cbdb15b2"
+  },
+  {
+    "file": "figures\\ieee_fraud_rate_time.png",
+    "size_bytes": 60648,
+    "sha256": "bbaf8ba2c6de37387b0c9ed195f3a88489546d33fe9363884b9c486121cec8be"
+  },
+  {
+    "file": "figures\\ieee_missingness.pdf",
+    "size_bytes": 19834,
+    "sha256": "d16d439920fcc2c09ab341765f0364a563a69d1976a001cd424f97913b445d4f"
+  },
+  {
+    "file": "figures\\ieee_missingness.png",
+    "size_bytes": 92442,
+    "sha256": "a99479baae2a19c29f3d886e577a76b643c483fe8795f2d3d713f378b034f166"
+  },
+  {
+    "file": "figures\\ieee_variability.pdf",
+    "size_bytes": 20542,
+    "sha256": "e7890216ec1bf724c38e63a7d29e68bd0ef488c991550d49b4aa17d01c5c51f7"
+  },
+  {
+    "file": "figures\\ieee_variability.png",
+    "size_bytes": 96949,
+    "sha256": "52bb0b800cff913bd650eccbb7ec2b5e659650961654bc85940a3e32e90c403d"
+  },
+  {
+    "file": "figures\\importance_paysim.pdf",
+    "size_bytes": 20926,
+    "sha256": "b5f0a725eacadb67a8f2fee07dd4156f53b84e55ce4d8bd5ae18b23e7f437939"
+  },
+  {
+    "file": "figures\\importance_paysim.png",
+    "size_bytes": 65821,
+    "sha256": "7d5ee61a02593adc30521768a1f25d4313fc7a5c9c925fd43f6698181c4fe12e"
+  },
+  {
+    "file": "figures\\importance_ulb.pdf",
+    "size_bytes": 17616,
+    "sha256": "6bddcfb85a022f8d3670448573e0913beba7f1d3ef1a6c3fbb27f54699a13368"
+  },
+  {
+    "file": "figures\\importance_ulb.png",
+    "size_bytes": 53377,
+    "sha256": "5c202eb6e9018ec06b151f39e60a2789c98f973c18db5e38bf7e4e0e984fb43e"
+  },
+  {
+    "file": "figures\\operating_points.pdf",
+    "size_bytes": 22111,
+    "sha256": "ec410df58ab57b39eb2bd0a157c357ca9f5fbdca8538d2149fdb83b1528920b5"
+  },
+  {
+    "file": "figures\\operating_points.png",
+    "size_bytes": 53389,
+    "sha256": "d4c8c42edf255d7b0e786f61f21c4cc5bbe6bb647620b5ea4c072055fc3a5654"
+  },
+  {
+    "file": "figures\\paysim_amount_hist.pdf",
+    "size_bytes": 16503,
+    "sha256": "1dea19b39681fea68e0337d6cc2c1973b9f163dbf81b16df6bd84b9f0a221e14"
+  },
+  {
+    "file": "figures\\paysim_amount_hist.png",
+    "size_bytes": 36481,
+    "sha256": "a363d71c831d75e432140cc45790f9e06502145e523878a736356b2621c5da26"
+  },
+  {
+    "file": "figures\\paysim_leakage.pdf",
+    "size_bytes": 15257,
+    "sha256": "b56380365b8c5701906cbd76f5da7953978ca99d40f1371d59128acc5cf099c4"
+  },
+  {
+    "file": "figures\\paysim_leakage.png",
+    "size_bytes": 36832,
+    "sha256": "2344bbf97c07d9431edf2023e1bad2fcdefface23006366c6e3ea9dad3281ed5"
+  },
+  {
+    "file": "figures\\paysim_time.pdf",
+    "size_bytes": 23411,
+    "sha256": "de8bbfd8d0831eae1dcaad7092b96ca468f5d873afb36bbc6cd182a9e7d536a3"
+  },
+  {
+    "file": "figures\\paysim_time.png",
+    "size_bytes": 260929,
+    "sha256": "546a3fdc12581a9dd7e5716be6dbb1b63191cd0ccc5659b20899406f3e9ef288"
+  },
+  {
+    "file": "figures\\pie_ieee_classes.pdf",
+    "size_bytes": 13809,
+    "sha256": "e9c4bb6756dea664d2c46147916b9d9c01dea67e36d81d7596502f4508e24cba"
+  },
+  {
+    "file": "figures\\pie_ieee_classes.png",
+    "size_bytes": 33833,
+    "sha256": "36201235b43810cca986b0cffd965d7b0b9b3366be63cc50e2d5aa3cb0600f51"
+  },
+  {
+    "file": "figures\\pie_ieee_identity.pdf",
+    "size_bytes": 14282,
+    "sha256": "808a0fd04a56998483ba849b7b0022054a59af108fed4e9202ddd5e7ddb0c01d"
+  },
+  {
+    "file": "figures\\pie_ieee_identity.png",
+    "size_bytes": 36337,
+    "sha256": "ae3287ec42bcb56757170a10f4e80d0ddb3e7536826fa9d0b0322ce856619868"
+  },
+  {
+    "file": "figures\\pie_paysim_classes.pdf",
+    "size_bytes": 12784,
+    "sha256": "1510eed524befbe46d1fa7bb07e802734b801ac84f8263f1b9c9e963331064ea"
+  },
+  {
+    "file": "figures\\pie_paysim_classes.png",
+    "size_bytes": 29728,
+    "sha256": "79f00f4a7587403b6d3669c09b12fe8a10fe8738b762fb2edd447ba99650f3bd"
+  },
+  {
+    "file": "figures\\pie_paysim_fraud_types.pdf",
+    "size_bytes": 15755,
+    "sha256": "b7899629dc8220567c85e18b148702ba783b7a74e9d3ae171483d4cb0c67a532"
+  },
+  {
+    "file": "figures\\pie_paysim_fraud_types.png",
+    "size_bytes": 36047,
+    "sha256": "cc75025d8a3c7727d4b51152858935e0585d6d21c4aa41de4e95bd78653fe9b9"
+  },
+  {
+    "file": "figures\\pie_paysim_types.pdf",
+    "size_bytes": 18054,
+    "sha256": "ec2eaeb8cc71be22a88f7051edc107bfdd9867d0c1c3e5076ca5831f1fb25b2b"
+  },
+  {
+    "file": "figures\\pie_paysim_types.png",
+    "size_bytes": 65300,
+    "sha256": "a7c3acbae1766d7d2e7f2adf4ae7b7fb304e598553fd9505b89d57d390f39135"
+  },
+  {
+    "file": "figures\\pie_policy_ieee.pdf",
+    "size_bytes": 14431,
+    "sha256": "85e9db896f95b2e66a85b5fa82cb7065e65cfa2fbf3fd4ec0be3ac64fd18d4b1"
+  },
+  {
+    "file": "figures\\pie_policy_ieee.png",
+    "size_bytes": 43248,
+    "sha256": "b5c616656aac5f623520257844d98b05e6ecdf8d41bd54e7a91f41c05970f698"
+  },
+  {
+    "file": "figures\\pie_policy_sms.pdf",
+    "size_bytes": 14043,
+    "sha256": "f1b69e00ff01234a81a76f79ca6af102f54d226f99eba1a7bf42bb04725ee1a0"
+  },
+  {
+    "file": "figures\\pie_policy_sms.png",
+    "size_bytes": 43639,
+    "sha256": "53c13ef624fd8e76e54d76b035fa2b228b1d8a92a023e0717691363061889625"
+  },
+  {
+    "file": "figures\\pie_policy_uci.pdf",
+    "size_bytes": 14162,
+    "sha256": "ff6ea9393dd9e25b8712eea7922027d711a0763b831ab74931f3edc79a212103"
+  },
+  {
+    "file": "figures\\pie_policy_uci.png",
+    "size_bytes": 45630,
+    "sha256": "29b7a96652ef6a92f46224ae348a2149c61fab6dedfe7dcde833a2b938ae5ac9"
+  },
+  {
+    "file": "figures\\pie_sms_classes.pdf",
+    "size_bytes": 12528,
+    "sha256": "5f96eca9c0688adb2f0e834a7ea3ed34c98f1f1a379212fe9a78e107ba6bf9f1"
+  },
+  {
+    "file": "figures\\pie_sms_classes.png",
+    "size_bytes": 33765,
+    "sha256": "993e24232ebd051ef4cc44de1f3259d62e91f9d44acc417fe285aa979e1d96a3"
+  },
+  {
+    "file": "figures\\pie_uci_classes.pdf",
+    "size_bytes": 13028,
+    "sha256": "db88ada43f4c77ed81455221c3d2c229d36848af15d6ad2a579a13d977d39e72"
+  },
+  {
+    "file": "figures\\pie_uci_classes.png",
+    "size_bytes": 37051,
+    "sha256": "ee64e23ec27c2499d68f1836434dab56b9a5ef70e9cf1096d2862bffa26dfced"
+  },
+  {
+    "file": "figures\\pie_uci_duplicates.pdf",
+    "size_bytes": 14582,
+    "sha256": "a8b7c24435046a1b860dc1a2711b3ec5d43dbd815f99753765bcff3a1e82263e"
+  },
+  {
+    "file": "figures\\pie_uci_duplicates.png",
+    "size_bytes": 41012,
+    "sha256": "ba8850e217509f73f9805623bb5735d24a8d9cf3b8e0d56d3e793833020bdf4c"
+  },
+  {
+    "file": "figures\\pie_ulb_classes.pdf",
+    "size_bytes": 12873,
+    "sha256": "87faac38f2dd8254f4dda20ab42b6a0cb9f480f53e8c7d4a699aa977f3408eff"
+  },
+  {
+    "file": "figures\\pie_ulb_classes.png",
+    "size_bytes": 30245,
+    "sha256": "a00fbfb9716e5f0c66acc7bd6baad1bdf36c6d6d7e5bb7dfb08ee60c654b0c8a"
+  },
+  {
+    "file": "figures\\pr_ieee.pdf",
+    "size_bytes": 134662,
+    "sha256": "240ec1301c1a723ca6d75038df0c14f349f5c485a90ac824e35cd7db744da803"
+  },
+  {
+    "file": "figures\\pr_ieee.png",
+    "size_bytes": 101008,
+    "sha256": "120a2716c5058ceb56a2bbbcb3f3fa17861e4fda5720263b80424faf091aac62"
+  },
+  {
+    "file": "figures\\pr_paysim.pdf",
+    "size_bytes": 29230,
+    "sha256": "2678f8183fe9a3c7278ba3f70083539fa49f8834a316283272ff7c44dbc5a1fa"
+  },
+  {
+    "file": "figures\\pr_paysim.png",
+    "size_bytes": 54037,
+    "sha256": "95d817d99925e5d977064f710c197f338d9120dfa32d570e4f5d2cf0e6a490b1"
+  },
+  {
+    "file": "figures\\pr_sms.pdf",
+    "size_bytes": 17260,
+    "sha256": "a1973f978ac53a3b7fbca39af40b9447541c26e38c1ca323b09274dab68ec288"
+  },
+  {
+    "file": "figures\\pr_sms.png",
+    "size_bytes": 44035,
+    "sha256": "8016c2845623c2660db1150901c0285712d405f99839994bfa24a7068be6bbfb"
+  },
+  {
+    "file": "figures\\pr_uci.pdf",
+    "size_bytes": 21778,
+    "sha256": "f74a0a082fd2dfff1f669cb7ec3c2a9b92c5ceced3d3cdaa8b5e65ca363c97c2"
+  },
+  {
+    "file": "figures\\pr_uci.png",
+    "size_bytes": 64804,
+    "sha256": "70588a5ea1944c01b4104eba462c8b919e9a44ac90c26fb5a602f57baa92ac81"
+  },
+  {
+    "file": "figures\\pr_ulb.pdf",
+    "size_bytes": 14730,
+    "sha256": "1a96d69c1f4c62dcf7a9e2f5e1b75560b8de7dc698514cfbbb73b3300701613a"
+  },
+  {
+    "file": "figures\\pr_ulb.png",
+    "size_bytes": 50107,
+    "sha256": "d43d9cde0c3804e4dd8e79bea26ed932101f8b4f12d17d4194bf2e07e4a01e1a"
+  },
+  {
+    "file": "figures\\recal_budget.pdf",
+    "size_bytes": 26993,
+    "sha256": "c1d8e914ef7ad2551a6e598c75665cf922496d1cd4c8658c3217b7eec844b501"
+  },
+  {
+    "file": "figures\\recal_budget.png",
+    "size_bytes": 165606,
+    "sha256": "78eb53b3059f7bf59213c9b137a0c6ca019e37b8e768f355f0850b9cc0f68b45"
+  },
+  {
+    "file": "figures\\reliability_ieee.pdf",
+    "size_bytes": 20033,
+    "sha256": "33959d9d99b48b87b5b7fd8ae6abd2e26e716f5962a084c96d3884664d9d034a"
+  },
+  {
+    "file": "figures\\reliability_ieee.png",
+    "size_bytes": 97955,
+    "sha256": "58ab794e2dcae0172a059933d08bf899b56fc0c4dbf454a61fde524d0ff785bc"
+  },
+  {
+    "file": "figures\\reliability_paysim.pdf",
+    "size_bytes": 16787,
+    "sha256": "17e517eecd3b3aea6e05bce9170de545e1b018b26aa0848638e21e0307be0161"
+  },
+  {
+    "file": "figures\\reliability_paysim.png",
+    "size_bytes": 98792,
+    "sha256": "af13eb693e9c5d5f6de14bc9ffdc30b3af1cf591783dc0d8f6fddb96066f8361"
+  },
+  {
+    "file": "figures\\reliability_sms.pdf",
+    "size_bytes": 20323,
+    "sha256": "7ae6e5d0471df09de93fb8160aeebd100caf45e1d32f3245d9fc01bfb849176c"
+  },
+  {
+    "file": "figures\\reliability_sms.png",
+    "size_bytes": 74214,
+    "sha256": "a289c5a23845a92c67fa22d59c1e5e6f5f3eb86330aeadf49279b3a11ed39697"
+  },
+  {
+    "file": "figures\\reliability_uci.pdf",
+    "size_bytes": 19610,
+    "sha256": "e52b40024f11916332bc85c9c22ab62e9a120bdf12f26f55b679aab95bc9379e"
+  },
+  {
+    "file": "figures\\reliability_uci.png",
+    "size_bytes": 105509,
+    "sha256": "7873ed7193a4b7a7d1bbed7cd32e284bdf6f9248a822f4bcf6e4a4ba6bb04d47"
+  },
+  {
+    "file": "figures\\reliability_ulb.pdf",
+    "size_bytes": 15808,
+    "sha256": "cb3a5911614f1b6c2dc360b7e81ca903048f8181c6eb71490004ba46cc13cc3b"
+  },
+  {
+    "file": "figures\\reliability_ulb.png",
+    "size_bytes": 81655,
+    "sha256": "3266873e65b9d97ccfb9e233c30776249775041fe0d9bba4474abf7536330d53"
+  },
+  {
+    "file": "figures\\roc_ieee.pdf",
+    "size_bytes": 87179,
+    "sha256": "d5b629967fcab6095ca3409c2b79f6368371fcc61d52e76cb291aa39918f9dee"
+  },
+  {
+    "file": "figures\\roc_ieee.png",
+    "size_bytes": 101478,
+    "sha256": "bdcdb1cf6059a024d670808a66060dd0ab14a29940254a82a958ff59ab6377f7"
+  },
+  {
+    "file": "figures\\roc_paysim.pdf",
+    "size_bytes": 28659,
+    "sha256": "766e69d38f2082b9ebd769a2f34c991c21fe7369d8387b57d42bf6626e9847b4"
+  },
+  {
+    "file": "figures\\roc_paysim.png",
+    "size_bytes": 67497,
+    "sha256": "b02bc5e034ba0b7e85c4301d959a77574a80010d77af11ffb0e257b888d8cc2a"
+  },
+  {
+    "file": "figures\\roc_sms.pdf",
+    "size_bytes": 21199,
+    "sha256": "763cecf11dbe492b5daba6d7c2dd72e03fe736818fce7f14eea0843ed5f03ed6"
+  },
+  {
+    "file": "figures\\roc_sms.png",
+    "size_bytes": 59820,
+    "sha256": "0cf61135c7fa6fd8b3ac3a413d89acfb8ef356cf9791a8278f1c0cff1697cf82"
+  },
+  {
+    "file": "figures\\roc_uci.pdf",
+    "size_bytes": 21859,
+    "sha256": "5a06d588b14f382e07ca8f460108acd8e34296f7664f7dcc386954eff0fd6198"
+  },
+  {
+    "file": "figures\\roc_uci.png",
+    "size_bytes": 78332,
+    "sha256": "729fa5def267a4550c4ceea1382fa7d47fb97dd76eab3516597280c7594130a1"
+  },
+  {
+    "file": "figures\\roc_ulb.pdf",
+    "size_bytes": 18118,
+    "sha256": "af4eedf53b2a8dcfa3c6a8bd3acb8e310346f5b54c43fa8ee9101dda93e3c752"
+  },
+  {
+    "file": "figures\\roc_ulb.png",
+    "size_bytes": 62024,
+    "sha256": "342ffe6a88a2de2b9aed08e604eb556aa6a72722e974a2c9b7e6e47cc35d33bc"
+  },
+  {
+    "file": "figures\\scenarios_ieee.pdf",
+    "size_bytes": 17821,
+    "sha256": "9ea052f853fae52919dc5e50b3e41eb67cfaeb975fcdd03d4c757c15aebeee36"
+  },
+  {
+    "file": "figures\\scenarios_ieee.png",
+    "size_bytes": 104077,
+    "sha256": "e9c8cc718ee299b6b0a1dbf68dac3e8faaa729308b5d71bd8e431699d6859a91"
+  },
+  {
+    "file": "figures\\scenarios_sms.pdf",
+    "size_bytes": 20515,
+    "sha256": "2032bd1f2b190cf9458482c82ea3ed9a048951440f6b6411ed25f98fe1ba5479"
+  },
+  {
+    "file": "figures\\scenarios_sms.png",
+    "size_bytes": 96358,
+    "sha256": "146c991beb3c034f3d0952b5a5cb6f68428ce359a9f0baf1f4bd4d1d55ca0107"
+  },
+  {
+    "file": "figures\\scenarios_uci.pdf",
+    "size_bytes": 19314,
+    "sha256": "f7c3070411873ac8cf927b62c9ca3c14781bdfdeaba237e9df2df764e63da567"
+  },
+  {
+    "file": "figures\\scenarios_uci.png",
+    "size_bytes": 109812,
+    "sha256": "8751b0fc36694710a63be869ac7c94c369bbd112bda7201ee28824d7c542e8b4"
+  },
+  {
+    "file": "figures\\seeds_ieee.pdf",
+    "size_bytes": 17629,
+    "sha256": "8af43e2b9f4040a733481c65eba995f65bb4b402a494834a07f3a5c59741d836"
+  },
+  {
+    "file": "figures\\seeds_ieee.png",
+    "size_bytes": 74367,
+    "sha256": "cb0fb3491f82380376c3c54d592762f69413752adcbebd857baca34f2529c9de"
+  },
+  {
+    "file": "figures\\seeds_paysim.pdf",
+    "size_bytes": 14333,
+    "sha256": "3314e31e00d338ce56aad6c96b98f487fd3b08e05128f60de3bae4b5942f6612"
+  },
+  {
+    "file": "figures\\seeds_paysim.png",
+    "size_bytes": 39147,
+    "sha256": "6f3b7170e9a32a4ff63361719abd86568fabf2be79462076297a3fd695d108aa"
+  },
+  {
+    "file": "figures\\seeds_sms.pdf",
+    "size_bytes": 18855,
+    "sha256": "2f0113068b2ad4c47393a1f950085216b438bd975b5600cb57aa46e32baadff9"
+  },
+  {
+    "file": "figures\\seeds_sms.png",
+    "size_bytes": 75204,
+    "sha256": "530519b4252c0887e8ab8a16504066bc058ccfa81f25c1bf726f7ed0d1e88c72"
+  },
+  {
+    "file": "figures\\seeds_uci.pdf",
+    "size_bytes": 19344,
+    "sha256": "6d67e5a8691925b4078a4da246d76f4e279089426e118ce80792dd7b51b181b4"
+  },
+  {
+    "file": "figures\\seeds_uci.png",
+    "size_bytes": 85592,
+    "sha256": "0307488ee09187755c251fc051e0e3785d460fe1ea32212462846f3ba2dabf7c"
+  },
+  {
+    "file": "figures\\seeds_ulb.pdf",
+    "size_bytes": 13373,
+    "sha256": "1ed9cfe3f78e4e189c96996a23bca062463f562a46aade3a2ea4f2779dc8e991"
+  },
+  {
+    "file": "figures\\seeds_ulb.png",
+    "size_bytes": 44915,
+    "sha256": "aee58c35da3e214ef34f17c3cc5568c5cf47ee3b00ac14a08dda98525fb7bab6"
+  },
+  {
+    "file": "figures\\uci_dup_leakage.pdf",
+    "size_bytes": 17214,
+    "sha256": "377acff0f83393cd7dfbb5f488ec7e3ad1e3d548d1bfc98192d08714a1eeb5be"
+  },
+  {
+    "file": "figures\\uci_dup_leakage.png",
+    "size_bytes": 35082,
+    "sha256": "70df50f9ae215b5ea2acf475197d3821a3325814cfeaa5a499114ebdacd56c80"
+  },
+  {
+    "file": "figures\\uci_feature_label_corr.pdf",
+    "size_bytes": 21867,
+    "sha256": "0167548d6a3de74085b59e15175aee5fa74b8df0c17f6c4e233811d3da326b0a"
+  },
+  {
+    "file": "figures\\uci_feature_label_corr.png",
+    "size_bytes": 117504,
+    "sha256": "9e92b2fdc2624853f06dabf788dc30ec714859e0a683940f0bfd6c6dbb369580"
+  },
+  {
+    "file": "figures\\ulb_amount_hist.pdf",
+    "size_bytes": 15639,
+    "sha256": "b8ef0d78636e7999fd3ea9b7f51f35690d05f84b688ab27dc639458ae9a3418b"
+  },
+  {
+    "file": "figures\\ulb_amount_hist.png",
+    "size_bytes": 34448,
+    "sha256": "9b91446094a18d7446a69cadb538745ccee8d655cab93316976d54b6ffe721a4"
+  },
+  {
+    "file": "figures\\ulb_time_hist.pdf",
+    "size_bytes": 17356,
+    "sha256": "5f181ca4158e7179e45a22c199b0ade10964b7112fd95e78def10d8f403fe07c"
+  },
+  {
+    "file": "figures\\ulb_time_hist.png",
+    "size_bytes": 39783,
+    "sha256": "5b13623d43c362f7eae3f5902c5ac92744890815bae73c88c8ae27ab0955153c"
+  }
+]

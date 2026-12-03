@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "PhishCard-EG: an auditable evidence-gated pipeline for phishing and payment-card fraud detection"
+repository-code: "https://github.com/KHAYAATI/Phish_Card_EG"
+authors:
+  - family-names: Khayati
+    given-names: Mohamed
+    affiliation: "Sultan Moulay Slimane University, FST Beni Mellal"
+  - family-names: Bourigue
+    given-names: Rachid
+    affiliation: "Sultan Moulay Slimane University, FST Beni Mellal"
+  - family-names: "Ait Omar"
+    given-names: Driss
+    affiliation: "Sultan Moulay Slimane University, FST Beni Mellal"
+  - family-names: Baslam
+    given-names: Mohamed
+    affiliation: "Sultan Moulay Slimane University, FST Beni Mellal"

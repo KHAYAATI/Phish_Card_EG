@@ -1,0 +1,159 @@
+\section{Results}\label{sec:results}
+\input{generated/t2_main.tex}
+\subsection{Detection with all evidence available}
+\cref{tab:main} reports test results, and \cref{fig:pr} shows the precision--recall curves.
+On \textbf{UCI}, the proposed \EGJ\ reaches AUPRC \RUCIEGJAuprc$\pm$\RUCIEGJAuprcSd. The
+concatenation GBDT reaches \RUCIconcathgbAuprc$\pm$\RUCIconcathgbAuprcSd\ and the
+ModDrop-trained GBDT \RUCIconcathgbmoddropAuprc$\pm$\RUCIconcathgbmoddropAuprcSd.
+Modality-only fusion (EG \RUCIEGAuprc, stacking \RUCIstackingAuprc, late averaging
+\RUCIlateaverageAuprc) is clearly weaker. The joint branch is therefore the component that
+recovers the cross-group feature interactions that late fusion discards. The gate itself
+does not add accuracy when all evidence is present. Against the strongest baseline, selected
+per seed on validation data, the paired bootstrap finds no significant AUPRC difference in
+\RUCIStatNull\ of 5 seeds. It finds a significant \emph{deficit} in \RUCIStatSigNeg\ seed and
+no significant gain (\cref{tab:stats}; mean $\Delta$AUPRC $=$ \RUCIStatMeanDelta).
+At the validation-fixed 1\% FPR operating point, \EGJ\ detects \RUCIEGJRec\ of phishing
+pages, compared with \RUCIconcathgbRec\ for the GBDT and \RUCIconcathgbmoddropRec\ for the
+ModDrop GBDT. On \textbf{SMS}, all fused models are within one standard deviation of each
+other: AUPRC \RSMSEGJAuprc\ for \EGJ, \RSMSstackingAuprc\ for stacking, and
+\RSMSconcattfidfwordcharlrAuprc\ for the word+character TF-IDF baseline. For SMS, \EGJ\
+coincides with EG because no joint branch is defined over text views of the same message.
+On \textbf{IEEE-CIS}, identity evidence is naturally absent for most test transactions.
+\EGJ\ reaches AUPRC \RIEEECISEGJAuprc$\pm$\RIEEECISEGJAuprcSd\ and AUROC
+\RIEEECISEGJAuroc, compared with \RIEEECISconcathgbAuprc\ / \RIEEECISconcathgbAuroc\ for
+the concatenation GBDT and \RIEEECISconcathgbmoddropAuprc\ / \RIEEECISconcathgbmoddropAuroc\
+for the ModDrop GBDT. Against the validation-selected strongest baseline (which changes from
+seed to seed), the AUPRC gain is significant in \RIEEECISStatSigPos\ of \RIEEECISStatNSeeds\
+seeds and not significant in the other \RIEEECISStatNull, with no significant deficit (mean
+$\Delta$AUPRC $=$ \RIEEECISStatMeanDelta). The AUROC is significantly higher in
+\RIEEECISStatAurocPos\ of \RIEEECISStatNSeeds\ seeds (mean $\Delta$AUROC $=$
+\RIEEECISStatMeanDeltaAuroc). The gains are small in absolute terms: \EGJ\ improves the
+ranking of the bulk of transactions consistently, and the top of the ranking only modestly.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_uci.pdf}\caption{UCI}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_sms.pdf}\caption{SMS}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_ieee.pdf}\caption{IEEE-CIS}\end{subfigure}
+\caption{Precision--recall curves on the test partitions (seed 0).}
+\label{fig:pr}
+\end{figure*}
+
+\input{generated/t3_ablation.tex}
+\subsection{Ablations}\label{sec:ablation}
+The ablations (\cref{tab:ablation}) separate the components. (i)~\emph{Joint branch}: removing
+it (\EGJ$\rightarrow$EG) lowers UCI AUPRC from \RUCIEGJAuprc\ to \RUCIEGAuprc; this is the
+largest effect we observe. (ii)~\emph{Gate} and (iii)~\emph{reliability term}: EG,
+EG-no-reliability and EG-no-gate are within one standard deviation on every dataset, so,
+\textbf{under natural availability, neither the gate nor the confidence-dependent
+reliability score yields a measurable gain}. (iv)~\emph{Calibration}: Platt scaling leaves
+the ranking unchanged by construction and changes the expected calibration error only
+slightly. On UCI, the ECE is \RUCIEGJEce\ for \EGJ, against \RUCIconcathgbmoddropEce\ for the
+ModDrop GBDT and \RUCIlateaverageEce\ for late averaging, which is badly calibrated.
+On IEEE-CIS, the joint branch again helps (EG \RIEEECISEGAuprc\ $\rightarrow$ \EGJ\
+\RIEEECISEGJAuprc), and all gated variants are close to one another.
+
+\input{generated/t4_scenarios.tex}
+\subsection{Missing evidence and early detection (C2, C3)}\label{sec:scen}
+\cref{tab:scenarios} and \cref{fig:scen} evaluate decisions when evidence groups are absent;
+thresholds are re-fixed on validation data with the same evidence pattern. On UCI, \EGJ\
+exceeds the concatenation GBDT in \RUCIScenWinVsHgb\ of \RUCIScenN\ scenarios and the
+ModDrop GBDT in \RUCIScenWinVsMod\ of \RUCIScenN. Under random dropout of each group
+($p{=}0.3$), its AUPRC is \RUCIRandEGJ, compared with \RUCIRandconcathgb\ for the GBDT and
+\RUCIRandconcathgbmoddrop\ for the ModDrop GBDT. The \emph{early, URL-only} scenario
+(\texttt{only:address\_bar}) corresponds to a decision taken before the page is fetched.
+In that scenario, and whenever a single group remains, the modality-only gate and stacking
+are best, because the joint branch is less accurate on one group than the dedicated encoder.
+Feature imputation is the weak point of concatenation under missing inputs. Without ModDrop
+training, the GBDT's AUPRC falls most when only domain reputation remains. On SMS, random
+view dropout lowers stacking (which imputes an absent logit as 0) more than EG, whose gate
+renormalises over the views that are present.
+On IEEE-CIS (\cref{fig:scen}, right), \EGJ\ exceeds the concatenation GBDT in
+\RIEEECISScenWinVsHgb\ of \RIEEECISScenN\ scenarios and the ModDrop GBDT in
+\RIEEECISScenWinVsMod. Under random dropout, it reaches \RIEEECISRandEGJ, compared with
+\RIEEECISRandconcathgb\ for the GBDT, \RIEEECISRandconcathgbmoddrop\ for the ModDrop GBDT
+and \RIEEECISRandstacking\ for stacking. The exception is the \texttt{only:identity\_device}
+scenario, in which device and identity attributes are the sole evidence: there the
+concatenation models are better, but every model is weak.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{../figures/scenarios_uci.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{../figures/scenarios_ieee.pdf}
+\caption{Test AUPRC by evidence scenario (seed 0) for UCI (left) and IEEE-CIS (right).}
+\label{fig:scen}
+\end{figure*}
+
+\input{generated/t5_stats.tex}
+\input{generated/t7_dup.tex}
+\subsection{Leakage case studies (C3)}\label{sec:leak}
+\paragraph{Duplicates (UCI)} With a naive stratified row split, \RdupRandFrac\% of test rows
+have an exact duplicate in the training data. The GBDT then reaches F1 \RdupRandF, compared
+with \RdupGroupF\ under our duplicate-aware split (\cref{tab:dup}; AUPRC \RdupRandAuprc\ vs
+\RdupGroupAuprc). The inflation is small in absolute terms because the classes are
+well separated. It is systematic across seeds, however, and it would affect any comparison
+between closely ranked models.
+\paragraph{Post-event features (PaySim)} With pre-authorisation features only, the random
+forest already reaches AUPRC \RPaySimconcatrfAuprc\ and the GBDT \RPaySimconcathgbAuprc.
+Adding the post-event balances raises the GBDT to \RPaySimPostconcathgbAuprc\
+(\cref{tab:tx}). The audit explains why the simulator is nearly separable before
+authorisation: \RpaysimFraudEmptied\% of fraudulent transactions empty the originating
+account, against \RpaysimLegitEmptied\% of legitimate ones. Near-perfect PaySim scores
+therefore reflect simulator mechanics. They are not evidence of a detector's real-world
+skill, and they must never be pooled with real-data results.
+
+\input{generated/t6_transactions.tex}
+\subsection{Transaction baselines (C5)}\label{sec:tx}
+On \textbf{ULB} (chronological split; only a few dozen frauds in the test block), the GBDT
+reaches AUPRC \RULBconcathgbAuprc\ and the random forest \RULBconcatrfAuprc; at a 1\%
+validation FPR, the GBDT recalls \RULBconcathgbRec\ of frauds (\cref{tab:tx}). These figures
+are far below the accuracy-centred numbers often quoted for this dataset~\cite{alarfaj2022credit}.
+The gap is expected under a temporal split with thresholds fixed on validation data. On
+PaySim, the temporal split also exposes a strong prior shift: fraud prevalence is several
+times higher in the last block than in training (\texttt{results/paysim\_meta.json}).
+
+\subsection{Calibration, decision policy and explanations (C4)}\label{sec:explain}
+\cref{fig:rel} shows the reliability diagrams. With thresholds fixed on \texttt{val\_cal}
+at 5\% and 1\% FPR, the UCI test pages fall into \emph{normal} (\RpolucinormalN\ pages,
+phishing rate \RpolucinormalRate), \emph{warning} (\RpoluciwarningN, rate
+\RpoluciwarningRate) and \emph{analyst review} (\RpolucianalystreviewN, rate
+\RpolucianalystreviewRate). On IEEE-CIS, the analyst-review tier holds \RpolieeeanalystreviewN\
+transactions with a fraud rate of \RpolieeeanalystreviewRate, against
+\RpolieeenormalRate\ in the normal tier. The gate re-weights the evidence as availability
+changes (\cref{fig:gates}). On UCI, with all groups present, the joint branch carries a mean
+gate weight of \RgateuciAlljoint. On IEEE-CIS, transaction-core evidence dominates
+(\RgateieeeAlltransactioncore\ when identity is present, \RgateieeePatABDtransactioncore\
+when it is absent), and the identity group receives \RgateieeeAllidentitydevice\ when
+available and exactly 0 otherwise. A typical UCI alert record is shown below. The fused
+logit decomposes into the joint-branch contribution (dominant) and small contributions from
+the four groups. The occlusion evidence names the certificate state, the anchor-URL ratio
+and the traffic rank as the strongest drivers. Every value in the record is computed by
+the deployed model, so none of it is generated text.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.36\textwidth]{../figures/reliability_uci.pdf}\hspace{2em}
+\includegraphics[width=0.36\textwidth]{../figures/reliability_ieee.pdf}\\[2pt]
+\includegraphics[width=\textwidth]{../figures/cm_ieee.pdf}
+\caption{Reliability diagrams (UCI, IEEE-CIS) and IEEE-CIS confusion matrices at the
+validation F1-optimal threshold (seed 0).}
+\label{fig:rel}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{../figures/gates_uci.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{../figures/gates_ieee.pdf}
+\caption{Distribution of gate weights $g_m$ over test rows in which group $m$ is available
+(left: UCI, right: IEEE-CIS; seed 0).}
+\label{fig:gates}
+\end{figure}
+
+\subsection{Cost}
+All models run on CPU (two cores). On IEEE-CIS, \EGJ\ needs \RIEEECISEGJLat\,ms per 1{,}000
+transactions, including every encoder and the joint branch, against
+\RIEEECISconcathgbLat\,ms for the single GBDT (UCI: \RUCIEGJLat\ vs \RUCIconcathgbLat\,ms).
+That is well under a millisecond per decision, so the added cost is compatible with
+authorisation-time budgets; details are in \texttt{figures/cost\_*.pdf}.
+
+\input{sections/closing.tex}

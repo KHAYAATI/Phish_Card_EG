@@ -1,0 +1,52 @@
+{
+  "availability_test_mean": {
+    "transaction_core": 1.0,
+    "vesta_V": 1.0,
+    "identity_device": 0.2107
+  },
+  "eg_params": {
+    "theta0": {
+      "transaction_core": 0.1323,
+      "vesta_V": -0.0361,
+      "identity_device": -0.0961
+    },
+    "theta1_confidence": {
+      "transaction_core": 0.1998,
+      "vesta_V": -0.2725,
+      "identity_device": -0.3152
+    },
+    "alpha": {
+      "transaction_core": 1.2202,
+      "vesta_V": 1.2022,
+      "identity_device": 1.2409
+    },
+    "beta": 0.8138,
+    "success": true,
+    "nit": 17,
+    "loss": 0.08549926940500854
+  },
+  "egj_params": {
+    "theta0": {
+      "transaction_core": 0.1031,
+      "vesta_V": -0.0283,
+      "identity_device": -0.0129,
+      "joint": -0.0618
+    },
+    "theta1_confidence": {
+      "transaction_core": 0.1588,
+      "vesta_V": -0.2908,
+      "identity_device": -0.2026,
+      "joint": -0.2548
+    },
+    "alpha": {
+      "transaction_core": 1.2348,
+      "vesta_V": 1.2144,
+      "identity_device": 1.2953,
+      "joint": 1.2353
+    },
+    "beta": 0.8563,
+    "success": true,
+    "nit": 15,
+    "loss": 0.08544107999725412
+  }
+}

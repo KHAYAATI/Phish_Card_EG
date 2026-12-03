@@ -1,0 +1,81 @@
+\section{Discussion}\label{sec:discussion}
+\paragraph{What the evidence gate does and does not buy} When all evidence is present, the
+gate does not clearly beat the best concatenation model. On UCI and SMS the fused score is
+statistically indistinguishable from it or slightly lower; on IEEE-CIS, \EGJ\ is
+significantly better in AUROC on every seed and in AUPRC on \RIEEECISStatSigPos\ of
+\RIEEECISStatNSeeds\ seeds, but the gains are below one AUPRC point (\cref{tab:stats}).
+Its main value lies elsewhere.
+(i)~It turns a set of encoders into a single decision function that remains valid for every
+evidence pattern. Absent groups receive weight exactly zero, without imputation.
+(ii)~It is the most robust option under random or structured loss of evidence, as long as
+at least two groups remain (\cref{tab:scenarios}). (iii)~Every score decomposes exactly into
+per-group contributions, which is what an analyst or an auditor needs. The joint branch is
+what restores full-evidence accuracy. Its gate weight dominates when all groups are present
+and decreases when they are not (\cref{fig:gates}). This is the behaviour the design intends,
+and the audit log measures it directly.
+
+\paragraph{Early detection} At the URL-only stage, a dedicated URL encoder, exposed directly
+through the gate, is preferable to a joint model with masked inputs. A deployment can
+therefore keep the modality encoders and rely on the gate to choose between them and the
+joint branch as more evidence arrives. Thresholds can be re-fixed on validation data for
+each evidence stage, so that the false-positive budget is controlled at every stage.
+
+\paragraph{Benchmarks and leakage} Two of the five public corpora have properties that can
+silently inflate results. UCI has massive duplication; PaySim fraud is nearly separable from
+pre-authorisation balances, so every competent model saturates. Neither problem is visible
+from aggregate scores; both appear immediately in the audits. Our protocol fixes thresholds
+on validation data, uses temporal or duplicate-aware splits, and selects baselines on
+validation data. It is deliberately conservative, and it is the reason the improvements
+reported here are modest.
+
+\section{Limitations, Ethics and Reproducibility}\label{sec:limits}
+\paragraph{Limitations} (1)~\emph{No end-to-end chain}: the public datasets are unpaired,
+so we make no claim about predicting payment fraud from phishing evidence (Task~C). A
+paired, consented dataset from a bank partner is required for that. (2)~\emph{Proxy
+labels}: UCI features are rule-derived and dated; SMS labels are spam/ham, not card
+phishing. The financial-term subset is a lexicon match, not ground truth. (3)~\emph{No
+temporal information} exists for UCI and SMS, so we cannot claim temporal or campaign-level
+generalisation for Task~A. (4)~\emph{No cross-corpus evaluation for Task A}: no locally
+available independent corpus shares the UCI feature semantics. \texttt{.old.arff} is
+differently encoded, and PhreshPhish was not available locally; this experiment is
+\emph{pending}. (5)~\emph{Simulated data}: PaySim results describe the simulator, not real
+mobile-money fraud. (6)~\emph{Models}: graph and sequence encoders were not evaluated,
+because no meaningful entity graph exists in the phishing data and no GPU was available.
+SHAP was not used. (7)~\emph{Design iteration}: the joint branch was introduced after a
+single smoke run on UCI (seed~0). All results reported here come from later, frozen runs,
+but a fully pre-registered design would be stronger.
+
+\paragraph{Ethics} Only public, anonymised research datasets were used. No live phishing
+content was fetched or executed, and no personal data, card numbers, CVVs or OTPs were
+processed or released. Released artefacts contain derived indices, hashes and predictions
+only. An automated system that blocks payments or users affects real people. We therefore
+recommend human review for the \emph{analyst review} tier, periodic recalibration, and
+monitoring of false-positive rates across customer segments.
+
+\paragraph{Reproducibility} The repository contains the package, a notebook with the full
+code inlined, unit tests, configuration, the split index files with their SHA-256 hashes,
+manifests of the original and derived files, per-seed results, all figures, and the scripts
+that generate every table and number in this paper from those results. The exact command
+sequence is \texttt{scripts/run\_full\_chain.sh}.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+We studied early, evidence-aware detection for card-targeted phishing and payment fraud
+under a deliberately strict protocol. An evidence gate combined with a joint branch matched
+the best concatenation models when all evidence was present (with a small but mostly
+significant gain on IEEE-CIS). It was more robust when
+evidence groups were missing, gave exact per-group explanations, and was close to calibrated
+after Platt scaling. The gate's confidence-dependent reliability term and the gate itself
+brought no measurable gain under natural availability, and we report this negative result as
+such. Future work should build a paired, consented phishing-to-payment dataset; evaluate on
+time-stamped web corpora such as PhreshPhish~\cite{dalton2025phreshphish} with campaign-level
+splits; and test graph encoders where genuine entity relations exist~\cite{liu2021pick}.
+
+\section*{Declarations}
+\noindent\textbf{Funding:} [to be completed by the authors]. \textbf{Conflicts of interest:}
+[to be completed by the authors]. \textbf{Data availability:} all datasets are public (URLs
+and DOIs in \cref{sec:data}). \textbf{Code availability:} code, notebook, manifests and
+results accompany this article [repository URL to be added].
+\textbf{Use of AI assistance:} an AI assistant (Claude, Anthropic) was used to write code,
+run experiments and draft the text under the authors' direction. All numbers were generated
+by the released code, and all references were checked against publisher or indexing
+records. The authors must review and take responsibility for the final content.

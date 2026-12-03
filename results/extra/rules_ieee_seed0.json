@@ -1,0 +1,90 @@
+{
+  "modality_evidence": [
+    {
+      "rule": "logit_transaction_core <= -3.28 AND logit_vesta_V <= -2.16 AND logit_transaction_core <= -3.63",
+      "predicts_tier": 0,
+      "test_support": 0.7939061424007405,
+      "test_confidence": 0.9998151439744045
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core <= -1.27 AND logit_vesta_V <= -1.26",
+      "predicts_tier": 1,
+      "test_support": 0.1150698230997618,
+      "test_confidence": 0.3734916118905131
+    },
+    {
+      "rule": "logit_transaction_core <= -3.28 AND logit_vesta_V <= -2.16 AND logit_transaction_core > -3.63",
+      "predicts_tier": 0,
+      "test_support": 0.0469175105270882,
+      "test_confidence": 0.9877285851780558
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core > -1.27 AND logit_transaction_core > -0.771",
+      "predicts_tier": 2,
+      "test_support": 0.020613901400977637,
+      "test_confidence": 0.968236582694414
+    },
+    {
+      "rule": "logit_transaction_core <= -3.28 AND logit_vesta_V > -2.16",
+      "predicts_tier": 1,
+      "test_support": 0.010058590442645714,
+      "test_confidence": 0.08866442199775533
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core > -1.27 AND logit_transaction_core <= -0.771",
+      "predicts_tier": 2,
+      "test_support": 0.007258892990596177,
+      "test_confidence": 0.6174183514774495
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core <= -1.27 AND logit_vesta_V > -1.26",
+      "predicts_tier": 2,
+      "test_support": 0.006175139138189905,
+      "test_confidence": 0.43327239488117003
+    }
+  ],
+  "with_joint": [
+    {
+      "rule": "logit_transaction_core <= -3.28 AND logit_joint <= -2.8 AND logit_vesta_V <= -2.03",
+      "predicts_tier": 0,
+      "test_support": 0.8374707894469469,
+      "test_confidence": 0.9995551601423488
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core <= -1.27 AND logit_joint <= -1.29",
+      "predicts_tier": 1,
+      "test_support": 0.11457310258407559,
+      "test_confidence": 0.3771800177357375
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core > -1.27 AND logit_joint > -1.33",
+      "predicts_tier": 2,
+      "test_support": 0.022183086666440886,
+      "test_confidence": 0.9842239185750636
+    },
+    {
+      "rule": "logit_transaction_core <= -3.28 AND logit_joint > -2.8",
+      "predicts_tier": 1,
+      "test_support": 0.008150732098305505,
+      "test_confidence": 0.1440443213296399
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core <= -1.27 AND logit_joint > -1.29",
+      "predicts_tier": 2,
+      "test_support": 0.0066718596538761134,
+      "test_confidence": 0.5194585448392555
+    },
+    {
+      "rule": "logit_transaction_core > -3.28 AND logit_transaction_core > -1.27 AND logit_joint <= -1.33",
+      "predicts_tier": 2,
+      "test_support": 0.005689707725132929,
+      "test_confidence": 0.4583333333333333
+    },
+    {
+      "rule": "logit_transaction_core <= -3.28 AND logit_joint <= -2.8 AND logit_vesta_V > -2.03",
+      "predicts_tier": 0,
+      "test_support": 0.005260721825222113,
+      "test_confidence": 0.9871244635193133
+    }
+  ]
+}

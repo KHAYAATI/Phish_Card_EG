@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{IEEE-CIS, seed 0: rules of the modality-level surrogate (sorted by test support). Logits are encoder log-odds; \texttt{avail\_identity\_device} is 1 when identity evidence exists.}
+\label{tab:rules}
+\footnotesize
+\begin{tabular}{p{11.5cm}lcc}
+\toprule
+IF & THEN tier & Support & Confidence \\
+\midrule
+logit\_transaction\_core $\le$ -3.28 $\wedge$ logit\_vesta\_V $\le$ -2.16 $\wedge$ logit\_transaction\_core $\le$ -3.63 & normal & 0.794 & 1.000 \\
+logit\_transaction\_core $>$ -3.28 $\wedge$ logit\_transaction\_core $\le$ -1.27 $\wedge$ logit\_vesta\_V $\le$ -1.26 & warning & 0.115 & 0.373 \\
+logit\_transaction\_core $\le$ -3.28 $\wedge$ logit\_vesta\_V $\le$ -2.16 $\wedge$ logit\_transaction\_core $>$ -3.63 & normal & 0.047 & 0.988 \\
+logit\_transaction\_core $>$ -3.28 $\wedge$ logit\_transaction\_core $>$ -1.27 $\wedge$ logit\_transaction\_core $>$ -0.771 & review & 0.021 & 0.968 \\
+logit\_transaction\_core $\le$ -3.28 $\wedge$ logit\_vesta\_V $>$ -2.16 & warning & 0.010 & 0.089 \\
+logit\_transaction\_core $>$ -3.28 $\wedge$ logit\_transaction\_core $>$ -1.27 $\wedge$ logit\_transaction\_core $\le$ -0.771 & review & 0.007 & 0.617 \\
+logit\_transaction\_core $>$ -3.28 $\wedge$ logit\_transaction\_core $\le$ -1.27 $\wedge$ logit\_vesta\_V $>$ -1.26 & review & 0.006 & 0.433 \\
+\bottomrule
+\end{tabular}
+\end{table*}

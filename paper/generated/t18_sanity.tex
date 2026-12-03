@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Single-feature sanity baselines: the raw column (and orientation) with the best validation AUPRC, applied unchanged to the test data. UCI: mean over 5 seeds (most frequent feature shown); others: fixed split. Best model: mean test AUPRC of EG-J (UCI, SMS, IEEE-CIS) or of the random forest (ULB, PaySim).}
+\label{tab:sanity}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llccc}
+\toprule
+Data & Feature & AUROC & AUPRC & Best model AUPRC \\
+\midrule
+UCI-Phish & \texttt{URL\_of\_Anchor} & 0.877 & 0.834 & 0.991 \\
+SMS & \texttt{n\_digits} & 0.969 & 0.927 & 0.990 \\
+IEEE-CIS & \texttt{V201} & 0.709 & 0.258 & 0.532 \\
+ULB & \texttt{V12} & 0.883 & 0.663 & 0.753 \\
+PaySim & \texttt{hour\_of\_day} & 0.693 & 0.018 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

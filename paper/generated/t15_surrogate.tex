@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Fidelity of the depth-3 rule surrogate of the three-tier policy on test rows (mean over 5 seeds). Inputs: availability flags and group logits, optionally with the joint-branch logit. Majority: accuracy of always predicting the most frequent tier.}
+\label{tab:surrogate}
+\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{llccc}
+\toprule
+Data & Inputs & Accuracy & Macro-F1 & Majority \\
+\midrule
+UCI-Phish & groups & 0.796 & 0.684 & 0.537 \\
+UCI-Phish & groups + joint & 0.943 & 0.860 & 0.537 \\
+SMS & groups & 0.909 & 0.766 & 0.822 \\
+IEEE-CIS & groups & 0.934 & 0.800 & 0.918 \\
+IEEE-CIS & groups + joint & 0.933 & 0.807 & 0.918 \\
+\bottomrule
+\end{tabular}}
+\end{table}

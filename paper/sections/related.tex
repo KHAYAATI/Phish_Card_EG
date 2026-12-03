@@ -1,0 +1,57 @@
+\section{Related work}\label{sec:related}
+\paragraph{Phishing and smishing detection} Feature-based detectors use rule-derived address-bar,
+HTML/JavaScript and domain features; the UCI Phishing Websites corpus
+\citep{mohammad2012assessment,uci_phishing} popularised this approach
+\citep{mohammad2014predicting}. URL-only learners trade content for speed
+\citep{sahingoz2019machine}. Reference-based visual systems identify the impersonated brand and
+are explainable by design \citep{lin2021phishpedia,abdelnabi2020visualphishnet}. Deep pipelines
+have been deployed in distributed settings \citep{mughaid2022intelligent}, and hybrid CNN--LSTM
+models with attention have been proposed for SMS phishing \citep{bourigue2025combating}. Recent
+benchmark work stresses leakage-minimised splits and realistic base rates
+\citep{dalton2025phreshphish}, and cross-corpus evaluation shows that operating points fixed on
+one corpus do not transfer \citep{khayati2026adaptphish}. Short-message corpora such as the SMS
+Spam Collection \citep{almeida2011sms,uci_sms} are widely used, although spam is not the same as
+bank phishing.
+
+\paragraph{Card fraud detection} Realistic modelling of fraud-detection systems emphasises
+concept drift, verification latency and precision on the alerts that analysts can review
+\citep{dalpozzolo2018realistic}. Feature aggregation \citep{bahnsen2016feature}, deep ensembles
+\citep{alarfaj2022credit,mienye2023ensemble,zioviris2022multistage} and graph models
+\citep{liu2021pick} have been studied, and digital twins and federated learning have been
+discussed as integration paths \citep{chatterjee2024digital}. Accuracy above 99\% on the ULB
+benchmark is uninformative at a \RulbPrev\% fraud rate \citep{saito2015precision}, and
+undersampling distorts probabilities \citep{dalpozzolo2015calibrating}.
+
+\paragraph{Fusion under missing modalities} Early, late and model-level fusion are surveyed by
+\citet{baltrusaitis2019multimodal}. Gating is related to mixtures of experts
+\citep{jacobs1991adaptive}; stacking learns combination weights on held-out predictions
+\citep{wolpert1992stacked}. ModDrop \citep{neverova2016moddrop} randomly drops modalities during
+training so that a model remains usable with any subset. We adopt this idea for decision-time
+evidence availability and add a confidence-dependent reliability term.
+
+\paragraph{Shift, recalibration and monitoring} Concept drift and its detection are surveyed by
+\citet{gama2014survey}. Incremental learners for streams separate novelties from anomalies before
+deciding to update \citep{melgargarcia2023novelties}, and variability between data sources or
+collection periods can invalidate models trained on pooled data \citep{saez2021potential}. Under
+pure prior shift, posteriors can be re-weighted from unlabelled data by expectation maximisation
+\citep{saerens2002adjusting}; split-conformal prediction gives finite-sample, distribution-free
+guarantees on error rates under exchangeability \citep{angelopoulos2023conformal}. We use both to
+re-establish a false-positive budget after deployment.
+
+\paragraph{Explanation quality} Additive attributions such as SHAP \citep{lundberg2017unified} are
+widely used, but an attribution is only useful if it is faithful to the model. Deletion
+(perturbation) curves are a standard faithfulness test \citep{samek2017evaluating}; association
+rules have been proposed to score feature-attribution methods \citep{troncosogarcia2025metric};
+and combining statistical, visual and rule-based explanations improves their usability
+\citep{ullah2025novel}. \citet{vinuesa2026explainable} argue that explanations in engineering
+should be validated against domain knowledge rather than accepted at face value. Our
+contribution here is practical: when the model is trained for absent evidence, the coalition
+values needed for exact modality-level Shapley values are available without imputation.
+
+\paragraph{Gap} The literature supports three statements: phishing and transaction fraud are
+usually modelled separately; leakage inflates reported results in both areas; and modality
+dropout helps under missing inputs in other domains. It does not establish that evidence-gated
+fusion improves detection at a fixed FPR, that its operating points survive temporal shift, or
+that its explanations are faithful. These are the hypotheses tested here. No public dataset
+pairs phishing events with the resulting transactions, so the end-to-end chain remains open
+(\cref{sec:limits}).

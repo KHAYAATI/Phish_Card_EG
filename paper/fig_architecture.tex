@@ -1,0 +1,41 @@
+% Architecture of the PhishCard-EG pipeline (TikZ).
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, fill=#1},
+  box/.default=white, arr/.style={-{Latex[length=2mm]}, thick}]
+\node[box=gray!10, text width=27mm] (data) {Timestamped observation\\(URL, page, message,\\transaction, identity)};
+\node[box=blue!8, text width=24mm, right=of data, yshift=11mm] (m1) {Evidence group 1\\encoder $f_1\!\to\!\ell_1$};
+\node[box=blue!8, text width=24mm, below=1.5mm of m1] (m2) {Evidence group 2\\encoder $f_2\!\to\!\ell_2$};
+\node[box=blue!8, text width=24mm, below=1.5mm of m2] (mM) {Evidence group $M$\\encoder $f_M\!\to\!\ell_M$};
+\node[box=orange!12, text width=24mm, below=1.5mm of mM] (joint) {Joint branch (all\\features, ModDrop)};
+\node[box=gray!10, text width=22mm, right=of m2, yshift=-4mm] (avail) {Availability\\mask $a_m\!\in\!\{0,1\}$};
+\node[box=green!10, text width=30mm, right=of avail] (gate) {Evidence gate\\$g_m=\frac{a_m e^{s_m}}{\sum_j a_j e^{s_j}}$\\$s_m=\theta_{m0}+\theta_{m1}|\ell_m|$};
+\node[box=green!10, text width=25mm, right=of gate] (fuse) {Fused logit\\$z=\sum_m g_m\alpha_m\ell_m+\beta$};
+\node[box=yellow!15, text width=22mm, right=of fuse, yshift=8mm] (cal) {Platt calibration\\(val\_cal)};
+\node[box=red!10, text width=22mm, below=3mm of cal] (pol) {Policy: normal /\\warning / review};
+\node[box=purple!10, text width=22mm, below=3mm of pol] (aud) {Audit: $g_m\alpha_m\ell_m$,\\modality Shapley,\\rule surrogate};
+\node[box=cyan!10, text width=22mm, above=3mm of cal] (mon) {Monitor: score PSI,\\alarm rate; label-budget\\conformal re-threshold};
+\draw[arr] (data.east) -- ++(3mm,0) |- (m1.west);
+\draw[arr] (data.east) -- ++(3mm,0) |- (m2.west);
+\draw[arr] (data.east) -- ++(3mm,0) |- (mM.west);
+\draw[arr] (data.east) -- ++(3mm,0) |- (joint.west);
+\foreach \n in {m1,m2,mM,joint} \draw[arr] (\n.east) -- (avail.west);
+\draw[arr] (avail) -- (gate);
+\draw[arr] (gate) -- (fuse);
+\draw[arr] (fuse.east) -- ++(3mm,0) |- (cal.west);
+\draw[arr] (cal) -- (pol);
+\draw[arr] (fuse.south) |- (aud.west);
+\draw[arr] (cal) -- (mon);
+\end{tikzpicture}}
+\caption{PhishCard-EG pipeline. Every evidence group is encoded separately and gated by its
+availability at decision time and by a learned reliability score; a joint branch trained with
+modality dropout restores cross-group interactions. The calibrated score drives a three-tier
+policy whose thresholds are fixed at target false-positive rates. The audit record contains
+the exact gate decomposition, exact modality-level Shapley values and a rule surrogate; the
+monitor tracks label-free drift signals and supports re-thresholding from a small budget of
+confirmed legitimate cases. Only groups measured on the same observation are fused.}
+\label{fig:arch}
+\end{figure*}

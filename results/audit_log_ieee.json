@@ -1,0 +1,1015 @@
+{
+  "policy_thresholds": {
+    "thr_warning": 0.0880142376898019,
+    "thr_review": 0.2787429076903208
+  },
+  "policy_counts": {
+    "normal": 81463,
+    "warning": 4558,
+    "analyst_review": 2560
+  },
+  "policy_stats": {
+    "normal": {
+      "n": 81463,
+      "fraud_or_phish_rate": 0.012791083068386874
+    },
+    "warning": {
+      "n": 4558,
+      "fraud_or_phish_rate": 0.13624396665204036
+    },
+    "analyst_review": {
+      "n": 2560,
+      "fraud_or_phish_rate": 0.5546875
+    }
+  },
+  "gate_summary_by_availability_pattern": {
+    "modalities_order": [
+      "transaction_core",
+      "vesta_V",
+      "identity_device",
+      "joint"
+    ],
+    "patterns": {
+      "1101": {
+        "n": 69913,
+        "mean_gate": {
+          "transaction_core": 0.8038266246735108,
+          "vesta_V": 0.09459110971988006,
+          "identity_device": 0.0,
+          "joint": 0.10158226560660895
+        }
+      },
+      "1111": {
+        "n": 18668,
+        "mean_gate": {
+          "transaction_core": 0.6201018994101429,
+          "vesta_V": 0.10766103103207465,
+          "identity_device": 0.16523079548227387,
+          "joint": 0.10700627407550854
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": 3540433,
+      "score": 0.994086,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6302,
+          "logit_contribution": 3.8075
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.0804,
+          "logit_contribution": 0.3863
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2259,
+          "logit_contribution": -0.1919
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0635,
+          "logit_contribution": 0.4166
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 85.0,
+            "contribution": 4.2423
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.9398
+          },
+          {
+            "feature": "C4",
+            "value": 21.0,
+            "contribution": 0.7973
+          },
+          {
+            "feature": "card2",
+            "value": 130.0,
+            "contribution": 0.6043
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 54.224998474121094,
+            "contribution": 0.6008
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3495231,
+      "score": 0.993556,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6521,
+          "logit_contribution": 3.8148
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.069,
+          "logit_contribution": 0.3925
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2215,
+          "logit_contribution": -0.2993
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0575,
+          "logit_contribution": 0.4212
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 32.0,
+            "contribution": 3.0236
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.548
+          },
+          {
+            "feature": "D3",
+            "value": 5.0,
+            "contribution": 0.7847
+          },
+          {
+            "feature": "C11",
+            "value": 12.0,
+            "contribution": 0.6743
+          },
+          {
+            "feature": "C2",
+            "value": 43.0,
+            "contribution": 0.442
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3545361,
+      "score": 0.993111,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6502,
+          "logit_contribution": 3.6725
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.0538,
+          "logit_contribution": 0.3671
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2551,
+          "logit_contribution": -0.152
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.041,
+          "logit_contribution": 0.372
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 5.0,
+            "contribution": 2.5261
+          },
+          {
+            "feature": "C2",
+            "value": 5.0,
+            "contribution": 1.3154
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.1639
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 300.0,
+            "contribution": 1.1562
+          },
+          {
+            "feature": "card2",
+            "value": 327.0,
+            "contribution": 1.1115
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3556851,
+      "score": 0.993088,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6769,
+          "logit_contribution": 3.8436
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.0449,
+          "logit_contribution": 0.347
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2299,
+          "logit_contribution": -0.3433
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0484,
+          "logit_contribution": 0.4089
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 6.0,
+            "contribution": 3.2445
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 300.0,
+            "contribution": 1.8938
+          },
+          {
+            "feature": "C2",
+            "value": 6.0,
+            "contribution": 1.478
+          },
+          {
+            "feature": "C11",
+            "value": 6.0,
+            "contribution": 1.0052
+          },
+          {
+            "feature": "card2",
+            "value": 111.0,
+            "contribution": 0.8223
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3540431,
+      "score": 0.993008,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.5957,
+          "logit_contribution": 3.3794
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.085,
+          "logit_contribution": 0.3855
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2471,
+          "logit_contribution": 0.0538
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0722,
+          "logit_contribution": 0.4256
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 85.0,
+            "contribution": 4.747
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.9953
+          },
+          {
+            "feature": "C4",
+            "value": 21.0,
+            "contribution": 0.9466
+          },
+          {
+            "feature": "addr2",
+            "value": null,
+            "contribution": 0.6141
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 54.224998474121094,
+            "contribution": 0.5919
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3499499,
+      "score": 0.992406,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.594,
+          "logit_contribution": 2.6631
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.1254,
+          "logit_contribution": 0.4438
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.188,
+          "logit_contribution": 0.55
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0926,
+          "logit_contribution": 0.5015
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 119.0,
+            "contribution": 4.0755
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.412
+          },
+          {
+            "feature": "C4",
+            "value": 41.0,
+            "contribution": 1.3964
+          },
+          {
+            "feature": "C7",
+            "value": 41.0,
+            "contribution": 0.9143
+          },
+          {
+            "feature": "C11",
+            "value": 88.0,
+            "contribution": 0.8943
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3545324,
+      "score": 0.991856,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6324,
+          "logit_contribution": 3.0967
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.0465,
+          "logit_contribution": 0.3589
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2676,
+          "logit_contribution": 0.1954
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0535,
+          "logit_contribution": 0.4345
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 4.0,
+            "contribution": 2.2807
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 300.0,
+            "contribution": 1.9222
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.312
+          },
+          {
+            "feature": "C2",
+            "value": 4.0,
+            "contribution": 1.1608
+          },
+          {
+            "feature": "card2",
+            "value": 355.0,
+            "contribution": 0.945
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3556658,
+      "score": 0.99169,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6452,
+          "logit_contribution": 3.4774
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.0467,
+          "logit_contribution": 0.3513
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2582,
+          "logit_contribution": -0.176
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0499,
+          "logit_contribution": 0.4116
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 5.0,
+            "contribution": 3.2198
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 300.0,
+            "contribution": 1.8989
+          },
+          {
+            "feature": "C2",
+            "value": 5.0,
+            "contribution": 1.5289
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.0504
+          },
+          {
+            "feature": "C11",
+            "value": 5.0,
+            "contribution": 0.9713
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3540435,
+      "score": 0.991677,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.5889,
+          "logit_contribution": 3.2828
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.084,
+          "logit_contribution": 0.3856
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2504,
+          "logit_contribution": -0.0356
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0767,
+          "logit_contribution": 0.43
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 86.0,
+            "contribution": 4.818
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.8992
+          },
+          {
+            "feature": "C4",
+            "value": 21.0,
+            "contribution": 0.7973
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 0.721
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 54.224998474121094,
+            "contribution": 0.7008
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3540439,
+      "score": 0.991586,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.5857,
+          "logit_contribution": 3.1551
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.079,
+          "logit_contribution": 0.389
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2504,
+          "logit_contribution": 0.0654
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0849,
+          "logit_contribution": 0.4419
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 86.0,
+            "contribution": 4.5239
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.9661
+          },
+          {
+            "feature": "C4",
+            "value": 21.0,
+            "contribution": 0.7973
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 54.224998474121094,
+            "contribution": 0.7041
+          },
+          {
+            "feature": "C12",
+            "value": 54.0,
+            "contribution": 0.6396
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3545962,
+      "score": 0.991258,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6998,
+          "logit_contribution": 3.7709
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.0829,
+          "logit_contribution": 0.4531
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.1411,
+          "logit_contribution": -0.7148
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0762,
+          "logit_contribution": 0.5023
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 5.0,
+            "contribution": 2.7502
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 300.0,
+            "contribution": 1.5888
+          },
+          {
+            "feature": "C2",
+            "value": 5.0,
+            "contribution": 1.3875
+          },
+          {
+            "feature": "card2",
+            "value": 327.0,
+            "contribution": 1.017
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.013
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3572226,
+      "score": 0.991043,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.6051,
+          "logit_contribution": 2.2448
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.098,
+          "logit_contribution": 0.496
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.192,
+          "logit_contribution": 0.6807
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.1049,
+          "logit_contribution": 0.5647
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 5.0,
+            "contribution": 3.3541
+          },
+          {
+            "feature": "C2",
+            "value": 5.0,
+            "contribution": 1.8409
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 250.0,
+            "contribution": 1.5328
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.3787
+          },
+          {
+            "feature": "card2",
+            "value": 490.0,
+            "contribution": 1.002
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3572266,
+      "score": 0.990918,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.5951,
+          "logit_contribution": 2.2077
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.1305,
+          "logit_contribution": 0.4953
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.1715,
+          "logit_contribution": 0.7136
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.103,
+          "logit_contribution": 0.5552
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 5.0,
+            "contribution": 3.3541
+          },
+          {
+            "feature": "C2",
+            "value": 5.0,
+            "contribution": 1.8409
+          },
+          {
+            "feature": "TransactionAmt",
+            "value": 250.0,
+            "contribution": 1.5328
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.3787
+          },
+          {
+            "feature": "card2",
+            "value": 490.0,
+            "contribution": 1.002
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3499604,
+      "score": 0.990406,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.5634,
+          "logit_contribution": 3.0089
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.1075,
+          "logit_contribution": 0.3764
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2361,
+          "logit_contribution": 0.1011
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.093,
+          "logit_contribution": 0.4282
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 124.0,
+            "contribution": 4.6557
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.824
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.2641
+          },
+          {
+            "feature": "C2",
+            "value": 129.0,
+            "contribution": 0.9301
+          },
+          {
+            "feature": "C7",
+            "value": 41.0,
+            "contribution": 0.9143
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3499605,
+      "score": 0.990358,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.8563,
+      "modalities": {
+        "transaction_core": {
+          "available": true,
+          "gate_weight": 0.5657,
+          "logit_contribution": 2.9904
+        },
+        "vesta_V": {
+          "available": true,
+          "gate_weight": 0.1037,
+          "logit_contribution": 0.3834
+        },
+        "identity_device": {
+          "available": true,
+          "gate_weight": 0.2387,
+          "logit_contribution": 0.1022
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.0919,
+          "logit_contribution": 0.4333
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "transaction_core",
+        "top_features": [
+          {
+            "feature": "C1",
+            "value": 125.0,
+            "contribution": 4.655
+          },
+          {
+            "feature": "card3",
+            "value": 185.0,
+            "contribution": 1.7343
+          },
+          {
+            "feature": "D3",
+            "value": null,
+            "contribution": 1.2641
+          },
+          {
+            "feature": "C2",
+            "value": 129.0,
+            "contribution": 0.9553
+          },
+          {
+            "feature": "C7",
+            "value": 41.0,
+            "contribution": 0.9143
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "ieee_cis",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    }
+  ]
+}

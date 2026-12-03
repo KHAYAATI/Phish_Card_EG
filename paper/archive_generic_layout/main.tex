@@ -1,0 +1,43 @@
+% PhishCard-EG manuscript. Layout: generic two-column approximation of IEEE Access
+% (the official ieeeaccess.cls was not available offline; port the content into the
+% IEEE Access template from the IEEE Author Center before submission).
+% Every number in this file comes from \input{generated/...} produced by
+% paper/make_paper_assets.py from the experiment outputs in results/.
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=17mm,columnsep=6mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{subcaption}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage{balance}
+\input{generated/results_macros.tex}
+\newcommand{\EGJ}{EG-J}
+
+\title{\vspace{-8mm}\textbf{PhishCard-EG: Evidence-Gated Multimodal Learning for Early Detection of
+Card-Targeted Phishing under Temporal and Cross-Corpus Distribution Shifts}}
+\author{[AUTHOR NAMES]\thanks{[AFFILIATIONS, ORCID, CORRESPONDING E-MAIL] --- placeholders to be completed by the authors.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract.tex}
+\input{sections/body.tex}
+
+\bibliographystyle{ieeetr}
+\balance
+\bibliography{references}
+\end{document}

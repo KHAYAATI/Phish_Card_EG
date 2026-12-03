@@ -1,0 +1,66 @@
+{
+  "modality_evidence": [
+    {
+      "rule": "logit_abnormal <= 0.994 AND logit_address_bar <= -1.58 AND logit_abnormal <= -1.09",
+      "predicts_tier": 0,
+      "test_support": 0.3775633293124246,
+      "test_confidence": 0.9808306709265175
+    },
+    {
+      "rule": "logit_abnormal > 0.994 AND logit_html_js > -0.342",
+      "predicts_tier": 2,
+      "test_support": 0.255729794933655,
+      "test_confidence": 0.9905660377358491
+    },
+    {
+      "rule": "logit_abnormal <= 0.994 AND logit_address_bar > -1.58 AND logit_domain_reputation <= 1.02",
+      "predicts_tier": 1,
+      "test_support": 0.22858866103739445,
+      "test_confidence": 0.16358839050131926
+    },
+    {
+      "rule": "logit_abnormal <= 0.994 AND logit_address_bar <= -1.58 AND logit_abnormal > -1.09",
+      "predicts_tier": 0,
+      "test_support": 0.06815440289505428,
+      "test_confidence": 0.8407079646017699
+    },
+    {
+      "rule": "logit_abnormal <= 0.994 AND logit_address_bar > -1.58 AND logit_domain_reputation > 1.02",
+      "predicts_tier": 2,
+      "test_support": 0.04161640530759952,
+      "test_confidence": 0.8115942028985508
+    },
+    {
+      "rule": "logit_abnormal > 0.994 AND logit_html_js <= -0.342",
+      "predicts_tier": 2,
+      "test_support": 0.028347406513872134,
+      "test_confidence": 1.0
+    }
+  ],
+  "with_joint": [
+    {
+      "rule": "logit_joint <= -1.48 AND logit_domain_reputation > -2.35",
+      "predicts_tier": 0,
+      "test_support": 0.45657418576598313,
+      "test_confidence": 0.9907529722589168
+    },
+    {
+      "rule": "logit_joint > -1.48 AND logit_joint > 1.4",
+      "predicts_tier": 2,
+      "test_support": 0.39384800965018096,
+      "test_confidence": 0.998468606431853
+    },
+    {
+      "rule": "logit_joint > -1.48 AND logit_joint <= 1.4",
+      "predicts_tier": 1,
+      "test_support": 0.09831121833534379,
+      "test_confidence": 0.49079754601226994
+    },
+    {
+      "rule": "logit_joint <= -1.48 AND logit_domain_reputation <= -2.35",
+      "predicts_tier": 0,
+      "test_support": 0.05126658624849216,
+      "test_confidence": 1.0
+    }
+  ]
+}

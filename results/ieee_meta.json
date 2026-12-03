@@ -1,0 +1,66 @@
+{
+  "splits": [
+    {
+      "dataset": "ieee",
+      "seed": 0,
+      "train_n": 413378,
+      "train_sha256_indices": "6c82a4bf2f1b7f017747bca16502b73733c2ab00672a78bcfa89abb96a28d51c",
+      "train_file_sha256": "36232fd8130f625adbe2c59547e2843fa484e0e4f8a741775ee3fb00f65d7efd",
+      "val_fit_n": 44290,
+      "val_fit_sha256_indices": "a3200a0223d4234a24c545989c1a7a8ea48c88d07742ecc6c25daec6b163ef17",
+      "val_fit_file_sha256": "570e94e1bac056d349a31e97eec52aee6d10bda708885678f05ce650c74ad77e",
+      "val_cal_n": 44291,
+      "val_cal_sha256_indices": "e77045a6469301eee4ce61fb7dce7f9d6394511c79b3dc9fca9e5785e97ecc11",
+      "val_cal_file_sha256": "e273216b101a82ff4eee07b62a2e7e2deeffd43be385470c3eb0de53ab885589",
+      "test_n": 88581,
+      "test_sha256_indices": "f773d17a215bfc7675666b3b18321066b5f9b2afa8d742fef64d79a19ba2c3cc",
+      "test_file_sha256": "9371672f3fa03a6521c65cad660de01a5f4142d38de6f3e8c044b435a88d7606"
+    }
+  ],
+  "leakage": {
+    "partition_checks": {
+      "index_overlap_train_val_fit": 0,
+      "index_overlap_train_val_cal": 0,
+      "index_overlap_train_test": 0,
+      "index_overlap_val_fit_val_cal": 0,
+      "index_overlap_val_fit_test": 0,
+      "index_overlap_val_cal_test": 0,
+      "covers_all_rows": true
+    },
+    "class_distribution": {
+      "train": {
+        "n": 413378,
+        "positives": 14538,
+        "prevalence": 0.03516878014795175
+      },
+      "val_fit": {
+        "n": 44290,
+        "positives": 1593,
+        "prevalence": 0.03596748701738541
+      },
+      "val_cal": {
+        "n": 44291,
+        "positives": 1449,
+        "prevalence": 0.0327154500914407
+      },
+      "test": {
+        "n": 88581,
+        "positives": 3083,
+        "prevalence": 0.03480430340592226
+      }
+    },
+    "temporal_order_ok": true,
+    "time_bounds": [
+      10438003.0,
+      13151880.0,
+      11725712.0
+    ],
+    "single_feature_auc_ge_0.99": {},
+    "identity_coverage_by_partition": {
+      "train": 0.2658849769460397,
+      "val_fit": 0.17667645066606458,
+      "val_cal": 0.1767627734754239,
+      "test": 0.21074496788250302
+    }
+  }
+}

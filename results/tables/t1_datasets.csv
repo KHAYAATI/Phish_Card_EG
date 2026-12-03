@@ -1,0 +1,6 @@
+Dataset,Rows,Positives,Prevalence,Split protocol,Modalities
+UCI Phishing Websites,11055,4898,0.44305744007236547,duplicate-aware stratified (5 seeds),4 evidence groups
+SMS Spam Collection,5574,747,0.1340150699677072,duplicate-aware stratified (5 seeds),3 views
+ULB credit card,284807,492,0.001727485630620034,chronological (Time),1
+"IEEE-CIS (train, joined)",590540,20663,0.03499000914417313,chronological (TransactionDT),3 (identity optional)
+PaySim (simulated),6362620,8213,0.001290820448180152,chronological (step),1

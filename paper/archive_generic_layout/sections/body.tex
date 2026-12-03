@@ -1,0 +1,227 @@
+\section{Introduction}\label{sec:intro}
+Card-targeted phishing is the first step of a fraud chain. An SMS, e-mail or QR code leads
+to a spoofed bank or merchant page. That page harvests the card number, security code or
+one-time password, and the stolen credentials are then used for card-not-present payments.
+Two research communities study the two ends of this chain separately. Phishing detectors
+classify URLs, pages or messages~\cite{mohammad2014predicting,sahingoz2019machine,lin2021phishpedia,abdelnabi2020visualphishnet}.
+Fraud detection systems score transactions~\cite{dalpozzolo2018realistic,bahnsen2016feature,alarfaj2022credit,mienye2023ensemble,zioviris2022multistage}.
+Transaction scoring necessarily acts after the credentials have been exfiltrated, so earlier
+decisions have to be taken on whatever evidence exists at the time of the decision.
+
+That evidence is incomplete in a structured way. Before a page is fetched, only the URL is
+known. Domain reputation (registration age, rank, index status) needs external look-ups that
+may time out. In payment data, device and identity attributes are present for only a
+minority of transactions (\RieeeIdCov\% of the IEEE-CIS training rows). A detector that
+assumes every feature family is always present will be miscalibrated, or will silently
+degrade, when an evidence group is missing.
+
+A second, methodological problem affects both literatures. Very high reported scores are often
+explained by leakage: duplicates shared between training and test sets, random rather than
+temporal splits, post-event variables, or resampling applied before splitting~\cite{kaufman2012leakage,kapoor2023leakage,arp2022dos,pendlebury2019tesseract,hayat2025leakage}.
+A defensible contribution must therefore be judged at a controlled false-positive rate, on
+data that is unseen in time or by duplicate group, against a strong baseline.
+
+\paragraph{Research question} Does evidence-conditioned fusion improve early detection at a
+controlled false-positive rate, and robustness to missing evidence, compared with
+concatenation, averaging and stacking, under leakage-free temporal and duplicate-aware
+protocols?
+
+\paragraph{Contributions} The candidate contributions below are stated as testable claims.
+Whether they hold is decided by the experiments, including the negative results:
+\begin{enumerate}
+\item[C1] \textbf{Evidence-gated fusion (EG, \EGJ).} A gate that is exactly zero for absent
+evidence and renormalises over present evidence. It uses a learned, confidence-dependent
+reliability score and an optional joint branch, and it is trained with modality dropout
+(\cref{sec:method}).
+\item[C2] \textbf{Early detection under operational constraints.} Every threshold is fixed on
+validation data at a target FPR. Detection is evaluated with the evidence available before
+page load (URL only) and before external look-ups (\cref{sec:scen}).
+\item[C3] \textbf{Robustness and leakage audit.} We test missing-evidence scenarios, temporal
+shift, duplicate-aware splitting and post-event leakage, and we quantify the inflation
+caused by naive protocols on the same data (\cref{sec:leak}).
+\item[C4] \textbf{Auditable alerts.} Each fused score decomposes exactly into per-group
+contributions, complemented by occlusion evidence. No generated text is presented as
+evidence (\cref{sec:explain}).
+\item[C5] \textbf{Transactional extension.} Leakage-controlled, chronological baselines on
+ULB, IEEE-CIS and PaySim, with simulated and real data reported separately (\cref{sec:tx}).
+\end{enumerate}
+The code, notebook, split indices and SHA-256 manifests are released with the paper.
+
+\section{Related Work}\label{sec:related}
+\paragraph{Phishing detection} Feature-based detectors use rule-derived address-bar,
+HTML/JavaScript and domain features. The UCI Phishing Websites corpus~\cite{mohammad2012assessment,uci_phishing}
+popularised this approach~\cite{mohammad2014predicting}. URL-only learners trade content for
+speed~\cite{sahingoz2019machine}. Reference-based visual systems identify the impersonated
+brand and are explainable by design~\cite{lin2021phishpedia,abdelnabi2020visualphishnet}.
+Deep-learning pipelines have also been proposed in cluster and distributed
+settings~\cite{mughaid2022intelligent}. Recent benchmark work stresses leakage-minimised
+splits and realistic base rates~\cite{dalton2025phreshphish}. Short-message corpora such as
+the SMS Spam Collection~\cite{almeida2011sms,uci_sms} are widely used for text branches,
+although spam is not the same as bank phishing.
+
+\paragraph{Card fraud detection} Realistic modelling of fraud-detection systems
+emphasises concept drift, verification latency and precision on the alerts that analysts
+can review~\cite{dalpozzolo2018realistic}. Feature aggregation~\cite{bahnsen2016feature},
+deep ensembles~\cite{alarfaj2022credit,mienye2023ensemble,zioviris2022multistage} and graph
+models~\cite{liu2021pick} have been studied. Digital twins and federated learning have been
+discussed as integration paths~\cite{chatterjee2024digital}. Many studies report accuracy
+above 99\% on the ULB benchmark~\cite{alarfaj2022credit}, which is uninformative at a
+\RulbPrev\% fraud rate~\cite{saito2015precision}. Undersampling also distorts
+probabilities~\cite{dalpozzolo2015calibrating}.
+
+\paragraph{Multimodal fusion and missing modalities} Early, late and model-level fusion
+are surveyed in~\cite{baltrusaitis2019multimodal}. Gating is closely related to mixtures of
+experts~\cite{jacobs1991adaptive}, and stacking learns combination weights on held-out
+predictions~\cite{wolpert1992stacked}. ModDrop~\cite{neverova2016moddrop} randomly drops
+modalities during training so that a model remains usable with any subset of modalities.
+We adopt this idea for decision-time evidence availability and add a confidence-dependent
+reliability term.
+
+\paragraph{Evaluation pitfalls and calibration} Leakage taxonomies~\cite{kaufman2012leakage,kapoor2023leakage},
+security-specific pitfalls~\cite{arp2022dos} and temporal and spatial bias~\cite{pendlebury2019tesseract}
+motivate our protocol. A recent re-examination of card-fraud studies shows that leakage can
+make a minimal network appear superior~\cite{hayat2025leakage}. For calibration we follow
+Platt scaling~\cite{platt1999probabilistic,niculescu2005predicting,guo2017calibration}.
+
+\paragraph{Gap} The literature \emph{supports} three statements: (i) phishing and
+transaction fraud are usually modelled separately; (ii) leakage inflates reported results in
+both areas; (iii) modality dropout helps under missing inputs in other domains. It does
+\emph{not} establish that evidence-gated fusion improves card-phishing detection at a fixed
+FPR. That is a hypothesis, tested here. We found no public dataset that pairs phishing
+events with the resulting transactions, so the end-to-end chain remains an open problem
+(\cref{sec:limits}).
+
+\section{Threat Model and Problem Formulation}\label{sec:threat}
+The adversary sends a lure, hosts a page that imitates a bank or merchant, collects payment
+or authentication data, and monetises it through card-not-present transactions. The defender
+observes evidence groups $x=(x_1,\dots,x_M)$ of one observation, such as URL features, page
+features, message text or device identity. A group can be absent at decision time:
+$a_m\in\{0,1\}$. The defender outputs a calibrated score $\hat p(y=1\mid x,a)$ and a decision
+among \emph{normal}, \emph{warning} and \emph{analyst review}. The thresholds are set on
+validation data so that the expected FPR stays at 5\% and 1\%. We distinguish three tasks:
+\textbf{A}, phishing detection from web or message evidence; \textbf{B}, transaction fraud;
+\textbf{C}, phishing-to-payment risk. Task~C requires paired observations, which do not
+exist in the public data, so it is \emph{not} evaluated. We never assume that a phishing
+message caused a particular transaction.
+
+\section{Method}\label{sec:method}
+\cref{fig:arch} summarises the pipeline.
+\input{fig_architecture.tex}
+\paragraph{Encoders} Each evidence group $m$ has an encoder $f_m$ that is trained on the
+training partition only and outputs a logit $\ell_m(x)$. We use histogram gradient-boosted
+trees for tabular groups and TF-IDF logistic regression for text~\cite{pedregosa2011scikit,ke2017lightgbm}.
+The \emph{joint} branch is a GBDT on all features. It is trained on the training rows plus
+a 50\% copy in which each available group is dropped (set to missing) with $p=0.3$, which
+makes it valid under any availability pattern.
+
+\paragraph{Evidence gate} With availability $a_m$, the reliability score and the gate are
+\begin{equation}
+s_m=\theta_{m0}+\theta_{m1}\,|\ell_m|,\qquad g_m=\frac{a_m\,e^{s_m}}{\sum_j a_j\,e^{s_j}},
+\label{eq:gate}
+\end{equation}
+and the fused logit is
+\begin{equation}
+z=\sum_m g_m\,\alpha_m\,\ell_m+\beta,\qquad \hat p=\sigma(\text{Platt}(z)).
+\label{eq:fuse}
+\end{equation}
+An absent group has $g_m=0$, so its contribution is exactly zero; this is tested in the unit
+tests. The term $\theta_{m1}|\ell_m|$ lets a confident encoder dominate when that is helpful.
+The parameters $(\theta,\alpha,\beta)$ are fitted on the \texttt{val\_fit} partition by
+L-BFGS with analytic gradients and an $\ell_2$ penalty. The training set is augmented with
+three modality-dropout copies ($p=0.3$, at least one group kept). For the joint branch, the
+logits of each dropped copy are recomputed on the masked inputs. Platt scaling on the fused
+logit is fitted on \texttt{val\_cal}. It is monotone, so ranking metrics are unchanged.
+\EGJ\ denotes the gate over the $M$ groups plus the joint branch; EG is the same gate without
+the joint branch.
+
+\paragraph{Design disclosure} The joint branch was added after a seed-0 smoke run on UCI
+showed that modality-only late fusion lost cross-group interactions compared with
+concatenation. The configuration was then frozen. All reported full runs, on every dataset,
+use this frozen configuration, and no choice was made on test results afterwards.
+
+\paragraph{Explanations}\label{sec:explainmethod} For any alert, $z-\beta$ decomposes exactly into
+the contributions $g_m\alpha_m\ell_m$. Inside the dominant group we report occlusion
+attributions: the change in $\ell_m$ when one feature is replaced by its training median.
+For TF-IDF encoders we report the exact term contributions $w_t x_t$. These quantities are
+written to an audit log together with the gate weights, availability flags, thresholds and
+provenance (dataset, split, seed, model stage).
+
+\begin{algorithm}[t]
+\caption{Training and inference of \EGJ}\label{alg:eg}
+\begin{algorithmic}[1]
+\State Fit encoders $f_m$ and the joint branch $f_J$ (with ModDrop copy) on \texttt{train}
+\State Compute $\ell_m$ on \texttt{val\_fit}; draw $K{=}3$ dropout masks $A^{(k)}$
+\State For each mask, recompute $\ell_J$ on masked inputs; stack $(L^{(k)},A^{(k)},y)$
+\State Fit $(\theta,\alpha,\beta)$ by L-BFGS on the stacked data (\cref{eq:gate,eq:fuse})
+\State Fit Platt scaling on $z$(\texttt{val\_cal}); set thresholds $\tau_{5\%},\tau_{1\%}$ on \texttt{val\_cal}
+\State \textbf{Inference:} observe $a$, compute available $\ell_m$, $\ell_J$, $z$, $\hat p$; decide normal / warning / review; log $g_m\alpha_m\ell_m$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Data, Provenance and Integrity}\label{sec:data}
+\cref{tab:datasets} lists the five corpora as verified from the local files. A manifest
+records, for every original file, its size, SHA-256 (computed by streaming), MD5, row and
+column counts, source URL, DOI where one exists, and version. The download date is recorded
+as \emph{unknown} because it cannot be inferred from the files. File-system modification
+times are stored separately and are not presented as download dates. The ULB file matches
+the reference MD5 supplied with the data. Every derived split index file is hashed as well.
+\input{generated/t1_datasets.tex}
+
+\paragraph{UCI Phishing Websites} The 30 features are grouped as in the official feature
+document: address bar (12), abnormal request/anchor (6), HTML/JavaScript (5) and domain
+reputation (7). The label convention ($-1$ = phishing) was verified from the data:
+an invalid certificate (\texttt{SSLfinal\_State}$=-1$) co-occurs with $-1$ in 86\% of rows.
+\textbf{\RuciDupRows\ of \RuciRows\ rows (\RuciDupFrac\%) duplicate another row's feature
+vector}, and \RuciConflictGroups\ duplicate groups (\RuciConflictRows\ rows) carry conflicting
+labels. All UCI splits are therefore duplicate-aware. The file \texttt{.old.arff}
+(\RoldRows\ rows) uses a different encoding on \RoldDiffFeat\ features, so it is not a
+verified independent sample of the same feature space and is not used.
+
+\paragraph{SMS Spam Collection} The SMS Spam Collection contains 5{,}574 messages with
+spam/ham labels; \RsmsDupRows\ rows duplicate a normalised text. Spam is \emph{not}
+card phishing. A lexicon of banking, card and credential terms matches \RsmsFin\ messages
+(\RsmsSpamFin\ of them spam). This lexicon is used only for a descriptive sub-analysis,
+never as labels.
+
+\paragraph{Transactions} ULB (\RulbPrev\% fraud; \RulbDupRows\ exact duplicate rows) contains
+anonymised PCA components. IEEE-CIS joins the transaction and identity tables on
+\texttt{TransactionID}. The join is checked to keep \RieeeRows\ rows (\RieeePrev\% fraud),
+and identity is present for \RieeeIdCov\%. The Kaggle test files are unlabelled and are not
+used. PaySim (\RpaysimPrev\% fraud) is simulated~\cite{lopezrojas2016paysim}. Its post-event
+balances (\texttt{newbalanceOrig}, \texttt{newbalanceDest}) and the rule flag
+\texttt{isFlaggedFraud} (\RpaysimFlagged\ positives) are excluded from predictors. Account
+identifiers are excluded as well.
+
+\section{Experimental Protocol}\label{sec:protocol}
+\paragraph{Splits} UCI and SMS use 20 stratified, duplicate-aware folds: 14 for training,
+2 for \texttt{val\_fit}, 1 for \texttt{val\_cal} and 3 for test (70/15/15). There are
+5 seeds, and each seed draws a new split. ULB, IEEE-CIS and PaySim use contiguous 70/15/15
+blocks of time (\texttt{Time}, \texttt{TransactionDT}, \texttt{step}). The validation block
+is divided chronologically, and a timestamp is never split across partitions. The split is
+fixed, and the seeds vary model randomness. Automated checks confirm that the partitions do
+not overlap, that no duplicate group or timestamp crosses partitions, and that temporal order
+holds. They also flag any single feature whose training AUROC is at least 0.99.
+
+\paragraph{Baselines} The baselines on all features are logistic regression, random
+forest~\cite{breiman2001random} and histogram GBDT (concatenation, i.e.\ early fusion),
+plus a GBDT trained with modality dropout. For SMS the baseline is a TF-IDF model on word
+and character n-grams. We also report every single-group encoder, late averaging of
+probabilities, and standard stacking (logistic meta-model on logits, absent logits set
+to 0)~\cite{wolpert1992stacked}. Preprocessing (ordinal encoding, medians, scaling) is
+fitted on training rows. Meta-models are fitted on \texttt{val\_fit}, and every
+threshold and calibration on \texttt{val\_cal}.
+
+\paragraph{Metrics and statistics} We report AUROC and AUPRC; precision, recall, F1 and
+MCC at the F1-optimal threshold chosen on validation; and recall at the threshold that gives
+1\% (and 0.1\%) FPR on validation, together with the realised test FPR. Calibration is
+measured by the Brier score and the expected calibration error (15 bins). We also report
+latency (ms per 1{,}000 rows, including all encoders), peak memory and serialised size.
+Results are given as mean $\pm$ s.d.\ over 5 seeds. For each seed, a stratified paired
+bootstrap~\cite{efron1993introduction} with 1{,}000 resamples compares \EGJ\ with the
+strongest baseline. That baseline is selected by \emph{validation} AUPRC, never by test.
+
+\paragraph{Environment} CPU only (2 cores): Python \RenvPython, NumPy \RenvNumpy,
+pandas \RenvPandas, scikit-learn \RenvSklearn. LightGBM, XGBoost, SHAP and deep-learning
+frameworks were not used.
+
+\input{sections/results.tex}

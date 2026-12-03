@@ -1,0 +1,15 @@
+# Minimum versions; the reported results were produced with the versions recorded in
+# manifests/environment.json (Python 3.13, numpy 2.5, pandas 3.0, scipy 1.18, scikit-learn 1.9).
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+pyyaml>=6.0
+psutil>=5.9             # RAM / CPU checks on Windows and macOS
+python-docx>=1.1        # only to read "Phishing Websites Features.docx" (optional)
+pytest>=7.4             # unit tests
+jupyter>=1.0            # to open/run the notebook
+# Not required: LightGBM, XGBoost and SHAP were not installed in the build environment.
+# The gradient-boosting baseline is scikit-learn's HistGradientBoostingClassifier
+# (histogram GBDT in the LightGBM family); attributions are exact/occlusion-based.

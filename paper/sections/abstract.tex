@@ -1,0 +1,20 @@
+\begin{abstract}
+Card-targeted phishing and payment fraud must often be detected on incomplete evidence: a URL
+before the page loads, a transaction without device identity. We present PhishCard-EG, a detection
+pipeline in which per-group encoders are fused by a gate that is exactly zero for absent evidence,
+plus a joint branch trained with modality dropout (EG-J). Five public corpora (UCI Phishing
+Websites, SMS Spam Collection, ULB, IEEE-CIS, PaySim) are evaluated under duplicate-aware or
+chronological splits, validation-only thresholds, five seeds and Holm-corrected paired bootstrap
+tests. With all evidence present, EG-J matches the strongest concatenation model on UCI (AUPRC
+\RUCIEGJAuprc\ vs \RUCIconcathgbAuprc) and is slightly better on IEEE-CIS (\RIEEECISEGJAuprc\ vs
+\RIEEECISconcathgbmoddropAuprc); under random loss of evidence it is the most robust model
+(IEEE-CIS \RIEEECISRandEGJ\ vs \RIEEECISRandconcathgbmoddrop). The gate alone yields no measurable
+gain. Operationally, a 1\% false-positive target fixed on validation became
+\RopIEEEEGJAFprSeedMean\% on IEEE-CIS test data; score-distribution drift did not track this,
+whereas the alarm rate did; split-conformal re-thresholding from confirmed legitimate cases reduced
+the excess but cannot guarantee the target under continuing drift. Because the model is trained for
+absent evidence, exact modality-level Shapley values need no imputation; a deletion test shows that
+the most faithful explainer depends on the configuration. Audits reveal that \RuciDupFrac\% of UCI
+rows are feature duplicates and that PaySim fraud is nearly separable before authorisation. Code,
+notebook, manifests and per-seed results are released.
+\end{abstract}

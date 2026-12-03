@@ -1,0 +1,134 @@
+\section{Problem formulation and method}\label{sec:method}
+\subsection{Threat model and tasks}\label{sec:threat}
+The adversary sends a lure, hosts a page that imitates a bank or merchant, collects payment or
+authentication data and monetises it through card-not-present transactions. The defender
+observes $M$ evidence groups $x=(x_1,\dots,x_M)$ of one observation (URL features, page
+features, message text, transaction attributes, device identity). A group may be absent at
+decision time, which is recorded by $a_m\in\{0,1\}$. The defender outputs a calibrated score
+$\hat p(y=1\mid x,a)$ and one of three decisions: \emph{normal}, \emph{warning} or
+\emph{analyst review}. The two thresholds are fixed on validation data so that the expected FPR
+is 5\% and 1\%, respectively. We distinguish three tasks: \textbf{A}, phishing detection from web
+or message evidence; \textbf{B}, transaction fraud; \textbf{C}, phishing-to-payment risk. Task~C
+requires paired observations, which do not exist in public data, so it is \emph{not} evaluated
+and no phishing event is ever linked to a transaction.
+
+\subsection{Encoders, evidence gate and joint branch}
+\cref{fig:arch} summarises the pipeline.
+\input{fig_architecture.tex}
+Each evidence group $m$ has an encoder $f_m$, trained on the training partition only, that
+outputs a logit $\ell_m(x)$. Tabular groups use histogram gradient-boosted trees (GBDT) and text
+views use TF-IDF logistic regression \citep{pedregosa2011scikit,ke2017lightgbm}. With availability
+$a_m$, the reliability score and the gate are
+\begin{equation}
+s_m=\theta_{m0}+\theta_{m1}\,|\ell_m|,\qquad g_m=\frac{a_m\,e^{s_m}}{\sum_j a_j\,e^{s_j}},
+\label{eq:gate}
+\end{equation}
+and the fused logit and calibrated score are
+\begin{equation}
+z=\sum_m g_m\,\alpha_m\,\ell_m+\beta,\qquad \hat p=\sigma(a_P z+b_P).
+\label{eq:fuse}
+\end{equation}
+An absent group has $g_m=0$, so its contribution is exactly zero; this property is covered by
+the unit tests. The term $\theta_{m1}|\ell_m|$ lets a confident encoder dominate. The parameters
+$(\theta,\alpha,\beta)$ are fitted on the \texttt{val\_fit} partition by L-BFGS with analytic
+gradients (checked against finite differences) and an $\ell_2$ penalty, on data augmented with
+three modality-dropout copies ($p=0.3$, at least one group kept). Platt parameters $(a_P,b_P)$
+\citep{platt1999probabilistic,niculescu2005predicting} are fitted on \texttt{val\_cal}; they are monotone and leave the
+ranking unchanged.
+
+Late fusion of per-group logits cannot represent interactions between features of different
+groups. \EGJ\ therefore adds a \emph{joint} branch: a GBDT on all features, trained on the
+training rows plus a 50\% copy in which each available group is set to missing with probability
+0.3. The joint branch is gated like any other group and is available whenever at least one
+group is. During fusion training, its logit is recomputed on the masked inputs of every dropout
+copy, so the gate learns how much to trust it under each availability pattern. EG denotes the
+same gate without the joint branch.
+
+\paragraph{Design disclosure} The joint branch was introduced after a seed-0 smoke run on UCI
+showed that modality-only late fusion lost cross-group interactions. The configuration was then
+frozen. All reported runs, on every dataset, use this frozen configuration, and no choice was
+made on test results afterwards.
+
+\subsection{Decision policy and operational reliability}\label{sec:opsmethod}
+\paragraph{Operating points} For a target FPR $\alpha$, the threshold $\tau_\alpha$ is the
+smallest validation score that yields at most $\lfloor \alpha n_0\rfloor$ false positives among
+the $n_0$ validation negatives. On test data we report the realised FPR and recall with Wilson
+95\% intervals \citep{wilson1927probable}, together with $\alpha n_0$, the number of validation
+false positives that $\tau_\alpha$ is allowed to admit. When $\alpha n_0$ is small, the threshold
+rests on a handful of negatives and its realised FPR is uncertain by construction.
+
+\paragraph{Label-budgeted re-thresholding} After deployment, the first part of the time-ordered
+test stream (the first 30\%) forms a \emph{recalibration pool} and the rest an \emph{evaluation
+block}. We assume that the labels of $n$ legitimate cases from the pool become available, for
+example through routine analyst confirmation, and set a new threshold from their scores
+$s_{(1)}\le\dots\le s_{(n)}$ in two ways: the empirical $(1-\alpha)$ quantile, and the
+split-conformal rule
+\begin{equation}
+\tau^{\mathrm{conf}}_\alpha=s_{(k)},\qquad k=\lceil (n+1)(1-\alpha)\rceil ,
+\label{eq:conformal}
+\end{equation}
+which bounds the probability that a new exchangeable legitimate case exceeds the threshold by
+$\alpha$ \citep{angelopoulos2023conformal}. If $k>n$ the budget is too small and no threshold is
+issued. Each budget $n\in\{100,\dots,5000\}$ is repeated 200 times; we report the mean realised
+FPR and recall on the evaluation block and the \emph{violation rate}, i.e.\ the share of draws
+whose realised FPR exceeds $\alpha$. Probabilities are additionally corrected for prior shift
+from the unlabelled pool by the EM procedure of \citet{saerens2002adjusting}.
+
+\paragraph{Label-free monitoring} Labels arrive late in fraud operations
+\citep{dalpozzolo2018realistic}. We split the test timeline into ten equal-count windows and
+compute two label-free signals per window: the population stability index (PSI) of the score
+distribution against the validation scores, and the alarm rate at $\tau_{1\%}$. We then measure,
+with Spearman correlations, whether these signals track the label-based outcomes of the same
+window (realised FPR, recall, AUPRC). This tests whether a novelty signal is informative enough
+to trigger re-thresholding \citep{melgargarcia2023novelties,gama2014survey}. Data-source
+variability \citep{saez2021potential} is measured on IEEE-CIS as the Jensen--Shannon distance
+between the value distributions of monthly (30-day) batches.
+
+\subsection{Explanations and their evaluation}\label{sec:xaimethod}
+\paragraph{Gate decomposition} For any alert, $z-\beta=\sum_m c_m$ with $c_m=g_m\alpha_m\ell_m$
+(plus the joint-branch term for \EGJ). Inside the dominant group we report occlusion attributions
+and, for TF-IDF encoders, exact term contributions. All values are written to an audit log with
+the gate weights, availability flags, thresholds and provenance.
+
+\paragraph{Exact modality Shapley values} The decomposition above does not credit a group for the
+information that it passes through the joint branch. We therefore define the value of a coalition
+$S$ of groups as the fused logit computed with only the groups in $S$ available,
+$v(S)=z\big(x;\,a\odot\mathbb{1}_S\big)$, where a removed group is absent both as a branch and
+as input of the joint branch. Because the model is trained for absent evidence, $v(S)$ is a
+regular model output: no imputation and no background distribution are needed, unlike
+model-agnostic SHAP \citep{lundberg2017unified}. With $M\le 4$ groups, the Shapley values
+\begin{equation}
+\phi_m=\sum_{S\subseteq \mathcal M\setminus\{m\}}\frac{|S|!\,(M-|S|-1)!}{M!}\,\big[v(S\cup\{m\})-v(S)\big]
+\label{eq:shapley}
+\end{equation}
+are computed exactly from $2^M$ forward passes; they satisfy $\sum_m\phi_m=v(\mathcal M)-v(\emptyset)$
+to machine precision, and a naturally absent group receives $\phi_m=0$.
+
+\paragraph{Deletion faithfulness} For every test row with at least two available groups, we
+delete each group in turn and record the true effect $|z-z_{-m}|$ and whether the decision at
+$\tau_{5\%}$ flips \citep{samek2017evaluating}. An explainer ranks the groups; it is faithful if
+deleting its top-ranked group has a large effect, deleting its bottom-ranked group a small one,
+and its ranking agrees with the true effects (top-1 agreement, Spearman correlation for rows with
+at least three groups). We compare four explainers: the gate contributions $|c_m|$, the raw
+encoder confidence $|\ell_m|$ (which ignores the gate), the modality Shapley values $|\phi_m|$, and
+a random ranking.
+
+\paragraph{Rule surrogate} To give analysts a global view of the policy, a depth-3 decision tree
+is fitted on validation rows to predict the three-tier decision of \EGJ\ from the availability
+flags and the group logits. Its fidelity is measured on test rows, and each leaf is reported as
+an IF--THEN rule with its test support and confidence, in the spirit of association-rule
+evaluation of explanations \citep{troncosogarcia2025metric,ullah2025novel}. A second surrogate
+also receives the joint-branch logit.
+
+\begin{algorithm}[t]
+\caption{Training and inference of \EGJ}\label{alg:eg}
+\begin{algorithmic}[1]
+\State Fit encoders $f_m$ and the joint branch $f_J$ (with ModDrop copy) on \texttt{train}
+\State Compute $\ell_m$ on \texttt{val\_fit}; draw $K{=}3$ dropout masks $A^{(k)}$
+\State For each mask, recompute $\ell_J$ on masked inputs; stack $(L^{(k)},A^{(k)},y)$
+\State Fit $(\theta,\alpha,\beta)$ by L-BFGS on the stacked data (\cref{eq:gate,eq:fuse})
+\State Fit Platt scaling on \texttt{val\_cal}; set $\tau_{5\%},\tau_{1\%}$ on \texttt{val\_cal}
+\State \textbf{Inference:} observe $a$; compute available $\ell_m$, $\ell_J$, $z$, $\hat p$; decide normal / warning / review; log $c_m$, $\phi_m$
+\State \textbf{Monitoring:} per window, compute score PSI and alarm rate; when confirmed legitimate cases accumulate, re-threshold with \cref{eq:conformal}
+\end{algorithmic}
+\end{algorithm}

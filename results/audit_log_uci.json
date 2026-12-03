@@ -1,0 +1,1083 @@
+{
+  "policy_thresholds": {
+    "thr_warning": 0.21346798551290416,
+    "thr_review": 0.7141511085799632
+  },
+  "policy_counts": {
+    "normal": 876,
+    "analyst_review": 694,
+    "warning": 88
+  },
+  "policy_stats": {
+    "normal": {
+      "n": 876,
+      "fraud_or_phish_rate": 0.0228310502283105
+    },
+    "warning": {
+      "n": 88,
+      "fraud_or_phish_rate": 0.3977272727272727
+    },
+    "analyst_review": {
+      "n": 694,
+      "fraud_or_phish_rate": 0.9798270893371758
+    }
+  },
+  "gate_summary_by_availability_pattern": {
+    "modalities_order": [
+      "address_bar",
+      "abnormal",
+      "html_js",
+      "domain_reputation",
+      "joint"
+    ],
+    "patterns": {
+      "11111": {
+        "n": 1658,
+        "mean_gate": {
+          "address_bar": 0.05681767337417041,
+          "abnormal": 0.11243649089189525,
+          "html_js": 0.07106445975066014,
+          "domain_reputation": 0.09355434816448172,
+          "joint": 0.6661270278187925
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": 6268,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0013,
+          "logit_contribution": 0.0137
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0277,
+          "logit_contribution": 0.4129
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0141,
+          "logit_contribution": -0.0073
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0192,
+          "logit_contribution": 0.0479
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9377,
+          "logit_contribution": 14.2087
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 3.6415
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.1292
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 1.1281
+          },
+          {
+            "feature": "Redirect",
+            "value": 1,
+            "contribution": 1.0269
+          },
+          {
+            "feature": "DNSRecord",
+            "value": 1,
+            "contribution": 0.7288
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 7891,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0013,
+          "logit_contribution": 0.0137
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0277,
+          "logit_contribution": 0.4129
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0141,
+          "logit_contribution": -0.0073
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0192,
+          "logit_contribution": 0.0479
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9377,
+          "logit_contribution": 14.2087
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 3.6415
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.1292
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 1.1281
+          },
+          {
+            "feature": "Redirect",
+            "value": 1,
+            "contribution": 1.0269
+          },
+          {
+            "feature": "DNSRecord",
+            "value": 1,
+            "contribution": 0.7288
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 6173,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0029,
+          "logit_contribution": 0.0232
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0288,
+          "logit_contribution": 0.4285
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0146,
+          "logit_contribution": -0.0076
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0199,
+          "logit_contribution": 0.0497
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9338,
+          "logit_contribution": 14.007
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 3.4014
+          },
+          {
+            "feature": "Redirect",
+            "value": 1,
+            "contribution": 1.7235
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.161
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 0.9458
+          },
+          {
+            "feature": "DNSRecord",
+            "value": 1,
+            "contribution": 0.4938
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 6180,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0026,
+          "logit_contribution": 0.0222
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0302,
+          "logit_contribution": 0.4502
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0153,
+          "logit_contribution": 0.0075
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.021,
+          "logit_contribution": 0.0522
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9309,
+          "logit_contribution": 13.7838
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 3.8512
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 1.1831
+          },
+          {
+            "feature": "Redirect",
+            "value": 1,
+            "contribution": 0.9898
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 0.9346
+          },
+          {
+            "feature": "SSLfinal_State",
+            "value": -1,
+            "contribution": -0.4955
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 1426,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0026,
+          "logit_contribution": 0.0237
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.03,
+          "logit_contribution": 0.2631
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0171,
+          "logit_contribution": -0.0041
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.026,
+          "logit_contribution": 0.096
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9243,
+          "logit_contribution": 13.1993
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 3.8029
+          },
+          {
+            "feature": "Iframe",
+            "value": 1,
+            "contribution": 0.9932
+          },
+          {
+            "feature": "popUpWidnow",
+            "value": 1,
+            "contribution": 0.9611
+          },
+          {
+            "feature": "port",
+            "value": 1,
+            "contribution": 0.7582
+          },
+          {
+            "feature": "on_mouseover",
+            "value": 1,
+            "contribution": 0.4972
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 5155,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0046,
+          "logit_contribution": 0.0317
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0245,
+          "logit_contribution": 0.0279
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0171,
+          "logit_contribution": -0.0088
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.03,
+          "logit_contribution": 0.1857
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9239,
+          "logit_contribution": 13.2901
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 5.868
+          },
+          {
+            "feature": "Redirect",
+            "value": 1,
+            "contribution": 1.6117
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.1968
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 1.0184
+          },
+          {
+            "feature": "popUpWidnow",
+            "value": 1,
+            "contribution": 0.6885
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3438,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0017,
+          "logit_contribution": 0.0187
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0368,
+          "logit_contribution": 0.5481
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0181,
+          "logit_contribution": -0.0043
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0259,
+          "logit_contribution": 0.07
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9174,
+          "logit_contribution": 12.8698
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.2166
+          },
+          {
+            "feature": "Domain_registeration_length",
+            "value": 1,
+            "contribution": 0.3737
+          },
+          {
+            "feature": "Submitting_to_email",
+            "value": 1,
+            "contribution": -0.3667
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 0.3244
+          },
+          {
+            "feature": "age_of_domain",
+            "value": 1,
+            "contribution": 0.32
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 15,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0017,
+          "logit_contribution": 0.0187
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0368,
+          "logit_contribution": 0.5481
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0181,
+          "logit_contribution": -0.0043
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0259,
+          "logit_contribution": 0.07
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9174,
+          "logit_contribution": 12.8698
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.2166
+          },
+          {
+            "feature": "Domain_registeration_length",
+            "value": 1,
+            "contribution": 0.3737
+          },
+          {
+            "feature": "Submitting_to_email",
+            "value": 1,
+            "contribution": -0.3667
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 0.3244
+          },
+          {
+            "feature": "age_of_domain",
+            "value": 1,
+            "contribution": 0.32
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 1243,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0017,
+          "logit_contribution": 0.0187
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0368,
+          "logit_contribution": 0.5481
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0181,
+          "logit_contribution": -0.0043
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0259,
+          "logit_contribution": 0.07
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9174,
+          "logit_contribution": 12.8698
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.2166
+          },
+          {
+            "feature": "Domain_registeration_length",
+            "value": 1,
+            "contribution": 0.3737
+          },
+          {
+            "feature": "Submitting_to_email",
+            "value": 1,
+            "contribution": -0.3667
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 0.3244
+          },
+          {
+            "feature": "age_of_domain",
+            "value": 1,
+            "contribution": 0.32
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 3937,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0017,
+          "logit_contribution": 0.0187
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0368,
+          "logit_contribution": 0.5481
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0181,
+          "logit_contribution": -0.0043
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0259,
+          "logit_contribution": 0.07
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9174,
+          "logit_contribution": 12.8698
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.2166
+          },
+          {
+            "feature": "Domain_registeration_length",
+            "value": 1,
+            "contribution": 0.3737
+          },
+          {
+            "feature": "Submitting_to_email",
+            "value": 1,
+            "contribution": -0.3667
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 0.3244
+          },
+          {
+            "feature": "age_of_domain",
+            "value": 1,
+            "contribution": 0.32
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 7372,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0027,
+          "logit_contribution": 0.0251
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0378,
+          "logit_contribution": 0.5632
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0186,
+          "logit_contribution": -0.0045
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0229,
+          "logit_contribution": 0.0113
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.918,
+          "logit_contribution": 12.7868
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.4081
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.3536
+          },
+          {
+            "feature": "Links_in_tags",
+            "value": -1,
+            "contribution": 0.7388
+          },
+          {
+            "feature": "DNSRecord",
+            "value": 1,
+            "contribution": -0.7213
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 0.4648
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 7675,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0027,
+          "logit_contribution": 0.0251
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0378,
+          "logit_contribution": 0.5632
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0186,
+          "logit_contribution": -0.0045
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0229,
+          "logit_contribution": 0.0113
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.918,
+          "logit_contribution": 12.7868
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.4081
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.3536
+          },
+          {
+            "feature": "Links_in_tags",
+            "value": -1,
+            "contribution": 0.7388
+          },
+          {
+            "feature": "DNSRecord",
+            "value": 1,
+            "contribution": -0.7213
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 0.4648
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 5774,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0027,
+          "logit_contribution": 0.0251
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0378,
+          "logit_contribution": 0.5632
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0186,
+          "logit_contribution": -0.0045
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0229,
+          "logit_contribution": 0.0113
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.918,
+          "logit_contribution": 12.7868
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.4081
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.3536
+          },
+          {
+            "feature": "Links_in_tags",
+            "value": -1,
+            "contribution": 0.7388
+          },
+          {
+            "feature": "DNSRecord",
+            "value": 1,
+            "contribution": -0.7213
+          },
+          {
+            "feature": "web_traffic",
+            "value": -1,
+            "contribution": 0.4648
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 10214,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.002,
+          "logit_contribution": 0.0209
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.038,
+          "logit_contribution": 0.5654
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0185,
+          "logit_contribution": -0.0027
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0237,
+          "logit_contribution": 0.0233
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9177,
+          "logit_contribution": 12.7695
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.5299
+          },
+          {
+            "feature": "URL_Length",
+            "value": 1,
+            "contribution": -0.3862
+          },
+          {
+            "feature": "age_of_domain",
+            "value": 1,
+            "contribution": 0.3603
+          },
+          {
+            "feature": "Submitting_to_email",
+            "value": 1,
+            "contribution": 0.356
+          },
+          {
+            "feature": "Statistical_report",
+            "value": 1,
+            "contribution": 0.2044
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    },
+    {
+      "id": 7754,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 0.0114,
+      "modalities": {
+        "address_bar": {
+          "available": true,
+          "gate_weight": 0.0025,
+          "logit_contribution": 0.0242
+        },
+        "abnormal": {
+          "available": true,
+          "gate_weight": 0.0382,
+          "logit_contribution": 0.5689
+        },
+        "html_js": {
+          "available": true,
+          "gate_weight": 0.0188,
+          "logit_contribution": -0.0045
+        },
+        "domain_reputation": {
+          "available": true,
+          "gate_weight": 0.0231,
+          "logit_contribution": 0.0114
+        },
+        "joint": {
+          "available": true,
+          "gate_weight": 0.9174,
+          "logit_contribution": 12.7422
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "joint",
+        "top_features": [
+          {
+            "feature": "URL_of_Anchor",
+            "value": -1,
+            "contribution": 4.4081
+          },
+          {
+            "feature": "HTTPS_token",
+            "value": 1,
+            "contribution": 1.5893
+          },
+          {
+            "feature": "DNSRecord",
+            "value": 1,
+            "contribution": -0.8419
+          },
+          {
+            "feature": "Submitting_to_email",
+            "value": 1,
+            "contribution": -0.7474
+          },
+          {
+            "feature": "Links_in_tags",
+            "value": -1,
+            "contribution": 0.5643
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "uci_phishing",
+        "split": "test",
+        "seed": 0,
+        "model": "EG-J (encoders + joint branch trained on train; gate on val_fit; Platt on val_cal)"
+      }
+    }
+  ]
+}

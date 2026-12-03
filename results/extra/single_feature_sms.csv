@@ -1,0 +1,2 @@
+seed,feature,orientation,val_auprc,test_auroc,test_auprc,test_prevalence
+0,n_digits,1,0.923496712570916,0.9692212931163207,0.9268294222925902,0.13293413173652693

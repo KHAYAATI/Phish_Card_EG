@@ -1,0 +1,77 @@
+\section{Data, provenance and experimental protocol}\label{sec:data}
+\subsection{Datasets and provenance}
+\cref{tab:datasets} lists the five public corpora, their sources and identifiers. All files were
+obtained from the public repositories named in the table; none was modified. A manifest records,
+for every original file, its size, SHA-256 (computed by streaming), MD5, row and column counts,
+source URL, DOI where one exists, and version. The ULB file matches the reference MD5
+distributed with the data. Because the download date cannot be recovered from the files, it is
+recorded as \emph{unknown}; file-system modification times are stored separately and are not
+presented as download dates. Every derived split index file is hashed as well.
+\input{generated/t1_datasets.tex}
+
+\paragraph{UCI Phishing Websites} The 30 rule-derived features are grouped as in the official
+feature document into address bar (12), abnormal request/anchor (6), HTML/JavaScript (5) and
+domain reputation (7). The label convention ($-1$ = phishing) was verified from the data.
+\textbf{\RuciDupRows\ of \RuciRows\ rows (\RuciDupFrac\%) duplicate another row's feature vector},
+and \RuciConflictGroups\ duplicate groups (\RuciConflictRows\ rows) carry conflicting labels. The
+file \texttt{.old.arff} (\RoldRows\ rows) uses a different encoding on \RoldDiffFeat\ features;
+it is not a verified independent sample of the same feature space and is not used.
+
+\paragraph{SMS Spam Collection} The corpus contains 5{,}574 messages labelled spam or ham;
+\RsmsDupRows\ rows duplicate a normalised text. Spam is \emph{not} card phishing. A lexicon of
+banking, card and credential terms matches \RsmsFin\ messages (\RsmsSpamFin\ of them spam); it is
+used only for a descriptive sub-analysis, never as labels. Three views of the same message are
+fused: word TF-IDF, character TF-IDF and structural features (length, digits, URLs, currency
+symbols).
+
+\paragraph{Transactions} ULB (\RulbPrev\% fraud; \RulbDupRows\ exact duplicate rows) contains
+PCA-anonymised components of European card transactions. IEEE-CIS joins the transaction and
+identity tables on \texttt{TransactionID}; the join is checked to keep \RieeeRows\ rows
+(\RieeePrev\% fraud), and identity is present for \RieeeIdCov\%. Its three evidence groups are
+transaction core, Vesta-engineered \texttt{V} features, and identity/device. The Kaggle test
+files are unlabelled and are not used. PaySim (\RpaysimPrev\% fraud) is simulated
+\citep{lopezrojas2016paysim}; its post-event balances (\texttt{newbalanceOrig},
+\texttt{newbalanceDest}), the rule flag \texttt{isFlaggedFraud} (\RpaysimFlagged\ positives) and
+account identifiers are excluded from predictors.
+
+\subsection{Protocol}\label{sec:protocol}
+\paragraph{Splits} UCI and SMS use 20 stratified, duplicate-aware folds: 14 for training, 2 for
+\texttt{val\_fit}, 1 for \texttt{val\_cal} and 3 for test. Each of the 5 seeds draws a new split.
+ULB, IEEE-CIS and PaySim use contiguous 70/15/15 blocks of time (\texttt{Time},
+\texttt{TransactionDT}, \texttt{step}); the validation block is divided chronologically, and no
+timestamp is split across partitions. The chronological split is fixed and the seeds vary model
+randomness. Automated checks confirm that partitions do not overlap, that no duplicate group or
+timestamp crosses partitions, that temporal order holds, and they flag any single feature whose
+training AUROC is at least 0.99.
+
+\paragraph{Near-duplicate and seen-entity strata} Exact duplicates cannot cross partitions, but
+near-duplicates can. For every test row we therefore record whether a training or validation row
+lies within Hamming distance 1 (UCI) or has a character-TF-IDF cosine similarity of at least 0.9
+(SMS), and, for IEEE-CIS, whether the card-level entity key (\texttt{card1}, \texttt{card2},
+\texttt{card3}, \texttt{card5}, \texttt{addr1}) was already seen before the test period. Results
+are reported separately for the two strata.
+
+\paragraph{Baselines} On all features: logistic regression, random forest
+\citep{breiman2001random} and histogram GBDT (early fusion by concatenation), plus a GBDT trained
+with modality dropout. For SMS, a TF-IDF model on word and character n-grams. We also report
+every single-group encoder, late averaging, standard stacking \citep{wolpert1992stacked}, and a
+\emph{single-feature sanity baseline}: the one raw column (either orientation) with the best
+validation AUPRC, applied unchanged to the test data. Preprocessing is fitted on training rows,
+meta-models on \texttt{val\_fit}, and every threshold and calibration on \texttt{val\_cal}.
+Hyper-parameters were fixed a priori to common defaults (GBDT: 300 iterations, learning rate
+0.06; random forest: 300 trees) and were not tuned on any split, for the proposed model or for
+the baselines.
+
+\paragraph{Metrics and statistics} AUROC and AUPRC; precision, recall, F1 and MCC at the
+validation F1-optimal threshold; recall at the validation thresholds for 1\% and 0.1\% FPR with
+the realised test FPR; Brier score and expected calibration error (ECE, 15 bins; \citealp{guo2017calibration}); latency (ms per
+1{,}000 rows, all encoders included), peak memory and serialised size. Results are given as mean
+$\pm$ s.d.\ over 5 seeds. For each seed, a stratified paired bootstrap
+\citep{efron1993introduction} with 1{,}000 resamples compares \EGJ\ with the strongest baseline,
+which is selected by \emph{validation} AUPRC. Across all datasets, seeds and the two metrics, the
+p-values are adjusted with the Holm procedure \citep{holm1979simple}.
+
+\paragraph{Environment} CPU only (2 cores, about 6\,GB RAM): Python \RenvPython, NumPy
+\RenvNumpy, pandas \RenvPandas, scikit-learn \RenvSklearn. No GPU, deep-learning framework,
+LightGBM, XGBoost or SHAP library was used; all models are implemented with scikit-learn and
+SciPy.

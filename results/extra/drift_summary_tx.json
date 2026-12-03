@@ -1,0 +1,78 @@
+[
+  {
+    "dataset": "ulb",
+    "model": "concat:rf",
+    "threshold": 0.011111111111111115,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009797028078563728,
+    "spearman_psi_score_vs_fpr": {
+      "rho": -0.41945482513924454,
+      "p": 0.22755151022421546,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": -0.13216960960863816,
+      "p": 0.7158768613399551,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": 0.037518323968843345,
+      "p": 0.9180440944118105,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.7161039575709525,
+      "p": 0.01983644779089332,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": -0.0671094365241449,
+      "p": 0.8538574711891587,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": -0.18732518732528097,
+      "p": 0.6043051966385729,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 0
+  },
+  {
+    "dataset": "paysim",
+    "model": "concat:rf",
+    "threshold": 0.0016666666666666672,
+    "alpha": 0.01,
+    "val_alarm_rate_on_negatives": 0.009265856675334128,
+    "spearman_psi_score_vs_fpr": {
+      "rho": NaN,
+      "p": NaN,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_recall": {
+      "rho": NaN,
+      "p": NaN,
+      "n_windows": 10
+    },
+    "spearman_psi_score_vs_auprc": {
+      "rho": NaN,
+      "p": NaN,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_fpr": {
+      "rho": 0.9272727272727272,
+      "p": 0.00011203450639397586,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_recall": {
+      "rho": NaN,
+      "p": NaN,
+      "n_windows": 10
+    },
+    "spearman_alarm_rate_vs_auprc": {
+      "rho": -0.3006361283785259,
+      "p": 0.3986435114788812,
+      "n_windows": 10
+    },
+    "windows_fpr_above_2alpha": 1
+  }
+]

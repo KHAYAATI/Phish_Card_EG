@@ -1,0 +1,78 @@
+{
+  "splits": [
+    {
+      "dataset": "paysim",
+      "seed": 0,
+      "train_n": 4433703,
+      "train_sha256_indices": "f368ea99c2637b95559179eb7b0a2b9fe2033038571af60d9ca80638cd381757",
+      "train_file_sha256": "9b0e79a1ae4e8bfbdc17235da2c24724a4c8b5ef716bc33445f29ac524c2c650",
+      "val_fit_n": 481967,
+      "val_fit_sha256_indices": "4aac5e9678b31d1cb68826e2ab15521d2ae5137470f8851996550a337d44da41",
+      "val_fit_file_sha256": "3a38017dcf5d8e837cb4a6484e192e79eb1cd653963ad5c6c0efa07f92a6d761",
+      "val_cal_n": 491206,
+      "val_cal_sha256_indices": "1824fe62165d80dbe2b919be1f1e631ba9c3f9bd7a9429483d492c62b60796f2",
+      "val_cal_file_sha256": "a3775486ddc148c0ececc5b74f672613cd808ef4bfcbc94edb2aaf1382e1aa9d",
+      "test_n": 955744,
+      "test_sha256_indices": "188b97a7f6d3b64a60261d02c6abec06eed0e2e6a4b0f3bb31c9321636454d43",
+      "test_file_sha256": "47587c625e1587a39aefd15434d9378767dd5368d2e122ef68d49be90ab8f3d7"
+    }
+  ],
+  "leakage": {
+    "partition_checks": {
+      "index_overlap_train_val_fit": 0,
+      "index_overlap_train_val_cal": 0,
+      "index_overlap_train_test": 0,
+      "index_overlap_val_fit_val_cal": 0,
+      "index_overlap_val_fit_test": 0,
+      "index_overlap_val_cal_test": 0,
+      "covers_all_rows": true
+    },
+    "class_distribution": {
+      "train": {
+        "n": 4433703,
+        "positives": 3633,
+        "prevalence": 0.0008194053593576295
+      },
+      "val_fit": {
+        "n": 481967,
+        "positives": 254,
+        "prevalence": 0.0005270070357514103
+      },
+      "val_cal": {
+        "n": 491206,
+        "positives": 316,
+        "prevalence": 0.0006433146174924573
+      },
+      "test": {
+        "n": 955744,
+        "positives": 4010,
+        "prevalence": 0.004195684199953125
+      }
+    },
+    "temporal_order_ok": true,
+    "step_bounds": [
+      323.0,
+      378.0,
+      350.0
+    ]
+  },
+  "single_feature_auc_ge_0.99_postFalse": {},
+  "ci_auprc": {
+    "concat:lr": [
+      0.5591703173284928,
+      0.5437134609767803,
+      0.5731605692548036
+    ],
+    "concat:rf": [
+      0.9994979609597049,
+      0.9991899055614301,
+      0.999747421571738
+    ],
+    "concat:hgb": [
+      0.9888949220071127,
+      0.9871684264653509,
+      0.9905310417986858
+    ]
+  },
+  "single_feature_auc_ge_0.99_postTrue": {}
+}

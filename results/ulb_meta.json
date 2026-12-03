@@ -1,0 +1,72 @@
+{
+  "splits": [
+    {
+      "dataset": "ulb",
+      "seed": 0,
+      "train_n": 199364,
+      "train_sha256_indices": "adee7a9edab0bacfd0042e36b78d49ac462d527889eacbf560ca38af90131c6c",
+      "train_file_sha256": "8599d7417d692d01b33f3c693dd942aaaa7251b31b7d5868b5ee0b755928fd68",
+      "val_fit_n": 21357,
+      "val_fit_sha256_indices": "06dccf974db7e4b21f6c5fdbbd320a043f9a006faf04ec0d819c6c5947a1a1d8",
+      "val_fit_file_sha256": "d4338679d323bc775edc889bfc5966877f19dd778c3c65d105fc310e330e266f",
+      "val_cal_n": 21365,
+      "val_cal_sha256_indices": "f2d2c148485baf99d4439008225035f4fb27c1c5f71c2335bc4c573686c64db6",
+      "val_cal_file_sha256": "67575073e27078d739953cd4472497151fe3f75251bb69ad7ee45cd98baa636c",
+      "test_n": 42721,
+      "test_sha256_indices": "9eb4c765397872c053af5874b117643f9e7a386009456942e7bbe1714af9f8ac",
+      "test_file_sha256": "e5d9597300bde9d727f4c59cf9a4c1cb060b756026144b420f29129a062b8370"
+    }
+  ],
+  "leakage": {
+    "partition_checks": {
+      "index_overlap_train_val_fit": 0,
+      "index_overlap_train_val_cal": 0,
+      "index_overlap_train_test": 0,
+      "index_overlap_val_fit_val_cal": 0,
+      "index_overlap_val_fit_test": 0,
+      "index_overlap_val_cal_test": 0,
+      "covers_all_rows": true
+    },
+    "class_distribution": {
+      "train": {
+        "n": 199364,
+        "positives": 384,
+        "prevalence": 0.0019261250777472363
+      },
+      "val_fit": {
+        "n": 21357,
+        "positives": 22,
+        "prevalence": 0.0010301072247974902
+      },
+      "val_cal": {
+        "n": 21365,
+        "positives": 34,
+        "prevalence": 0.0015913877837584836
+      },
+      "test": {
+        "n": 42721,
+        "positives": 52,
+        "prevalence": 0.00121719997191077
+      }
+    },
+    "temporal_order_ok": true,
+    "single_feature_auc_ge_0.99": {}
+  },
+  "ci_auprc": {
+    "concat:lr": [
+      0.6439757438106241,
+      0.5246615901806666,
+      0.7629966907294402
+    ],
+    "concat:rf": [
+      0.7539569164391429,
+      0.6467681218322202,
+      0.8637244180760244
+    ],
+    "concat:hgb": [
+      0.7394759283009866,
+      0.6296392153710377,
+      0.855745378780507
+    ]
+  }
+}

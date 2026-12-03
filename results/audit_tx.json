@@ -1,0 +1,122 @@
+{
+  "ulb": {
+    "shape": [
+      284807,
+      29
+    ],
+    "frauds": 492,
+    "prevalence": 0.001727485630620034,
+    "time_range_s": [
+      0.0,
+      172792.0
+    ],
+    "exact_duplicate_rows": 9144,
+    "missing": 0
+  },
+  "ieee": {
+    "shape_after_join": [
+      590540,
+      431
+    ],
+    "frauds": 20663,
+    "prevalence": 0.03499000914417313,
+    "rows_with_identity": 144233,
+    "identity_coverage": 0.2442391709283029,
+    "train_identity_rows": 144233,
+    "TransactionDT_range": [
+      86400.0,
+      15811131.0
+    ],
+    "test_transaction_rows_unlabelled": 506691,
+    "test_TransactionDT_range": [
+      18403224.0,
+      34214345.0
+    ],
+    "modalities": {
+      "transaction_core": 52,
+      "vesta_V": 339,
+      "identity_device": 40
+    },
+    "categorical_columns": [
+      "ProductCD",
+      "card4",
+      "card6",
+      "P_emaildomain",
+      "R_emaildomain",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "id_12",
+      "id_15",
+      "id_16",
+      "id_23",
+      "id_27",
+      "id_28",
+      "id_29",
+      "id_30",
+      "id_31",
+      "id_33",
+      "id_34",
+      "id_35",
+      "id_36",
+      "id_37",
+      "id_38",
+      "DeviceType",
+      "DeviceInfo"
+    ],
+    "overall_missing_frac": 0.4538811463368656,
+    "top_missing_columns": {
+      "id_24": 0.9919615944728554,
+      "id_25": 0.9913096487960172,
+      "id_08": 0.9912707013919464,
+      "id_07": 0.9912707013919464,
+      "id_21": 0.9912639279303688,
+      "id_26": 0.9912571544687913,
+      "id_22": 0.9912469942764249,
+      "id_27": 0.9912469942764249,
+      "id_23": 0.9912469942764249,
+      "dist2": 0.9362837403054831
+    },
+    "note": "The Kaggle test_transaction/test_identity files are unlabelled and are not used for evaluation."
+  },
+  "paysim": {
+    "rows": 6362620,
+    "frauds": 8213,
+    "prevalence": 0.001290820448180152,
+    "steps": [
+      1,
+      743
+    ],
+    "fraud_by_type": {
+      "CASH_IN": {
+        "n": 1399284,
+        "fraud": 0
+      },
+      "CASH_OUT": {
+        "n": 2237500,
+        "fraud": 4116
+      },
+      "DEBIT": {
+        "n": 41432,
+        "fraud": 0
+      },
+      "PAYMENT": {
+        "n": 2151495,
+        "fraud": 0
+      },
+      "TRANSFER": {
+        "n": 532909,
+        "fraud": 4097
+      }
+    },
+    "isFlaggedFraud_sum": 16,
+    "frac_fraud_orig_balance_emptied": 0.9755266041641301,
+    "frac_legit_orig_balance_emptied": 0.23803464272905403
+  }
+}

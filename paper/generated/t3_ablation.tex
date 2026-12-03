@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering
+\caption{Ablations of the evidence-gated fusion (natural evidence availability).}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Dataset & Method & AUPRC & AUROC & Brier & ECE \\
+\midrule
+UCI-Phish & stacking & 0.984$\pm$0.004 & 0.985$\pm$0.003 & 0.048$\pm$0.006 & 0.029$\pm$0.005 \\
+ & EG-no-gate & 0.985$\pm$0.003 & 0.986$\pm$0.003 & 0.045$\pm$0.005 & 0.028$\pm$0.004 \\
+ & EG-no-reliability & 0.985$\pm$0.004 & 0.986$\pm$0.003 & 0.046$\pm$0.005 & 0.037$\pm$0.009 \\
+ & EG-no-calibration & 0.984$\pm$0.004 & 0.985$\pm$0.004 & 0.046$\pm$0.005 & 0.035$\pm$0.008 \\
+ & EG & 0.984$\pm$0.004 & 0.985$\pm$0.004 & 0.047$\pm$0.006 & 0.033$\pm$0.009 \\
+ & EG-J-no-calibration & \textbf{0.991$\pm$0.003} & \textbf{0.992$\pm$0.003} & 0.035$\pm$0.005 & 0.026$\pm$0.001 \\
+ & EG-J & \textbf{0.991$\pm$0.003} & \textbf{0.992$\pm$0.003} & \textbf{0.034$\pm$0.005} & \textbf{0.023$\pm$0.005} \\
+\midrule
+SMS & stacking & 0.992$\pm$0.004 & 0.997$\pm$0.002 & \textbf{0.005$\pm$0.003} & 0.008$\pm$0.003 \\
+ & EG-no-gate & 0.992$\pm$0.005 & \textbf{0.997$\pm$0.002} & 0.006$\pm$0.003 & 0.009$\pm$0.003 \\
+ & EG-no-reliability & \textbf{0.992$\pm$0.005} & \textbf{0.997$\pm$0.002} & 0.005$\pm$0.003 & 0.009$\pm$0.003 \\
+ & EG-no-calibration & 0.990$\pm$0.003 & 0.997$\pm$0.002 & 0.006$\pm$0.003 & 0.007$\pm$0.003 \\
+ & EG & 0.990$\pm$0.003 & 0.997$\pm$0.002 & 0.006$\pm$0.003 & \textbf{0.006$\pm$0.002} \\
+ & EG-J-no-calibration & 0.990$\pm$0.003 & 0.997$\pm$0.002 & 0.006$\pm$0.003 & 0.007$\pm$0.003 \\
+ & EG-J & 0.990$\pm$0.003 & 0.997$\pm$0.002 & 0.006$\pm$0.003 & \textbf{0.006$\pm$0.002} \\
+\midrule
+IEEE-CIS & stacking & 0.519$\pm$0.004 & 0.901$\pm$0.002 & 0.023$\pm$0.000 & 0.005$\pm$0.000 \\
+ & EG-no-gate & 0.514$\pm$0.002 & 0.897$\pm$0.002 & 0.024$\pm$0.000 & 0.018$\pm$0.000 \\
+ & EG-no-reliability & 0.524$\pm$0.003 & 0.903$\pm$0.002 & 0.022$\pm$0.000 & \textbf{0.002$\pm$0.000} \\
+ & EG-no-calibration & 0.524$\pm$0.003 & 0.904$\pm$0.002 & 0.022$\pm$0.000 & 0.003$\pm$0.000 \\
+ & EG & 0.524$\pm$0.003 & 0.904$\pm$0.002 & 0.022$\pm$0.000 & 0.004$\pm$0.000 \\
+ & EG-J-no-calibration & \textbf{0.532$\pm$0.003} & \textbf{0.905$\pm$0.001} & \textbf{0.022$\pm$0.000} & 0.003$\pm$0.000 \\
+ & EG-J & \textbf{0.532$\pm$0.003} & \textbf{0.905$\pm$0.001} & 0.022$\pm$0.000 & 0.004$\pm$0.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

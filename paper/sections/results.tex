@@ -1,0 +1,311 @@
+\section{Results}\label{sec:results}
+\input{generated/t2_main.tex}
+\subsection{Detection with all evidence available (RQ1)}
+\cref{tab:main} reports test results and \cref{fig:pr} the precision--recall curves. On
+\textbf{UCI}, \EGJ\ reaches AUPRC \RUCIEGJAuprc$\pm$\RUCIEGJAuprcSd, against
+\RUCIconcathgbAuprc$\pm$\RUCIconcathgbAuprcSd\ for the concatenation GBDT and
+\RUCIconcathgbmoddropAuprc$\pm$\RUCIconcathgbmoddropAuprcSd\ for the ModDrop-trained GBDT.
+Modality-only fusion is clearly weaker (EG \RUCIEGAuprc, stacking \RUCIstackingAuprc, late
+averaging \RUCIlateaverageAuprc): the joint branch is the component that recovers the
+cross-group interactions that late fusion discards. At the validation-fixed 1\% FPR, \EGJ\ detects
+\RUCIEGJRec\ of phishing pages, against \RUCIconcathgbRec\ for the GBDT and
+\RUCIconcathgbmoddropRec\ for the ModDrop GBDT. On \textbf{SMS}, all fused models lie within one
+standard deviation of each other (\EGJ\ \RSMSEGJAuprc, stacking \RSMSstackingAuprc, word+character
+TF-IDF \RSMSconcattfidfwordcharlrAuprc); \EGJ\ coincides with EG because no joint branch is defined
+over text views of the same message. On \textbf{IEEE-CIS}, where identity evidence is naturally
+absent for most transactions, \EGJ\ reaches AUPRC \RIEEECISEGJAuprc$\pm$\RIEEECISEGJAuprcSd\ and
+AUROC \RIEEECISEGJAuroc, against \RIEEECISconcathgbAuprc\ / \RIEEECISconcathgbAuroc\ for the
+concatenation GBDT and \RIEEECISconcathgbmoddropAuprc\ / \RIEEECISconcathgbmoddropAuroc\ for the
+ModDrop GBDT.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_uci.pdf}\caption{UCI}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_sms.pdf}\caption{SMS}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{../figures/pr_ieee.pdf}\caption{IEEE-CIS}\end{subfigure}
+\caption{Precision--recall curves on the test partitions (seed 0).}
+\label{fig:pr}
+\end{figure*}
+
+\input{generated/t3_ablation.tex}
+\subsection{Ablations}\label{sec:ablation}
+The ablations (\cref{tab:ablation}) isolate the components. (i)~Removing the \emph{joint branch}
+(\EGJ$\rightarrow$EG) lowers UCI AUPRC from \RUCIEGJAuprc\ to \RUCIEGAuprc\ and IEEE-CIS AUPRC from
+\RIEEECISEGJAuprc\ to \RIEEECISEGAuprc; this is the largest effect we observe. (ii)~The
+\emph{gate} and (iii)~the \emph{reliability term}: EG, EG-no-reliability and EG-no-gate are within
+one standard deviation on every dataset, so \textbf{under natural availability, neither the gate
+nor the confidence-dependent reliability score yields a measurable gain}. (iv)~\emph{Calibration}:
+Platt scaling leaves the ranking unchanged by construction; on UCI the ECE of \EGJ\ is
+\RUCIEGJEce, against \RUCIconcathgbmoddropEce\ for the ModDrop GBDT and \RUCIlateaverageEce\ for late
+averaging, which is badly calibrated.
+
+\input{generated/t4_scenarios.tex}
+\subsection{Missing evidence and early detection}\label{sec:scen}
+\cref{tab:scenarios} and \cref{fig:scen} evaluate decisions when evidence groups are absent, with
+thresholds re-fixed on validation data under the same evidence pattern. On UCI, \EGJ\ exceeds the
+concatenation GBDT in \RUCIScenWinVsHgb\ of \RUCIScenN\ scenarios and the ModDrop GBDT in
+\RUCIScenWinVsMod. Under random dropout of each group ($p{=}0.3$) its AUPRC is \RUCIRandEGJ, against
+\RUCIRandconcathgb\ for the GBDT and \RUCIRandconcathgbmoddrop\ for the ModDrop GBDT. The
+\emph{early, URL-only} scenario (\texttt{only:address\_bar}) corresponds to a decision taken before
+the page is fetched; in that scenario, and whenever a single group remains, the modality-only gate
+and stacking are best, because the joint branch is less accurate on one group than the dedicated
+encoder. On IEEE-CIS, \EGJ\ exceeds the concatenation GBDT in \RIEEECISScenWinVsHgb\ of
+\RIEEECISScenN\ scenarios and the ModDrop GBDT in \RIEEECISScenWinVsMod; under random dropout it
+reaches \RIEEECISRandEGJ, against \RIEEECISRandconcathgb\ (GBDT), \RIEEECISRandconcathgbmoddrop\
+(ModDrop GBDT) and \RIEEECISRandstacking\ (stacking). The exception is
+\texttt{only:identity\_device}, where every model is weak and concatenation is better. On SMS,
+random view dropout lowers stacking, which imputes an absent logit as 0, more than EG, whose gate
+renormalises over the views that are present.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{../figures/scenarios_uci.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{../figures/scenarios_ieee.pdf}
+\caption{Test AUPRC by evidence scenario (seed 0) for UCI (left) and IEEE-CIS (right).}
+\label{fig:scen}
+\end{figure*}
+
+\input{generated/t5_stats.tex}
+\subsection{Statistical evidence}\label{sec:stats}
+Against the strongest baseline, selected per seed on validation data (\cref{tab:stats}), the
+paired bootstrap finds on UCI no significant AUPRC difference in \RUCIStatNull\ of 5 seeds and a
+significant deficit in \RUCIStatSigNeg\ (mean $\Delta$AUPRC $=$ \RUCIStatMeanDelta). On IEEE-CIS
+the AUPRC gain is significant in \RIEEECISStatSigPos\ of \RIEEECISStatNSeeds\ seeds and not
+significant in the other \RIEEECISStatNull, with no significant deficit (mean $\Delta$AUPRC $=$
+\RIEEECISStatMeanDelta), and the AUROC is significantly higher in \RIEEECISStatAurocPos\ of
+\RIEEECISStatNSeeds\ seeds (mean $\Delta$AUROC $=$ \RIEEECISStatMeanDeltaAuroc). Because the
+bootstrap $p$-values are bounded below by $1/1001$, they are floored at that value before the Holm
+correction over all \RholmN\ comparisons (3 datasets $\times$ 5 seeds $\times$ 2 metrics). After
+correction, \RholmTotalHolm\ of the \RholmTotalRaw\ nominally significant differences remain
+significant; on IEEE-CIS, \RholmIEEEAurocHolmPos\ AUROC gains and \RholmIEEEAuprcHolmPos\ AUPRC
+gains survive (\texttt{results/tables/t5b\_holm.csv}). The IEEE-CIS gains are therefore
+consistent, but they are small in absolute terms: \EGJ\ improves the ranking of the bulk of
+transactions and the top of the ranking only modestly. Per-seed values are listed in
+\cref{tab:perseed} (\cref{app:perseed}).
+
+\input{generated/t7_dup.tex}
+\input{generated/t17_novelty.tex}
+\subsection{Leakage, novelty strata and sanity baselines}\label{sec:leak}
+\paragraph{Duplicates (UCI)} With a naive stratified row split, \RdupRandFrac\% of test rows have
+an exact duplicate in the training data, and the GBDT reaches F1 \RdupRandF\ against \RdupGroupF\
+under the duplicate-aware split (\cref{tab:dup}; AUPRC \RdupRandAuprc\ vs \RdupGroupAuprc). The
+inflation is small in absolute terms because the classes are well separated, but it is systematic
+across seeds and would affect any comparison between closely ranked models.
+
+\paragraph{Near-duplicates and seen entities} Exact duplicates are excluded by construction, yet
+\RnvUCISeenFrac\% of UCI test rows still have a training or validation neighbour within Hamming
+distance~1 (\cref{tab:novelty}). Performance on these rows (\EGJ\ AUPRC \RnvUCISeenEgj) is close to
+that on novel rows (\RnvUCINewEgj), so near-duplicates do not explain the UCI scores. On SMS only
+\RnvSMSSeenFrac\% of test messages are near-duplicates; most of them are templated spam, and all of
+them are ranked perfectly. On
+IEEE-CIS, \RnvIEEESeenFrac\% of test transactions belong to a card entity already seen before the
+test period; the \RnvIEEENewN\ transactions of new entities are \emph{not} harder (\EGJ\ AUPRC
+\RnvIEEENewEgj\ vs \RnvIEEESeenEgj\ for seen entities). Entity memorisation is therefore not the
+source of the IEEE-CIS performance.
+
+\paragraph{Post-event features (PaySim)} With pre-authorisation features only, the random forest
+reaches AUPRC \RPaySimconcatrfAuprc\ and the GBDT \RPaySimconcathgbAuprc; adding the post-event
+balances raises the GBDT to \RPaySimPostconcathgbAuprc\ (\cref{tab:tx}). The audit explains why the
+simulator is nearly separable before authorisation: \RpaysimFraudEmptied\% of fraudulent
+transactions empty the originating account, against \RpaysimLegitEmptied\% of legitimate ones.
+Near-perfect PaySim scores reflect simulator mechanics, not real-world skill, and are never pooled
+with real-data results.
+
+\input{generated/t18_sanity.tex}
+\paragraph{Single-feature sanity baselines} \cref{tab:sanity} reports the best single raw column,
+selected on validation data. On UCI, \RsfUCIFeat\ alone reaches AUPRC \RsfUCIAuprc, and on IEEE-CIS
+the best column (\RsfIEEEFeat) reaches only \RsfIEEEAuprc, far below the fused models. On ULB a
+single PCA component (\RsfULBFeat) already reaches \RsfULBAuprc, which puts the multivariate models
+in perspective. On PaySim no single raw column is informative (\RsfPaySimFeat, \RsfPaySimAuprc): the
+near-separability comes from the joint behaviour of amount and balances, which the trees capture.
+On UCI, ULB, IEEE-CIS and PaySim, no single feature reaches the training-AUROC leakage flag of 0.99.
+
+\input{generated/t6_transactions.tex}
+\subsection{Transaction baselines}\label{sec:tx}
+On \textbf{ULB} (chronological split; only a few dozen frauds in the test block), the GBDT reaches
+AUPRC \RULBconcathgbAuprc\ and the random forest \RULBconcatrfAuprc; at a 1\% validation FPR, the
+GBDT recalls \RULBconcathgbRec\ of frauds (\cref{tab:tx}). These figures are far below the
+accuracy-centred numbers often quoted for this dataset \citep{alarfaj2022credit}, which is expected
+under a temporal split with thresholds fixed on validation data. On PaySim, the temporal split
+also exposes a strong prior shift: fraud prevalence is several times higher in the last block than
+in training.
+
+\input{generated/t9_operating.tex}
+\subsection{Operational reliability under temporal shift (RQ2)}\label{sec:ops}
+\paragraph{Frozen operating points} \cref{tab:oppoints} and \cref{fig:oppoints} report the
+realised test FPR at thresholds frozen on validation. On IEEE-CIS the 1\% target becomes
+\RopIEEEEGJAFpr\% [\RopIEEEEGJAFprLo, \RopIEEEEGJAFprHi] for \EGJ\ on seed 0
+(\RopIEEEEGJAFprSeedMean$\pm$\RopIEEEEGJAFprSeedSd\% over seeds), i.e.\ \RopIEEEEGJARatio\ times the
+target; the threshold rests on \RopIEEEEGJABudget\ validation false positives, so the excess is a
+genuine shift and not sampling noise. On ULB, the 1\% target becomes \RopULBBaseAFpr\%, and the
+0.1\% target rests on only \RopULBBaseBBudget\ validation false positives. On UCI and SMS, the 0.1\%
+targets rest on fewer than one or two validation false positives (\RopUCIEGJBBudget\ and
+\RopSMSEGJBBudget), so the corresponding realised FPRs are statistically meaningless and are shown
+only with their intervals.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/operating_points.pdf}
+\caption{Realised test FPR at thresholds frozen on validation for a 1\% target (dashed line),
+with Wilson 95\% intervals (seed 0, log scale).}
+\label{fig:oppoints}
+\end{figure}
+
+\input{generated/t10_recal.tex}
+\paragraph{Label-budgeted re-thresholding} \cref{tab:recal} and \cref{fig:recal} test how many
+confirmed legitimate cases are needed to restore the 1\% budget. On IEEE-CIS, the frozen \EGJ\
+threshold gives \RrcIEEEEGJFrozenFpr\% on the evaluation block. Re-thresholding on $n=200$ pool
+cases lowers the mean realised FPR to \RrcIEEEEGJConfTZZFpr\% and on $n=5000$ cases to
+\RrcIEEEEGJConfFZZZFpr\%, but the violation rate \emph{increases} with $n$
+(\RrcIEEEEGJConfTZZViol\ at $n=200$, \RrcIEEEEGJConfFZZZViol\ at $n=5000$): a larger budget estimates
+the pool quantile more precisely, and the pool, collected earlier, is not exchangeable with the
+later evaluation block. The conformal guarantee therefore does not hold under continuing drift,
+and re-thresholding must be repeated. At the 1\% level the conformal and empirical thresholds
+coincide for every budget tested. At 0.1\% they differ sharply: the conformal rule needs at least
+999 confirmed cases and otherwise issues no threshold, whereas the empirical quantile on 100--500
+cases violates the 0.1\% budget in most draws (\texttt{results/tables/t10\_recalibration.csv}).
+For a review queue with a strict budget, the conformal rule is the safer default because it
+refuses to operate on too few labels: on IEEE-CIS, the empirical quantile on 100 cases violates the
+0.1\% budget in \RrmIEEEEmpOZZViol\ of draws (mean realised FPR \RrmIEEEEmpOZZFpr\%). The other corpora
+show that re-thresholding is not always a correction downwards. On ULB the frozen threshold was
+conservative (realised FPR \RrcULBBaseFrozenFpr\% for a 1\% target), so re-thresholding raises the
+FPR above the target without any gain in recall; on PaySim it lowers the FPR from
+\RrcPaySimBaseFrozenFpr\% to \RrcPaySimBaseConfTZZFpr\% ($n=200$) and \RrcPaySimBaseConfFZZZFpr\% ($n=5000$), again without a guarantee.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/recal_budget.pdf}
+\caption{Re-thresholding from $n$ confirmed legitimate cases of the first 30\% of the test period,
+evaluated on the remaining 70\% (target FPR 1\%, dashed). Top: mean realised FPR, with the frozen
+validation threshold as a horizontal line. Bottom: share of 200 draws whose realised FPR exceeds the
+target. IEEE-CIS: \EGJ, mean over 5 seeds; ULB and PaySim: strongest single model.}
+\label{fig:recal}
+\end{figure*}
+
+\paragraph{Unlabelled prior-shift correction} The EM correction \citep{saerens2002adjusting}
+estimated an IEEE-CIS pool prevalence of \RpsIEEEEGJPriorEm\% against a true \RpsIEEEEGJPriorTrue\%
+and a validation prevalence of \RpsIEEEEGJPriorVal\%, and it \emph{worsened} the ECE on the
+evaluation block (\RpsIEEEEGJEceFrozen\ $\rightarrow$ \RpsIEEEEGJEceEm). It also worsened the ECE on ULB
+(\RpsULBBaseEceFrozen\ $\rightarrow$ \RpsULBBaseEceEm) and improved it only marginally on PaySim
+(\RpsPaySimBaseEceFrozen\ $\rightarrow$ \RpsPaySimBaseEceEm). The shifts in these corpora are not pure
+prior shifts, and unlabelled prior correction should not be applied blindly.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/drift_windows.pdf}
+\caption{Ten equal-count windows along the test timeline (seed 0). Rows: score PSI against the
+validation scores (label-free), realised FPR at the frozen 1\% threshold (dashed: target), recall
+and fraud prevalence.}
+\label{fig:drift}
+\end{figure*}
+
+\paragraph{Label-free monitoring} Along the IEEE-CIS test timeline (\cref{fig:drift}), the realised
+FPR of \EGJ\ varies between \RdwIEEEEGJFprMin\% and \RdwIEEEEGJFprMax\% and the recall between
+\RdwIEEEEGJRecMin\ and \RdwIEEEEGJRecMax\ across windows. The score PSI stays below
+\RdwIEEEEGJPsiMax\ and does not track the operating point (mean Spearman $\rho$ with the window FPR
+\RdrIEEEEGJPsiFprRho; significant in \RdrIEEEEGJPsiFprSig\ seeds). The alarm rate, which is
+equally label-free, does (mean $\rho=$ \RdrIEEEEGJAlarmFprRho\ with FPR, significant in
+\RdrIEEEEGJAlarmFprSig\ seeds; \RdrIEEEEGJAlarmRecallRho\ with recall). On ULB the alarm rate also tracks the FPR
+($\rho=$ \RdrULBBaseAlarmFprRho) but not the recall (\RdrULBBaseAlarmRecallRho), with only 52
+frauds in the whole test block. An alarm-rate excursion is thus a usable trigger for
+re-thresholding, whereas a global score-distribution statistic is not
+specific enough. Because the alarm rate also rises with prevalence, it signals that the operating
+point has moved but not in which direction; confirmed labels are still needed to correct it.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/ieee_variability.pdf}
+\caption{IEEE-CIS data-source variability between 30-day batches of the labelled data. Left: mean
+Jensen--Shannon distance over the monitored columns. Right: mean pairwise distance per column.}
+\label{fig:variability}
+\end{figure*}
+
+\paragraph{Data-source variability} Between the \RbvNBatches\ monthly batches of IEEE-CIS
+(\cref{fig:variability}), the most variable columns are \RbvTopCol\ (mean pairwise JS distance
+\RbvTopJs; browser version) and \RbvSecondCol\ (\RbvSecondJs). Identity coverage falls from
+\RbvIdMax\% in the first batch to \RbvIdMin--19\% afterwards, and the fraud rate ranges from
+\RbvFraudMin\% to \RbvFraudMax\%. The distance matrix shows that the first batch differs from all later ones, which are close to one another. The evidence pattern itself therefore changes over time, which is
+exactly the situation the gate is designed for: an identity-dependent model trained mostly on the
+first batch would see its strongest evidence disappear \citep{saez2021potential}.
+
+\subsection{Explanations and their faithfulness (RQ3)}\label{sec:xai}
+\paragraph{Calibration and policy} \cref{fig:rel} shows the reliability diagrams. With thresholds
+fixed on \texttt{val\_cal} at 5\% and 1\% FPR, the UCI test pages fall into \emph{normal}
+(\RpolucinormalN\ pages, phishing rate \RpolucinormalRate), \emph{warning} (\RpoluciwarningN, rate
+\RpoluciwarningRate) and \emph{analyst review} (\RpolucianalystreviewN, rate
+\RpolucianalystreviewRate). On IEEE-CIS the analyst-review tier holds \RpolieeeanalystreviewN\
+transactions with a fraud rate of \RpolieeeanalystreviewRate, against \RpolieeenormalRate\ in the
+normal tier. The gate re-weights the evidence as availability changes (\cref{fig:gates}): on
+IEEE-CIS, transaction-core evidence dominates (\RgateieeeAlltransactioncore\ when identity is
+present, \RgateieeePatABDtransactioncore\ when it is absent), and the identity group receives
+\RgateieeeAllidentitydevice\ when available and exactly 0 otherwise.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.36\textwidth]{../figures/reliability_uci.pdf}\hspace{2em}
+\includegraphics[width=0.36\textwidth]{../figures/reliability_ieee.pdf}\\[2pt]
+\includegraphics[width=\textwidth]{../figures/cm_ieee.pdf}
+\caption{Reliability diagrams (UCI, IEEE-CIS) and IEEE-CIS confusion matrices at the validation
+F1-optimal threshold (seed 0).}
+\label{fig:rel}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{../figures/gates_uci.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{../figures/gates_ieee.pdf}
+\caption{Distribution of gate weights $g_m$ over test rows in which group $m$ is available (left:
+UCI, right: IEEE-CIS; seed 0).}
+\label{fig:gates}
+\end{figure}
+
+\input{generated/t14_faith.tex}
+\paragraph{Deletion faithfulness} The modality Shapley values satisfy efficiency to machine
+precision (maximum error \RfaIEEEEffErr\ on IEEE-CIS). \cref{tab:faith} and
+\cref{fig:faith} compare the explainers. All three model-based explainers are better than a random
+ranking: deleting their top-ranked group changes the fused logit more than deleting their
+bottom-ranked group or a random group, and flips more decisions. No explainer dominates everywhere,
+however. On UCI, where the
+joint branch carries most of the score, the Shapley values agree best with the true deletion
+effect (top-1 \RfaUCIShapTopOne\ against \RfaUCIGateTopOne\ for the gate decomposition and
+\RfaUCIRawTopOne\ for raw encoder confidence): the gate decomposition does not credit a group for
+the information it passes through the joint branch. On IEEE-CIS, where the joint branch has a
+small weight, the gate decomposition is the most faithful (\RfaIEEEGateTopOne\ against
+\RfaIEEEShapTopOne\ for Shapley and \RfaIEEERawTopOne\ for raw confidence; chance
+\RfaIEEEChance). The same holds on SMS, which has no joint branch (gate \RfaSMSGateTopOne, Shapley \RfaSMSShapTopOne,
+raw confidence \RfaSMSRawTopOne). Raw encoder confidence, which ignores the gate, is never the best
+choice. Single
+deletion and Shapley values answer different questions (one removal versus the average over all
+coalitions), so a lower top-1 agreement does not make the Shapley values wrong; it shows that
+analysts should be given the explainer whose faithfulness has been measured for the deployed
+configuration, and that this check must be repeated when the configuration changes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/faithfulness.pdf}
+\caption{Top-1 agreement between each explainer's highest-ranked evidence group and the group
+whose deletion changes the fused logit most (mean $\pm$ s.d.\ over 5 seeds).}
+\label{fig:faith}
+\end{figure}
+
+\input{generated/t15_surrogate.tex}
+\input{generated/t16_rules.tex}
+\paragraph{Rule surrogate} A depth-3 tree on group-level evidence reproduces the three-tier
+decision of \EGJ\ with an accuracy of \RsuIEEEModAcc\ on IEEE-CIS (macro-F1 \RsuIEEEModFone;
+always predicting the majority tier gives \RsuIEEEModMaj) and \RsuUCIModAcc\ on UCI, where adding the
+joint-branch logit raises it to \RsuUCIJointAcc\ (\cref{tab:surrogate}). On IEEE-CIS the accuracy
+is only slightly above the majority rule because the normal tier holds a share \RsuIEEEModMaj\ of the transactions; the
+macro-F1 and the per-tier recalls are the relevant measures there. The IEEE-CIS rules
+(\cref{tab:rules}) are readable by an analyst: the largest rule (support \RruleTopSupport,
+confidence \RruleTopConf) sends a transaction to the normal tier when both the transaction-core
+and the Vesta encoders are confidently negative, and every review rule is driven by the
+transaction-core logit. The rules mention identity evidence nowhere, which is consistent with its
+small gate weight.
+
+\subsection{Cost}
+All models run on CPU (two cores). On IEEE-CIS, \EGJ\ needs \RIEEECISEGJLat\,ms per 1{,}000
+transactions, including every encoder and the joint branch, against \RIEEECISconcathgbLat\,ms for the
+single GBDT (UCI: \RUCIEGJLat\ vs \RUCIconcathgbLat\,ms). This is well under a millisecond per
+decision and compatible with authorisation-time budgets. The modality Shapley values need $2^M$
+forward passes ($M=3$ on IEEE-CIS), i.e.\ about eight times the inference cost, and need to be
+computed only for alerts.

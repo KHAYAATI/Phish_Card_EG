@@ -1,0 +1,281 @@
+{
+  "splits": [
+    {
+      "dataset": "uci",
+      "seed": 0,
+      "train_n": 7741,
+      "train_sha256_indices": "182a1d024844fe31a67811d7e645add3117626ef74fe2e028fd3e8bf753b1ade",
+      "train_file_sha256": "67d3eaf6ac57e526d735a82020384c83ea1bd443be588e99d1e260d7de3f0662",
+      "val_fit_n": 1106,
+      "val_fit_sha256_indices": "e444bde41daa69d5f437cba72ee7e5f2f55000373940887edea1bcde69779d8f",
+      "val_fit_file_sha256": "847c8efdecf31250bcc64f3554b43c1d20839db48fc539779b6e5ede26c3ae93",
+      "val_cal_n": 550,
+      "val_cal_sha256_indices": "938c15604c25ecc705ba2d8868c8905655469d5f3089751434ebe0bec52cbaf5",
+      "val_cal_file_sha256": "082302ab4c728de97dcb7e0befe98fac6ebda80317134a8eb34345062e9959c5",
+      "test_n": 1658,
+      "test_sha256_indices": "be37029f560791da81758f032351e234eef14625c3ad16d400cf3395cd24c35f",
+      "test_file_sha256": "aed6f0034fc7dabfde17ddfdb27de0fb346fe0c67744b48d8ecd6ab555b88b92"
+    },
+    {
+      "dataset": "uci",
+      "seed": 1,
+      "train_n": 7735,
+      "train_sha256_indices": "227093913bd75bb01150d9b5fdbdb937a1e0075cab7c03231e46e82f76857d1d",
+      "train_file_sha256": "2214c3e95dbef89b11972e7da8a867b20735412c287e7fbb132d3f02db96e834",
+      "val_fit_n": 1102,
+      "val_fit_sha256_indices": "1cbd055a85b8198147292987dfcc143c0bb07d4f479bc0a52e8ca5e96524ac87",
+      "val_fit_file_sha256": "a509395601abc48b3a6dccf568f8117d8b75e812574846ff1c3aa300c6b64572",
+      "val_cal_n": 552,
+      "val_cal_sha256_indices": "98e0dd6a98e3700777bc0b470d098050bb9951a462abff4bb1d597fa97af34a0",
+      "val_cal_file_sha256": "1a8c9ac3211fdce003c2fb87089dc4253077087669dcb36eadb9dc6b9dec6e0b",
+      "test_n": 1666,
+      "test_sha256_indices": "f4c354aa5040a18c8de1e4ebf68f72ced2fc484cb374ff18bc90942b9c3ab9e7",
+      "test_file_sha256": "0d75bb1f2f8c85f6572e72759b828a8c3c90f0d04d1bc4672c65fcd3c54c5a3d"
+    },
+    {
+      "dataset": "uci",
+      "seed": 2,
+      "train_n": 7738,
+      "train_sha256_indices": "0d7973bd0c2ad36955b8313a8faa06e538969d480b3d99c90cc3c8aa97d6fc86",
+      "train_file_sha256": "70c23e02e666acb53111670923f60a023b6e04ea04eaa6b29d826a6f64326ff7",
+      "val_fit_n": 1100,
+      "val_fit_sha256_indices": "9ff31585db4d41551e36057a81ef3ed37a6f3bbac2f699103d6f24607e61dc5d",
+      "val_fit_file_sha256": "622f4eeea805056b3426a131996116e4393dbd016aabbb5ebfa96444db8af94b",
+      "val_cal_n": 559,
+      "val_cal_sha256_indices": "cf847f4ca64f9d88ba16e04be4fe3860e5a8575623ce4a26962eb5804f166089",
+      "val_cal_file_sha256": "8180e7de06cb25b85aca6f8d24cabdb63accde41d82e1f8d38ba4c85cf70dc95",
+      "test_n": 1658,
+      "test_sha256_indices": "b4aa2253d405b76eaf269fa8ed664967c5881f12b46d38c867bcda52c154c46a",
+      "test_file_sha256": "c7983f541627f553f32892fb76f51f2d7a2d901e40573c5181fe373a5d306873"
+    },
+    {
+      "dataset": "uci",
+      "seed": 3,
+      "train_n": 7745,
+      "train_sha256_indices": "36e14363780b4047655c4439bf2a96e2cd8f38ac475e48563459eb869751aa64",
+      "train_file_sha256": "c5b9059064e731d357a465dedca771cc408b27c5c1dd9e886a82ac227821ccc0",
+      "val_fit_n": 1100,
+      "val_fit_sha256_indices": "b33e4e41a2747a8fcbcea94b215ecb978e938146d51d527bc8bac3496c971f2a",
+      "val_fit_file_sha256": "7959bc9d414a6654b0e397414ca24547975ccfeeeea9395ed3b1fdd97819d0e6",
+      "val_cal_n": 552,
+      "val_cal_sha256_indices": "8a512bda91a3d48778e020d032ae632d20458fe49bd46a2b95f15d9d5ba77b95",
+      "val_cal_file_sha256": "0f041f5dd9112b5e63246be8b444fce6cafc42a98392462494261a84edd1a1e6",
+      "test_n": 1658,
+      "test_sha256_indices": "6232737deaae9558532c54145fd7b9fc595013083a873d08c308b372b2388408",
+      "test_file_sha256": "4fb5345bec3934f2d28175bbf87d4fce48c61fd40d83d8048195f3e0acea596c"
+    },
+    {
+      "dataset": "uci",
+      "seed": 4,
+      "train_n": 7742,
+      "train_sha256_indices": "77ab959260b12f469f92821d0fff9491a4c443dc5588382567b466e406c3109e",
+      "train_file_sha256": "cb592077cbd1b32243d77cb514fc496663d0396b9f05ec009e9293a703c46f3e",
+      "val_fit_n": 1103,
+      "val_fit_sha256_indices": "ed04e6deb58047f149cd1c29b2516f7912118704bb0a33ec9071bcf9aaba1347",
+      "val_fit_file_sha256": "977e318c13bf3f3ed7451553780df599ae96adff9797741200d733f3eb644b4e",
+      "val_cal_n": 550,
+      "val_cal_sha256_indices": "54eed8addb6deb8cfce9528b6747f97dc133d3a004ea05b4d34e5361f84d4f5e",
+      "val_cal_file_sha256": "eda5e028d9d346ddd8d9c61b90f79b943bccb3b12d5503abcc0e4a75acd2bbff",
+      "test_n": 1660,
+      "test_sha256_indices": "998019ab8ccf9c4c5b73a1727c25a572635791bd021bf5e634d7cc1c71e4ac75",
+      "test_file_sha256": "b48c2927012cffa81aad430a1fbdb907a4cbad1cfe5deabee5b8f032c8af84a3"
+    }
+  ],
+  "leakage": [
+    {
+      "seed": 0,
+      "partition_checks": {
+        "index_overlap_train_val_fit": 0,
+        "index_overlap_train_val_cal": 0,
+        "index_overlap_train_test": 0,
+        "index_overlap_val_fit_val_cal": 0,
+        "index_overlap_val_fit_test": 0,
+        "index_overlap_val_cal_test": 0,
+        "covers_all_rows": true
+      },
+      "class_distribution": {
+        "train": {
+          "n": 7741,
+          "positives": 3428,
+          "prevalence": 0.4428368427851699
+        },
+        "val_fit": {
+          "n": 1106,
+          "positives": 491,
+          "prevalence": 0.44394213381555153
+        },
+        "val_cal": {
+          "n": 550,
+          "positives": 244,
+          "prevalence": 0.44363636363636366
+        },
+        "test": {
+          "n": 1658,
+          "positives": 735,
+          "prevalence": 0.44330518697225574
+        }
+      },
+      "exact_dup_val_fit_in_train_frac": 0.0,
+      "exact_dup_val_cal_in_train_frac": 0.0,
+      "exact_dup_test_in_train_frac": 0.0,
+      "near_dup_hamming1_test_frac": 0.6706875753920386,
+      "single_feature_auc_ge_0.99": {}
+    },
+    {
+      "seed": 1,
+      "partition_checks": {
+        "index_overlap_train_val_fit": 0,
+        "index_overlap_train_val_cal": 0,
+        "index_overlap_train_test": 0,
+        "index_overlap_val_fit_val_cal": 0,
+        "index_overlap_val_fit_test": 0,
+        "index_overlap_val_cal_test": 0,
+        "covers_all_rows": true
+      },
+      "class_distribution": {
+        "train": {
+          "n": 7735,
+          "positives": 3427,
+          "prevalence": 0.4430510665804783
+        },
+        "val_fit": {
+          "n": 1102,
+          "positives": 489,
+          "prevalence": 0.4437386569872958
+        },
+        "val_cal": {
+          "n": 552,
+          "positives": 244,
+          "prevalence": 0.4420289855072464
+        },
+        "test": {
+          "n": 1666,
+          "positives": 738,
+          "prevalence": 0.4429771908763505
+        }
+      },
+      "exact_dup_val_fit_in_train_frac": 0.0,
+      "exact_dup_val_cal_in_train_frac": 0.0,
+      "exact_dup_test_in_train_frac": 0.0,
+      "near_dup_hamming1_test_frac": 0.6554621848739496,
+      "single_feature_auc_ge_0.99": {}
+    },
+    {
+      "seed": 2,
+      "partition_checks": {
+        "index_overlap_train_val_fit": 0,
+        "index_overlap_train_val_cal": 0,
+        "index_overlap_train_test": 0,
+        "index_overlap_val_fit_val_cal": 0,
+        "index_overlap_val_fit_test": 0,
+        "index_overlap_val_cal_test": 0,
+        "covers_all_rows": true
+      },
+      "class_distribution": {
+        "train": {
+          "n": 7738,
+          "positives": 3428,
+          "prevalence": 0.4430085293357457
+        },
+        "val_fit": {
+          "n": 1100,
+          "positives": 488,
+          "prevalence": 0.44363636363636366
+        },
+        "val_cal": {
+          "n": 559,
+          "positives": 248,
+          "prevalence": 0.44364937388193204
+        },
+        "test": {
+          "n": 1658,
+          "positives": 734,
+          "prevalence": 0.4427020506634499
+        }
+      },
+      "exact_dup_val_fit_in_train_frac": 0.0,
+      "exact_dup_val_cal_in_train_frac": 0.0,
+      "exact_dup_test_in_train_frac": 0.0,
+      "near_dup_hamming1_test_frac": 0.6670687575392038,
+      "single_feature_auc_ge_0.99": {}
+    },
+    {
+      "seed": 3,
+      "partition_checks": {
+        "index_overlap_train_val_fit": 0,
+        "index_overlap_train_val_cal": 0,
+        "index_overlap_train_test": 0,
+        "index_overlap_val_fit_val_cal": 0,
+        "index_overlap_val_fit_test": 0,
+        "index_overlap_val_cal_test": 0,
+        "covers_all_rows": true
+      },
+      "class_distribution": {
+        "train": {
+          "n": 7745,
+          "positives": 3431,
+          "prevalence": 0.44299548095545516
+        },
+        "val_fit": {
+          "n": 1100,
+          "positives": 488,
+          "prevalence": 0.44363636363636366
+        },
+        "val_cal": {
+          "n": 552,
+          "positives": 245,
+          "prevalence": 0.4438405797101449
+        },
+        "test": {
+          "n": 1658,
+          "positives": 734,
+          "prevalence": 0.4427020506634499
+        }
+      },
+      "exact_dup_val_fit_in_train_frac": 0.0,
+      "exact_dup_val_cal_in_train_frac": 0.0,
+      "exact_dup_test_in_train_frac": 0.0,
+      "near_dup_hamming1_test_frac": 0.6779252110977081,
+      "single_feature_auc_ge_0.99": {}
+    },
+    {
+      "seed": 4,
+      "partition_checks": {
+        "index_overlap_train_val_fit": 0,
+        "index_overlap_train_val_cal": 0,
+        "index_overlap_train_test": 0,
+        "index_overlap_val_fit_val_cal": 0,
+        "index_overlap_val_fit_test": 0,
+        "index_overlap_val_cal_test": 0,
+        "covers_all_rows": true
+      },
+      "class_distribution": {
+        "train": {
+          "n": 7742,
+          "positives": 3430,
+          "prevalence": 0.4430379746835443
+        },
+        "val_fit": {
+          "n": 1103,
+          "positives": 488,
+          "prevalence": 0.44242973708068906
+        },
+        "val_cal": {
+          "n": 550,
+          "positives": 244,
+          "prevalence": 0.44363636363636366
+        },
+        "test": {
+          "n": 1660,
+          "positives": 736,
+          "prevalence": 0.4433734939759036
+        }
+      },
+      "exact_dup_val_fit_in_train_frac": 0.0,
+      "exact_dup_val_cal_in_train_frac": 0.0,
+      "exact_dup_test_in_train_frac": 0.0,
+      "near_dup_hamming1_test_frac": 0.6807228915662651,
+      "single_feature_auc_ge_0.99": {}
+    }
+  ]
+}

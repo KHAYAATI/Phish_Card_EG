@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Public datasets used. Row counts, labels and prevalence were computed from the local files; the SHA-256 and MD5 of every file are listed in the released manifest (\texttt{manifests/raw\_manifest.csv}).}
+\label{tab:datasets}
+\footnotesize
+\begin{tabular}{p{2.6cm}p{3.3cm}p{3.2cm}rrrp{2.6cm}}
+\toprule
+Dataset & Source & Identifier / licence & Rows & Positives & Prevalence & Split protocol \\
+\midrule
+UCI Phishing Websites & \citet{uci_phishing}; \citet{mohammad2012assessment} & DOI 10.24432/C51W2X; CC BY 4.0 & 11,055 & 4,898 & 0.4431 & duplicate-aware stratified (5 seeds) \\
+SMS Spam Collection & \citet{uci_sms}; \citet{almeida2011sms} & DOI 10.24432/C5CC84 & 5,574 & 747 & 0.1340 & duplicate-aware stratified (5 seeds) \\
+ULB credit card & \citet{ulb_kaggle}; \citet{dalpozzolo2015calibrating} & Kaggle mlg-ulb/creditcardfraud; DbCL v1.0 & 284,807 & 492 & 0.0017 & chronological (Time) \\
+IEEE-CIS (train, joined) & \citet{ieee_cis_kaggle} & Kaggle competition data (labelled train files only) & 590,540 & 20,663 & 0.0350 & chronological (TransactionDT) \\
+PaySim (simulated) & \citet{paysim_kaggle}; \citet{lopezrojas2016paysim} & Kaggle ealaxi/paysim1 & 6,362,620 & 8,213 & 0.0013 & chronological (step) \\
+\bottomrule
+\end{tabular}
+\end{table*}

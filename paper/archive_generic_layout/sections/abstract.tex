@@ -1,0 +1,26 @@
+\begin{abstract}
+\noindent Card-targeted phishing harvests card data and one-time passwords before any
+fraudulent payment takes place, so detection must often decide on incomplete evidence: a URL
+before the page loads, a page before reputation look-ups return, a transaction without
+device identity. We study \emph{evidence-gated} fusion, in which encoders for each evidence
+group are combined through a gate that is exactly zero for absent evidence, renormalises over
+present evidence and is weighted by a learned confidence-dependent reliability score. In the
+\EGJ\ variant, a joint branch trained with modality dropout is added. We evaluate it under a
+strict protocol: duplicate-aware or chronological splits, validation-only thresholds and
+calibration, five seeds, paired bootstrap tests against the baseline selected on validation
+data, and SHA-256 manifests. The evaluation covers five public corpora: UCI Phishing
+Websites, SMS Spam Collection, ULB, IEEE-CIS and PaySim. Because these corpora are unpaired,
+we never link phishing events to transactions. With all evidence present, \EGJ\ matches the
+strongest concatenation model on UCI (AUPRC \RUCIEGJAuprc\ vs \RUCIconcathgbAuprc) and
+is slightly better on IEEE-CIS (\RIEEECISEGJAuprc\ vs \RIEEECISconcathgbmoddropAuprc; AUROC
+gain significant on all five seeds). Under random loss of evidence groups, it is the most
+robust model (IEEE-CIS AUPRC \RIEEECISRandEGJ\ vs \RIEEECISRandconcathgbmoddrop\ for a
+ModDrop GBDT and \RIEEECISRandconcathgb\ for a standard GBDT), and
+every score decomposes exactly into per-group contributions for audit. The gate and its
+reliability term alone yield no measurable gain under natural availability; the joint branch
+is the decisive component. The audits also expose benchmark artefacts: \RuciDupFrac\% of UCI
+rows are feature duplicates, which inflates scores under random splits, and PaySim fraud is
+nearly separable from pre-authorisation balances. Code, notebook and all results are released.
+\end{abstract}
+\noindent\textbf{Index Terms}---phishing detection, payment card fraud, multimodal fusion,
+missing modalities, data leakage, calibration, explainability, reproducibility.

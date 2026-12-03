@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Deletion faithfulness of modality-level explanations (test rows with $\ge 2$ available groups; mean $\pm$ s.d.\ over 5 seeds). Effect: mean $|z-z_{-m}|$ when the top- or bottom-ranked group is deleted (branch and joint-branch input). Flip: share of decisions at $\tau_{5\%}$ that change. Top-1: agreement of the explainer's top group with the group of largest true effect. $\rho$: Spearman rank agreement (rows with $\ge 3$ groups).}
+\label{tab:faith}
+\footnotesize
+\begin{tabular}{llcccccc}
+\toprule
+Data & Explainer & Effect (top) & Effect (bottom) & Flip (top) & Flip (bottom) & Top-1 & $\rho$ \\
+\midrule
+UCI-Phish & Modality Shapley $|\phi_m|$ & 3.845 & 0.381 & 0.144 & 0.008 & \textbf{0.841$\pm$0.031} & 0.769 \\
+ & Gate contribution $|c_m|$ & 3.509 & 0.487 & 0.125 & 0.012 & 0.707$\pm$0.118 & 0.630 \\
+ & Raw encoder $|\ell_m|$ & 3.640 & 0.487 & 0.131 & 0.012 & 0.741$\pm$0.035 & 0.654 \\
+ & Random ranking & 1.621 & 1.663 & 0.054 & 0.054 & 0.247$\pm$0.011 & -0.007 \\
+\midrule
+SMS & Modality Shapley $|\phi_m|$ & 1.079 & 0.512 & 0.093 & 0.021 & 0.620$\pm$0.215 & 0.192 \\
+ & Gate contribution $|c_m|$ & 1.063 & 0.337 & 0.088 & 0.017 & \textbf{0.663$\pm$0.302} & 0.447 \\
+ & Raw encoder $|\ell_m|$ & 0.716 & 0.460 & 0.076 & 0.021 & 0.430$\pm$0.243 & 0.051 \\
+ & Random ranking & 0.601 & 0.611 & 0.045 & 0.039 & 0.339$\pm$0.021 & -0.001 \\
+\midrule
+IEEE-CIS & Modality Shapley $|\phi_m|$ & 0.778 & 0.253 & 0.054 & 0.035 & 0.768$\pm$0.016 & 0.308 \\
+ & Gate contribution $|c_m|$ & 0.860 & 0.155 & 0.068 & 0.021 & \textbf{0.896$\pm$0.011} & 0.566 \\
+ & Raw encoder $|\ell_m|$ & 0.745 & 0.273 & 0.050 & 0.036 & 0.690$\pm$0.008 & 0.216 \\
+ & Random ranking & 0.478 & 0.478 & 0.039 & 0.039 & 0.465$\pm$0.002 & -0.001 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 0,
+    "tier_share_test": [
+      678,
+      36,
+      121
+    ],
+    "modality_evidence": {
+      "fidelity_accuracy": 0.8682634730538922,
+      "fidelity_macro_f1": 0.7416600393200384,
+      "majority_class_accuracy": 0.8119760479041916,
+      "n_leaves": 4,
+      "depth": 3,
+      "recall_tier0": 0.8613569321533924,
+      "recall_tier1": 0.8055555555555556,
+      "recall_tier2": 0.9256198347107438
+    }
+  },
+  {
+    "seed": 1,
+    "tier_share_test": [
+      699,
+      23,
+      115
+    ],
+    "modality_evidence": {
+      "fidelity_accuracy": 0.959378733572282,
+      "fidelity_macro_f1": 0.8210745429379899,
+      "majority_class_accuracy": 0.8351254480286738,
+      "n_leaves": 4,
+      "depth": 3,
+      "recall_tier0": 0.9670958512160229,
+      "recall_tier1": 0.782608695652174,
+      "recall_tier2": 0.9478260869565217
+    }
+  },
+  {
+    "seed": 2,
+    "tier_share_test": [
+      699,
+      15,
+      122
+    ],
+    "modality_evidence": {
+      "fidelity_accuracy": 0.9354066985645934,
+      "fidelity_macro_f1": 0.7467185194931161,
+      "majority_class_accuracy": 0.8361244019138756,
+      "n_leaves": 5,
+      "depth": 3,
+      "recall_tier0": 0.9370529327610873,
+      "recall_tier1": 0.8,
+      "recall_tier2": 0.9426229508196722
+    }
+  },
+  {
+    "seed": 3,
+    "tier_share_test": [
+      668,
+      52,
+      117
+    ],
+    "modality_evidence": {
+      "fidelity_accuracy": 0.8518518518518519,
+      "fidelity_macro_f1": 0.7563822356256952,
+      "majority_class_accuracy": 0.7980884109916367,
+      "n_leaves": 5,
+      "depth": 3,
+      "recall_tier0": 0.8353293413173652,
+      "recall_tier1": 0.8461538461538461,
+      "recall_tier2": 0.9487179487179487
+    }
+  },
+  {
+    "seed": 4,
+    "tier_share_test": [
+      692,
+      18,
+      127
+    ],
+    "modality_evidence": {
+      "fidelity_accuracy": 0.929510155316607,
+      "fidelity_macro_f1": 0.7659172449988478,
+      "majority_class_accuracy": 0.8267622461170848,
+      "n_leaves": 4,
+      "depth": 3,
+      "recall_tier0": 0.930635838150289,
+      "recall_tier1": 1.0,
+      "recall_tier2": 0.9133858267716536
+    }
+  }
+]

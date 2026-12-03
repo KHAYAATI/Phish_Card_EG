@@ -1,0 +1,75 @@
+\section{Discussion}\label{sec:discussion}
+\paragraph{What the evidence gate does and does not buy} When all evidence is present, \EGJ\ does
+not clearly beat the best concatenation model: on UCI and SMS it is statistically
+indistinguishable or slightly lower, and on IEEE-CIS its gains are consistent but below one AUPRC
+point. Its value lies elsewhere. (i)~It turns a set of encoders into a single decision function
+that remains valid for every evidence pattern; absent groups receive weight exactly zero, without
+imputation. (ii)~It is the most robust option under random or structured loss of evidence, as long
+as at least two groups remain. (iii)~Because it is trained for absent evidence, its behaviour under
+removal is a regular model output, which makes exact modality Shapley values and deletion tests
+cheap. The joint branch, not the gate, restores full-evidence accuracy. These findings complement
+our earlier negative result on evidence-gated \emph{adaptation} \citep{khayati2026adaptphish}:
+gating evidence at decision time is useful as an engineering interface, not as a source of
+accuracy.
+
+\paragraph{Implications for the detection pipeline} Four design rules follow from the results.
+First, keep the dedicated encoders next to the joint model: at the URL-only stage a dedicated URL
+encoder, exposed through the gate, is preferable to a joint model with masked inputs, and the
+thresholds can be re-fixed for each evidence stage. Second, never treat a validation-fixed FPR as
+a property of the deployed system: on IEEE-CIS a 1\% target was exceeded on every seed within the month-long
+test period, and the false-positive budget, which determines analyst workload, must be monitored. Third,
+use the alarm rate as the label-free trigger and confirmed legitimate cases to re-threshold; prefer
+the conformal rule, which refuses to set a 0.1\% threshold from fewer than 999 cases, to the
+empirical quantile, which silently violates the budget. Fourth, measure explanation faithfulness
+for the deployed configuration and give analysts the explainer that passed the test, together with
+a rule surrogate whose fidelity is known.
+
+\paragraph{Benchmarks and leakage} Two of the five corpora have properties that silently inflate
+results: UCI is massively duplicated, and PaySim fraud is nearly separable from pre-authorisation
+balances. Neither problem is visible from aggregate scores; both appear immediately in the audits
+and the single-feature baselines. Our protocol is deliberately conservative, and it is the reason
+the improvements reported here are modest.
+
+\section{Limitations, ethics and reproducibility}\label{sec:limits}
+\paragraph{Limitations} (1)~\emph{No end-to-end chain}: the public datasets are unpaired, so we
+make no claim about predicting payment fraud from phishing evidence (Task~C); a paired, consented
+dataset from a bank partner is required. (2)~\emph{Proxy labels}: UCI features are rule-derived and
+dated; SMS labels are spam/ham, not card phishing. (3)~\emph{No temporal information} exists for UCI
+and SMS, so temporal or campaign-level generalisation is not claimed for Task~A, and the
+operational analyses are restricted to the time-stamped transaction corpora. (4)~\emph{No
+cross-corpus evaluation for Task~A}: no locally available independent corpus shares the UCI feature
+semantics; time-stamped web corpora such as PhreshPhish \citep{dalton2025phreshphish} are the next
+step. (5)~\emph{Simulated data}: PaySim results describe the simulator. (6)~\emph{Models}: the
+encoders are gradient-boosted trees and TF-IDF models on CPU; deep text encoders such as the
+CNN--LSTM model of \citet{bourigue2025combating}, graph encoders, and adversarial robustness
+\citep{barik2025blackbox} were not evaluated. (7)~\emph{Recalibration}: the label budget is
+simulated from known labels; in practice confirmed legitimate cases arrive with delay and may be
+biased towards cases that analysts reviewed. (8)~\emph{Design iteration}: the joint branch was
+introduced after a single smoke run on UCI (seed~0); all reported results come from later, frozen
+runs, but a pre-registered design would be stronger.
+
+\paragraph{Ethics} Only public, anonymised research datasets were used. No live phishing content
+was fetched or executed, and no personal data, card numbers, CVVs or one-time passwords were
+processed or released. Released artefacts contain derived indices, hashes and predictions only. An
+automated system that blocks payments or users affects real people; we therefore recommend human
+review for the \emph{analyst review} tier, periodic re-thresholding, and monitoring of
+false-positive rates across customer segments.
+
+\paragraph{Reproducibility} All experiments are deterministic given the seeds; re-running the
+fusion experiments for the revision analyses reproduced the original test scores exactly. The
+command sequence is \texttt{scripts/run\_full\_chain.sh} followed by
+\texttt{scripts/run\_revision.sh}.
+
+\section{Conclusion}\label{sec:conclusion}
+We built and audited an evidence-gated detection pipeline for card-targeted phishing and payment
+fraud under a deliberately strict protocol. An evidence gate with a joint branch matched the best
+concatenation models when all evidence was present, with a small but consistent gain on IEEE-CIS;
+it was more robust when evidence groups were missing; and its training for absent evidence made
+exact, imputation-free modality Shapley values available. The gate itself and its reliability term
+brought no measurable accuracy gain, and we report this negative result as such. Operationally, a
+1\% false-positive target fixed on validation data did not survive temporal shift, unlabelled
+prior correction did not repair it, the alarm rate rather than score PSI tracked the drift, and
+conformal re-thresholding gave a safe rule for small label budgets but no guarantee under continuing
+drift. Future work should build a paired, consented phishing-to-payment dataset, evaluate on
+time-stamped web corpora with campaign-level splits, and test deep and graph encoders where genuine
+entity relations exist \citep{liu2021pick}.

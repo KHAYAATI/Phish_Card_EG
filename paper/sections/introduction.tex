@@ -1,0 +1,68 @@
+\section{Introduction}\label{sec:intro}
+Card-targeted phishing is the first stage of a fraud chain. An SMS, e-mail or QR code leads to
+a spoofed bank or merchant page; the page harvests the card number, security code or one-time
+password; the stolen credentials are then monetised through card-not-present payments. In a
+bank or payment processor, the defence against this chain is an engineering system: a
+detection pipeline that receives evidence from several sources, emits a score within a latency
+budget, raises alerts that a limited team of analysts must review, and is audited by risk and
+compliance functions. Its design constraints are therefore operational. The false-positive rate
+(FPR) must stay within the analysts' review capacity; every decision must be explainable after
+the fact; thresholds must remain valid as traffic changes; and the system must keep working
+when part of the evidence is missing.
+
+Evidence is incomplete in a structured way. Before a page is fetched, only the URL is known.
+Domain-reputation look-ups (registration age, traffic rank, index status) can time out. In
+payment data, device and identity attributes exist for only a minority of transactions
+(\RieeeIdCov\% of the IEEE-CIS training rows). A detector that assumes every feature family is
+present either imputes the gap, which can silently degrade the score, or cannot be used until
+all evidence has arrived, which delays the decision.
+
+Two research communities study the two ends of the chain separately. Phishing detectors classify
+URLs, pages or messages \citep{mohammad2014predicting,sahingoz2019machine,lin2021phishpedia,abdelnabi2020visualphishnet,bourigue2025combating},
+and fraud-detection systems score transactions
+\citep{dalpozzolo2018realistic,bahnsen2016feature,alarfaj2022credit,mienye2023ensemble,zioviris2022multistage}.
+Both literatures report very high scores that are often explained by leakage: duplicates shared
+between training and test data, random instead of temporal splits, post-event variables, or
+resampling before splitting \citep{kaufman2012leakage,kapoor2023leakage,arp2022dos,pendlebury2019tesseract,hayat2025leakage}.
+In earlier work on phishing URL detectors we showed that a validation-fixed 1\% FPR does not
+transfer across corpora and that an evidence-gated \emph{adaptation} controller, with constants
+fixed in advance, did not adapt on most streams \citep{khayati2026adaptphish}. The present study
+keeps the evaluation discipline of that work but changes the question. Evidence gating is used
+here for \emph{fusion at decision time}, i.e.\ for combining the evidence groups that are
+available for one observation, not for deciding when to update a model.
+
+\paragraph{Research questions}
+\textbf{RQ1}: does evidence-conditioned fusion improve detection at a controlled FPR, and
+robustness to missing evidence, compared with concatenation, averaging and stacking, under
+leakage-free temporal and duplicate-aware protocols?
+\textbf{RQ2}: do validation-fixed operating points survive temporal shift, and how many
+confirmed labels are needed to restore them?
+\textbf{RQ3}: are the explanations produced by the pipeline faithful to its actual behaviour?
+
+\paragraph{Contributions} Each contribution is stated as a testable claim; whether it holds is
+decided by the experiments, including the negative results.
+\begin{enumerate}
+\item[C1] \textbf{Evidence-gated fusion with a joint branch (\EGJ).} The gate is exactly zero for
+absent evidence and renormalises over present evidence, with a learned confidence-dependent
+reliability score; a joint branch trained with modality dropout restores cross-group
+interactions (\cref{sec:method}).
+\item[C2] \textbf{A leakage-audited, multi-seed protocol on five public corpora.}
+Duplicate-aware or chronological splits; validation-only thresholds, calibration and baseline
+selection; five seeds; paired bootstrap tests with Holm correction; near-duplicate and
+seen-entity strata; single-feature sanity baselines; SHA-256 manifests (\cref{sec:protocol}).
+\item[C3] \textbf{Operational reliability under temporal shift.} Wilson intervals for the realised
+FPR and recall at frozen thresholds; a label-budgeted re-thresholding experiment that compares
+the empirical quantile with the split-conformal rule; unlabelled prior-shift correction of
+probabilities; and a test of whether label-free drift signals anticipate degraded operating
+windows (\cref{sec:ops}).
+\item[C4] \textbf{Explanations that are checked, not assumed.} Because the model is trained for
+absent evidence, exact modality-level Shapley values can be computed without imputation or
+background data. A deletion benchmark compares them with the gate decomposition and with raw
+encoder confidence, and a rule-based surrogate summarises the three-tier decision policy with
+measured fidelity (\cref{sec:xai}).
+\item[C5] \textbf{Negative results and benchmark artefacts.} The gate and its reliability term
+bring no measurable gain under natural availability; UCI is heavily duplicated; PaySim fraud is
+nearly separable before authorisation (\cref{sec:leak}).
+\end{enumerate}
+Code, notebook, split indices, manifests and per-seed results are publicly released
+(\cref{sec:declarations}).

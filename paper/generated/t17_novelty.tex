@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Novelty-stratified test AUPRC (mean $\pm$ s.d.\ over 5 seeds). Near-duplicate: a training/validation row within Hamming distance 1 (UCI) or cosine $\ge 0.9$ (SMS). Seen entity: card key observed before the test period (IEEE-CIS). Baseline: the validation-selected strongest baseline of each seed.}
+\label{tab:novelty}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrcc}
+\toprule
+Data & Stratum & $n$ & Pos. & EG-J & Baseline \\
+\midrule
+UCI-Phish & near\_duplicate\_h<=1 & 1,195 & 528 & 0.9918$\pm$0.0010 & 0.9916$\pm$0.0017 \\
+UCI-Phish & novel & 465 & 208 & 0.9900$\pm$0.0100 & 0.9892$\pm$0.0104 \\
+SMS & near\_duplicate\_cos>=0.9 & 30 & 21 & 1.0000$\pm$0.0000 & 1.0000$\pm$0.0000 \\
+SMS & novel & 806 & 92 & 0.9866$\pm$0.0046 & 0.9870$\pm$0.0088 \\
+IEEE-CIS & card\_entity\_new & 4,184 & 161 & 0.6185$\pm$0.0060 & 0.6120$\pm$0.0240 \\
+IEEE-CIS & card\_entity\_seen & 84,397 & 2,922 & 0.5274$\pm$0.0030 & 0.5226$\pm$0.0040 \\
+\bottomrule
+\end{tabular}}
+\end{table}

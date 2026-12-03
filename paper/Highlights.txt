@@ -1,0 +1,5 @@
+• Evidence-gated fusion stays valid when URL, page or identity evidence is missing
+• Joint ModDrop branch matches concatenation; a small gain on IEEE-CIS
+• Validation-fixed 1% FPR thresholds drift over time; the alarm rate flags it
+• Exact modality Shapley values need no imputation; deletion tests audit explainers
+• Leakage audits expose duplicated UCI rows and a nearly separable PaySim simulator

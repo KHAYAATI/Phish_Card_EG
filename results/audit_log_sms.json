@@ -1,0 +1,854 @@
+{
+  "policy_thresholds": {
+    "thr_warning": 3.145095261577149e-05,
+    "thr_review": 0.000692633343658325
+  },
+  "policy_counts": {
+    "normal": 678,
+    "analyst_review": 121,
+    "warning": 36
+  },
+  "policy_stats": {
+    "normal": {
+      "n": 678,
+      "fraud_or_phish_rate": 0.004424778761061947
+    },
+    "warning": {
+      "n": 36,
+      "fraud_or_phish_rate": 0.0
+    },
+    "analyst_review": {
+      "n": 121,
+      "fraud_or_phish_rate": 0.8925619834710744
+    }
+  },
+  "gate_summary_by_availability_pattern": {
+    "modalities_order": [
+      "word_tfidf",
+      "char_tfidf",
+      "structure"
+    ],
+    "patterns": {
+      "111": {
+        "n": 835,
+        "mean_gate": {
+          "word_tfidf": 0.3557510493680206,
+          "char_tfidf": 0.4356335441626074,
+          "structure": 0.20861540646937196
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": 5344,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3302,
+          "logit_contribution": 1.649
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4693,
+          "logit_contribution": 5.1296
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2005,
+          "logit_contribution": 1.9402
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "50",
+            "contribution": 0.2992
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.1974
+          },
+          {
+            "term": "xt",
+            "contribution": 0.168
+          },
+          {
+            "term": "2 ",
+            "contribution": 0.1542
+          },
+          {
+            "term": " 0",
+            "contribution": 0.1485
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 5380,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3435,
+          "logit_contribution": 2.6272
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4574,
+          "logit_contribution": 4.8035
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.1991,
+          "logit_contribution": 1.926
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "50",
+            "contribution": 0.2638
+          },
+          {
+            "term": " 8",
+            "contribution": 0.2318
+          },
+          {
+            "term": "08",
+            "contribution": 0.218
+          },
+          {
+            "term": "ww",
+            "contribution": 0.1907
+          },
+          {
+            "term": "87",
+            "contribution": 0.1868
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 11,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3497,
+          "logit_contribution": 2.6268
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4472,
+          "logit_contribution": 4.246
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2031,
+          "logit_contribution": 1.9653
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.3813
+          },
+          {
+            "term": " 1",
+            "contribution": 0.3122
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.2569
+          },
+          {
+            "term": "50",
+            "contribution": 0.1855
+          },
+          {
+            "term": "00 ",
+            "contribution": 0.1784
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 12,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3581,
+          "logit_contribution": 3.4771
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.431,
+          "logit_contribution": 3.8732
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2109,
+          "logit_contribution": 1.8027
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.3432
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.2313
+          },
+          {
+            "term": "ww",
+            "contribution": 0.2044
+          },
+          {
+            "term": "10",
+            "contribution": 0.1802
+          },
+          {
+            "term": ": ",
+            "contribution": 0.1557
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 4759,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3309,
+          "logit_contribution": 1.8743
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4706,
+          "logit_contribution": 5.284
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.1986,
+          "logit_contribution": 1.9212
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.2753
+          },
+          {
+            "term": " 1",
+            "contribution": 0.2254
+          },
+          {
+            "term": " 0",
+            "contribution": 0.173
+          },
+          {
+            "term": "12",
+            "contribution": 0.1686
+          },
+          {
+            "term": "90",
+            "contribution": 0.1684
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 3529,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3415,
+          "logit_contribution": 2.3744
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4581,
+          "logit_contribution": 4.758
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2004,
+          "logit_contribution": 1.9385
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.2885
+          },
+          {
+            "term": "15",
+            "contribution": 0.1905
+          },
+          {
+            "term": " 0",
+            "contribution": 0.1813
+          },
+          {
+            "term": "50",
+            "contribution": 0.174
+          },
+          {
+            "term": "10",
+            "contribution": 0.1515
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 3397,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3375,
+          "logit_contribution": 1.6188
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4569,
+          "logit_contribution": 4.4374
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2057,
+          "logit_contribution": 1.9897
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.309
+          },
+          {
+            "term": "09",
+            "contribution": 0.2311
+          },
+          {
+            "term": " 0",
+            "contribution": 0.1941
+          },
+          {
+            "term": "20",
+            "contribution": 0.1904
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.1524
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 424,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3327,
+          "logit_contribution": 1.8252
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.467,
+          "logit_contribution": 5.063
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2003,
+          "logit_contribution": 1.9381
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.2936
+          },
+          {
+            "term": "09",
+            "contribution": 0.2196
+          },
+          {
+            "term": " 0",
+            "contribution": 0.1845
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.1448
+          },
+          {
+            "term": " 1",
+            "contribution": 0.142
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 505,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.334,
+          "logit_contribution": 2.3557
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4704,
+          "logit_contribution": 5.4474
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.1956,
+          "logit_contribution": 1.8922
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "50",
+            "contribution": 0.3432
+          },
+          {
+            "term": " 0",
+            "contribution": 0.2884
+          },
+          {
+            "term": "00",
+            "contribution": 0.2711
+          },
+          {
+            "term": " 1",
+            "contribution": 0.222
+          },
+          {
+            "term": "87",
+            "contribution": 0.196
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 2705,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3423,
+          "logit_contribution": 2.7896
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4385,
+          "logit_contribution": 4.2994
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2193,
+          "logit_contribution": 1.6086
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "ply",
+            "contribution": 0.1459
+          },
+          {
+            "term": "ply ",
+            "contribution": 0.1423
+          },
+          {
+            "term": " 8",
+            "contribution": 0.1388
+          },
+          {
+            "term": "eply ",
+            "contribution": 0.129
+          },
+          {
+            "term": "eply",
+            "contribution": 0.1216
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 2556,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3547,
+          "logit_contribution": 2.6668
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4282,
+          "logit_contribution": 3.491
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2171,
+          "logit_contribution": 1.8559
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "50",
+            "contribution": 0.1581
+          },
+          {
+            "term": "00",
+            "contribution": 0.1548
+          },
+          {
+            "term": " 8",
+            "contribution": 0.139
+          },
+          {
+            "term": "free",
+            "contribution": 0.1361
+          },
+          {
+            "term": "08",
+            "contribution": 0.1306
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 5060,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3475,
+          "logit_contribution": 2.0972
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4453,
+          "logit_contribution": 3.979
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2072,
+          "logit_contribution": 2.0045
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.3205
+          },
+          {
+            "term": "50",
+            "contribution": 0.264
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.2159
+          },
+          {
+            "term": " 1",
+            "contribution": 0.2117
+          },
+          {
+            "term": " 0",
+            "contribution": 0.1624
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 719,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3467,
+          "logit_contribution": 2.2788
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4485,
+          "logit_contribution": 4.2067
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2048,
+          "logit_contribution": 1.9811
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.3742
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.2218
+          },
+          {
+            "term": " £",
+            "contribution": 0.2079
+          },
+          {
+            "term": " 0",
+            "contribution": 0.1668
+          },
+          {
+            "term": "71",
+            "contribution": 0.1591
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 3164,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3465,
+          "logit_contribution": 2.1502
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4476,
+          "logit_contribution": 4.1156
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.206,
+          "logit_contribution": 1.9926
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": " 0",
+            "contribution": 0.3323
+          },
+          {
+            "term": "50",
+            "contribution": 0.319
+          },
+          {
+            "term": "00",
+            "contribution": 0.3124
+          },
+          {
+            "term": "87",
+            "contribution": 0.2258
+          },
+          {
+            "term": "05",
+            "contribution": 0.1563
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    },
+    {
+      "id": 3229,
+      "score": 1.0,
+      "decision": "analyst_review",
+      "fused_logit_bias": 2.0143,
+      "modalities": {
+        "word_tfidf": {
+          "available": true,
+          "gate_weight": 0.3497,
+          "logit_contribution": 2.6268
+        },
+        "char_tfidf": {
+          "available": true,
+          "gate_weight": 0.4472,
+          "logit_contribution": 4.246
+        },
+        "structure": {
+          "available": true,
+          "gate_weight": 0.2031,
+          "logit_contribution": 1.9653
+        }
+      },
+      "feature_evidence": {
+        "dominant_modality": "char_tfidf",
+        "top_features": [
+          {
+            "term": "00",
+            "contribution": 0.3813
+          },
+          {
+            "term": " 1",
+            "contribution": 0.3122
+          },
+          {
+            "term": "0 ",
+            "contribution": 0.2569
+          },
+          {
+            "term": "50",
+            "contribution": 0.1855
+          },
+          {
+            "term": "00 ",
+            "contribution": 0.1784
+          }
+        ]
+      },
+      "provenance": {
+        "dataset": "sms_spam",
+        "split": "test",
+        "seed": 0,
+        "model": "EG (encoders trained on train; gate on val_fit; Platt on val_cal); no joint branch is defined for this dataset"
+      }
+    }
+  ]
+}
